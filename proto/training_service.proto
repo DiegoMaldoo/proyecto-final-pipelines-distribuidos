@@ -1,0 +1,192 @@
+// Contrato gRPC del proyecto final. CONGELADO: cualquier cambio lo hace SOLO Diego M
+// (Lider) mediante Pull Request avisado a todo el equipo, y se recompila con:
+//   python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. proto/training_service.proto
+syntax = "proto3";
+
+package training;
+
+// ---------------------------------------------------------------- Enums
+enum ModelType {
+  MODEL_TYPE_UNSPECIFIED = 0;  // Se rechaza con INVALID_ARGUMENT
+  LINEAR = 1;
+  MLP = 2;
+  CNN = 3;
+}
+
+enum JobState {
+  JOB_STATE_UNSPECIFIED = 0;
+  PENDING = 1;
+  RUNNING = 2;
+  DONE = 3;
+  FAILED = 4;
+  REASSIGNED = 5;
+}
+
+enum EventType {
+  EVENT_UNSPECIFIED = 0;
+  WORKER_REGISTERED = 1;
+  WORKER_ALIVE = 2;
+  WORKER_DEAD = 3;
+  JOB_SUBMITTED = 4;
+  JOB_ASSIGNED = 5;
+  JOB_PROGRESS = 6;
+  JOB_DONE = 7;
+  JOB_FAILED = 8;
+  JOB_REASSIGNED = 9;
+  GRID_DONE = 10;
+}
+
+// ---------------------------------------------------------------- Trabajos
+message JobSpec {
+  ModelType model_type = 1;
+  string config_json = 2;       // Hiperparametros como JSON (claves ordenadas)
+  string dataset_version = 3;   // p. ej. "nuscenes-mini-v1"
+  int32 seed = 4;               // Semilla fija => mismo resultado al repetir
+}
+
+message SubmitJobRequest { JobSpec spec = 1; }
+message SubmitJobResponse {
+  string job_id = 1;            // SHA-256 determinista (ver shared/utils.py)
+  JobState state = 2;
+  bool already_existed = 3;     // true si era un envio repetido (idempotencia)
+}
+
+message GridSearchRequest {
+  ModelType model_type = 1;
+  string base_config_json = 2;  // Config fija comun a todas las combinaciones
+  string param_grid_json = 3;   // {"alpha": [0.01, 0.1], "lr": [0.001, 0.01]}
+  string dataset_version = 4;
+  int32 seed = 5;
+}
+message GridSearchResponse {
+  string grid_id = 1;
+  repeated string job_ids = 2;
+  int32 total_jobs = 3;
+}
+
+message GetJobStatusRequest { string job_id = 1; }
+message JobStatus {
+  string job_id = 1;
+  ModelType model_type = 2;
+  JobState state = 3;
+  string worker_id = 4;
+  int32 attempts = 5;
+  int32 epoch = 6;
+  int32 total_epochs = 7;
+  float last_loss = 8;
+  string error_message = 9;
+}
+
+message GetResultRequest { string job_id = 1; }
+message JobResult {
+  string job_id = 1;
+  JobState state = 2;
+  string metrics_json = 3;      // RMSE/R2 (LINEAR, MLP) o accuracy/confusion (CNN)
+  string model_path = 4;        // Ruta del modelo guardado (escritura atomica)
+  string worker_id = 5;
+  float train_seconds = 6;
+}
+
+message GetGridResultRequest { string grid_id = 1; }
+message GridResult {
+  string grid_id = 1;
+  bool finished = 2;
+  string metric_name = 3;       // Metrica con la que se elige la mejor
+  string best_job_id = 4;
+  repeated JobResult results = 5;
+}
+
+message ListJobsRequest {}
+message ListJobsResponse { repeated JobStatus jobs = 1; }
+
+// ---------------------------------------------------------------- Workers
+message RegisterWorkerRequest {
+  string worker_id = 1;
+  string hostname = 2;
+  map<string, int32> capacity = 3;  // Bulkhead: {"LINEAR": 4, "MLP": 2, "CNN": 1}
+}
+message RegisterWorkerResponse {
+  bool ok = 1;
+  int32 heartbeat_interval_s = 2;
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  bool ready = 2;                       // Health check: listo para recibir trabajos
+  repeated string running_job_ids = 3;
+  float cpu_percent = 4;
+  float mem_percent = 5;
+}
+message HeartbeatResponse { bool ack = 1; }
+
+// Consumidores competidores: el worker PIDE trabajo cuando esta libre.
+message PullJobRequest {
+  string worker_id = 1;
+  repeated ModelType accepted = 2;      // Tipos para los que aun tiene cupo
+}
+message JobAssignment {
+  string job_id = 1;
+  JobSpec spec = 2;
+  int32 timeout_s = 3;                  // Plazo maximo segun el modelo
+  int32 attempt = 4;
+  string resume_checkpoint = 5;         // Ruta de checkpoint si es reasignacion
+}
+message PullJobResponse {
+  bool has_job = 1;
+  JobAssignment assignment = 2;
+}
+
+message ReportProgressRequest {
+  string job_id = 1;
+  string worker_id = 2;
+  int32 epoch = 3;
+  int32 total_epochs = 4;
+  float loss = 5;
+}
+message ReportResultRequest {
+  string job_id = 1;
+  string worker_id = 2;
+  bool success = 3;
+  string metrics_json = 4;
+  string model_path = 5;
+  float train_seconds = 6;
+  string error_message = 7;
+}
+message Ack {
+  bool accepted = 1;
+  bool duplicate = 2;                   // true si ya habia un resultado (se descarta)
+}
+
+// ---------------------------------------------------------------- Dashboard
+message WatchEventsRequest {}
+message ClusterEvent {
+  int64 timestamp_ms = 1;
+  EventType type = 2;
+  string job_id = 3;
+  string worker_id = 4;
+  JobState state = 5;
+  int32 epoch = 6;
+  float loss = 7;
+  string message = 8;
+}
+
+// ---------------------------------------------------------------- Servicio
+service Coordinator {
+  // Cliente -> Coordinador
+  rpc SubmitJob(SubmitJobRequest) returns (SubmitJobResponse);
+  rpc SubmitGridSearch(GridSearchRequest) returns (GridSearchResponse);
+  rpc GetJobStatus(GetJobStatusRequest) returns (JobStatus);
+  rpc GetResult(GetResultRequest) returns (JobResult);
+  rpc GetGridResult(GetGridResultRequest) returns (GridResult);
+  rpc ListJobs(ListJobsRequest) returns (ListJobsResponse);
+
+  // Worker -> Coordinador
+  rpc RegisterWorker(RegisterWorkerRequest) returns (RegisterWorkerResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc PullJob(PullJobRequest) returns (PullJobResponse);
+  rpc ReportProgress(ReportProgressRequest) returns (Ack);
+  rpc ReportResult(ReportResultRequest) returns (Ack);
+
+  // Dashboard <- Coordinador (streaming)
+  rpc WatchEvents(WatchEventsRequest) returns (stream ClusterEvent);
+}

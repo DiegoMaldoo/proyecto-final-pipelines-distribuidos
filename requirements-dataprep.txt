@@ -1,0 +1,3 @@
+# Solo para Enrique (preparación de datos de nuScenes)
+-r requirements.txt
+nuscenes-devkit==1.2.0

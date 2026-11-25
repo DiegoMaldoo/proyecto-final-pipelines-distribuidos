@@ -1,0 +1,35 @@
+# Entornos y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Datos pesados (nuScenes y derivados): NUNCA a GitHub
+data/*
+!data/.gitkeep
+nuscenes/
+*.npy
+*.npz
+*.csv
+*.h5
+*.zip
+*.tar
+*.tar.gz
+
+# Modelos, checkpoints y resultados de entrenamiento
+checkpoints/
+results/
+state/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.ckpt
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
