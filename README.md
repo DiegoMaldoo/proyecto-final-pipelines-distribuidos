@@ -2,6 +2,7 @@
 
 Sistema distribuido que recibe peticiones de entrenamiento (Regresión Lineal, MLP y CNN) sobre **nuScenes mini**, las reparte en paralelo entre varios nodos con **gRPC + Docker**, tolera fallos y reduce el tiempo frente a una ejecución no distribuida.
 Especificación completa: [`docs/especificacion_proyecto.md`](docs/especificacion_proyecto.md).
+**¿Primera vez con Git/GitHub? Empieza por [`docs/GUIA_EQUIPO.md`](docs/GUIA_EQUIPO.md).**
 
 ## Arquitectura general
 
