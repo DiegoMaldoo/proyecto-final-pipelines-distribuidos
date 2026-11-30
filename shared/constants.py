@@ -36,10 +36,15 @@ COORDINATOR_PORT = 50051
 DASHBOARD_PORT = 8080
 
 # --- Rutas (relativas a la raiz del repo, o montadas en Docker) ---
-DATA_DIR = "data"                   # objetos.csv, recortes.npy, particion_escenas.json
-OBJECTS_CSV = "data/objetos.csv"
-CROPS_NPY = "data/recortes.npy"
-SPLIT_JSON = "data/particion_escenas.json"
+# El paquete de datos que genera data_prep vive en data/<DATASET_VERSION>/.
+DATA_DIR = "data"
+DATASET_DIR = f"{DATA_DIR}/{DATASET_VERSION}"
+OBJECTS_CSV = f"{DATASET_DIR}/objetos.csv"
+CROPS_NPY = f"{DATASET_DIR}/recortes.npy"
+CROP_METADATA_CSV = f"{DATASET_DIR}/recortes_metadata.csv"
+SPLIT_JSON = f"{DATASET_DIR}/particion_escenas.json"
+FOLDS_JSON = f"{DATASET_DIR}/folds.json"
+MANIFEST_JSON = f"{DATASET_DIR}/manifest.json"
 RESULTS_DIR = "results"             # <job_id>/model.pkl|pt, <job_id>/metrics.json
 CHECKPOINTS_DIR = "checkpoints"     # <job_id>/ckpt.pt
 STATE_DIR = "state"                 # estado de la cola del coordinador en disco
@@ -47,3 +52,12 @@ STATE_DIR = "state"                 # estado de la cola del coordinador en disco
 # --- Tarea propuesta (misma para todos los equipos) ---
 TARGET_COLUMN = "num_lidar_pts"
 CNN_CLASSES = ("vehiculo", "peaton", "otros")
+
+# --- Criterio para elegir el mejor trabajo de un grid search ---
+# (nombre de la metrica en VALIDACION, True si mayor es mejor).
+# Los pipelines deben devolver esa clave exacta en "metrics".
+BEST_METRIC = {
+    MODEL_LINEAR: ("val_rmse", False),
+    MODEL_MLP: ("val_rmse", False),
+    MODEL_CNN: ("val_balanced_accuracy", True),
+}

@@ -1,0 +1,27 @@
+
+# Imagen base: Python 3.11 con Debian Bookworm
+FROM python:3.11.14-slim-bookworm
+
+# Configuración de Python
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+# Directorio de trabajo
+WORKDIR /app
+
+# Dependencias exactas para el servidor gRPC
+RUN pip install --no-cache-dir \
+    grpcio==1.85.4 \
+    protobuf==7.36.2
+
+# Código necesario para el coordinador
+COPY coordinator/ ./coordinator/
+COPY proto/ ./proto/
+COPY shared/ ./shared/
+
+# Puerto gRPC
+EXPOSE 50051
+
+# Arrancar el servidor coordinador
+CMD ["python", "-c", "from coordinator.server import serve; serve()"]

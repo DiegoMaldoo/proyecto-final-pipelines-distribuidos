@@ -1,3 +1,5 @@
-# Solo para Enrique (preparación de datos de nuScenes)
--r requirements.txt
+# Dependencias exclusivas de preparación de datos nuScenes
 nuscenes-devkit==1.2.0
+numpy==1.26.4
+pandas==2.3.3
+Pillow==12.3.0
