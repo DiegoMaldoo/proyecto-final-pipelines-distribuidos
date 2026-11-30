@@ -1,0 +1,80 @@
+
+services:
+
+  # =====================================
+  # COORDINATOR
+  # =====================================
+  coordinator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.coordinator
+    image: pipelines-coordinator:1.0.0
+    ports:
+      - "50051:50051"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ../results:/app/results
+      - ../checkpoints:/app/checkpoints
+      - ../state:/app/state
+    cpus: 1.0
+    mem_limit: 1g
+    restart: unless-stopped
+    networks:
+      - pipelines-network
+
+  # =====================================
+  # WORKERS
+  # =====================================
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    image: pipelines-worker:1.0.0
+    environment:
+      COORDINATOR_ADDR: coordinator:50051
+      PYTHONUNBUFFERED: "1"
+    command:
+      - sh
+      - -c
+      - 'export WORKER_ID="$${WORKER_ID:-$$(hostname)}"; exec python -m worker.main'
+    volumes:
+      - ../data:/app/data:ro
+      - ../results:/app/results
+      - ../checkpoints:/app/checkpoints
+    cpus: 2.0
+    mem_limit: 3g
+    restart: unless-stopped
+    depends_on:
+      - coordinator
+    networks:
+      - pipelines-network
+    stop_grace_period: 30s
+
+  # =====================================
+  # DASHBOARD
+  # =====================================
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dashboard
+    image: pipelines-dashboard:1.0.0
+    ports:
+      - "8080:8080"
+    environment:
+      COORDINATOR_ADDR: coordinator:50051
+      PYTHONUNBUFFERED: "1"
+    cpus: 0.5
+    mem_limit: 512m
+    restart: unless-stopped
+    depends_on:
+      - coordinator
+    networks:
+      - pipelines-network
+
+# =====================================
+# NETWORK
+# =====================================
+networks:
+  pipelines-network:
+    driver: bridge

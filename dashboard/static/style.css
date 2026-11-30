@@ -1,0 +1,386 @@
+/* Configuración general */
+
+:root {
+    --background: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #4ade80;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --yellow: #facc15;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Encabezado */
+
+.header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header h1 {
+    font-size: 26px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.connection {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.connected {
+    background: #14532d;
+    color: var(--green);
+}
+
+.disconnected {
+    background: #450a0a;
+    color: var(--red);
+}
+
+/* Contenedor principal */
+
+.container {
+    width: 94%;
+    max-width: 1600px;
+    margin: 25px auto;
+}
+
+/* Tarjetas de resumen */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.green {
+    color: var(--green);
+}
+
+.red {
+    color: var(--red);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+/* Paneles */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* Tarjetas de workers */
+
+.workers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.worker-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--muted);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.worker-card.alive {
+    border-left-color: var(--green);
+}
+
+.worker-card.dead {
+    border-left-color: var(--red);
+}
+
+.worker-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.worker-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Tabla de trabajos */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--background);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: rgba(148, 163, 184, 0.05);
+}
+
+/* Estados de los trabajos */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.alive,
+.status.done {
+    color: var(--green);
+    background: #14532d;
+}
+
+.status.dead,
+.status.failed {
+    color: var(--red);
+    background: #450a0a;
+}
+
+.status.running {
+    color: var(--blue);
+    background: #172554;
+}
+
+.status.pending,
+.status.reassigned {
+    color: var(--yellow);
+    background: #422006;
+}
+
+/* Barras de progreso */
+
+.progress-bar {
+    width: 100%;
+    min-width: 100px;
+    height: 9px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.progress-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Trabajos reasignados */
+
+.reassigned-card {
+    background: var(--background);
+    border-left: 4px solid var(--yellow);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.reassigned-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Métricas de entrenamiento */
+
+.metrics-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.metrics-card h3 {
+    margin-bottom: 10px;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Historial de eventos */
+
+.events-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.event {
+    background: var(--background);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--blue);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.event.success {
+    border-left-color: var(--green);
+}
+
+.event.danger {
+    border-left-color: var(--red);
+}
+
+.event.warning {
+    border-left-color: var(--yellow);
+}
+
+.event-time {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Mensajes sin información */
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+}
+
+/* Pie de página */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+}
+
+/* Barras de desplazamiento */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}

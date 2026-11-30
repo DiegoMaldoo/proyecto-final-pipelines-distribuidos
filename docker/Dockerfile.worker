@@ -1,0 +1,38 @@
+
+# Python 3.11 compatible con AMD64 y ARM64
+FROM python:3.11.14-slim-bookworm
+
+# Configuración de Python
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+WORKDIR /app
+
+# Instalar dependencias del proyecto y PyTorch exclusivamente CPU
+COPY requirements.txt ./requirements.txt
+
+RUN pip install --no-cache-dir \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r requirements.txt
+
+# Copiar los módulos necesarios para ejecutar los trabajos
+COPY worker/ ./worker/
+COPY pipelines/ ./pipelines/
+COPY shared/ ./shared/
+COPY proto/ ./proto/
+
+# Directorios de trabajo persistentes
+RUN mkdir -p /app/data /app/results /app/checkpoints
+
+# Variables de conexión
+ENV COORDINATOR_ADDR=coordinator:50051
+
+# Healthcheck provisional: comprueba que el coordinador
+# sea accesible desde el worker mediante TCP.
+# No sustituye la comprobación de registro del worker.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=3 \
+    CMD python -c "import os,socket; h,p=os.environ['COORDINATOR_ADDR'].rsplit(':',1); s=socket.create_connection((h,int(p)),timeout=3); s.close()" || exit 1
+
+# Iniciar el worker
+CMD ["python", "-m", "worker.main"]

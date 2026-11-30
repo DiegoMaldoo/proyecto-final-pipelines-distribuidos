@@ -1,0 +1,32 @@
+
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+
+    image: pipelines-worker:1.0.0
+
+    environment:
+      COORDINATOR_ADDR: "${COORDINATOR_ADDR:?Debes indicar la IP del coordinador}"
+      WORKER_ID: "${WORKER_ID:-worker-lan}"
+
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      - ../data:/app/data:ro
+      - ../results:/app/results
+      - ../checkpoints:/app/checkpoints
+
+    cpus: 2.0
+    mem_limit: 3g
+
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    networks:
+      - worker-network
+
+networks:
+  worker-network:
+    driver: bridge
