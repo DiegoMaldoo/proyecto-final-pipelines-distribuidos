@@ -14,7 +14,7 @@ from proto import training_service_pb2_grpc as pb_grpc
 from shared.constants import HEARTBEAT_INTERVAL_S, WORKER_CAPACITY
 from worker.breaker import CircuitBreaker, CircuitBreakerOpenError
 from worker.executor import BulkheadPool, execute_job
-from worker.retry import retry_with_backoff
+from worker.retry import is_transient_error, retry_with_backoff
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +27,19 @@ def _model_names_to_enums(model_names) -> list:
         except ValueError:
             continue
     return enums
+
+def _register_with_coordinator(stub, reg_req, stop_event, wait_s: float = 2.0):
+    """Reintenta el registro hasta lograrlo: el worker puede arrancar antes que el coordinador."""
+    while not stop_event.is_set():
+        try:
+            return retry_with_backoff(lambda: stub.RegisterWorker(reg_req, timeout=5.0))
+        except grpc.RpcError as exc:
+            if not is_transient_error(exc):
+                raise
+            logger.warning("No se pudo registrar (%s); reintentando en %.0fs",
+                           exc.code(), wait_s)
+            stop_event.wait(wait_s)
+    return None
 
 
 def _heartbeat_loop(
@@ -137,9 +150,10 @@ def run_worker(
         hostname=socket.gethostname(),
         capacity=dict(WORKER_CAPACITY),
     )
-    reg_resp = retry_with_backoff(
-        lambda: breaker.call(lambda: stub.RegisterWorker(reg_req, timeout=5.0))
-    )
+    reg_resp = _register_with_coordinator(stub, reg_req, stop_event)
+    if reg_resp is None:
+        channel.close()
+        return
     hb_interval = float(reg_resp.heartbeat_interval_s or HEARTBEAT_INTERVAL_S)
 
     hb_thread = threading.Thread(
