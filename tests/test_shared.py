@@ -1,6 +1,7 @@
 import json
 import os
 
+from shared import constants
 from shared.utils import atomic_write_json, compute_job_id
 
 
@@ -27,3 +28,17 @@ def test_contrato_grpc_importa():
     from proto import training_service_pb2 as pb
     spec = pb.JobSpec(model_type=pb.LINEAR, config_json="{}", seed=1)
     assert spec.model_type == pb.LINEAR
+
+
+def test_rutas_de_datos_apuntan_al_paquete_versionado():
+    base = f"data/{constants.DATASET_VERSION}"
+    assert constants.DATASET_DIR == base
+    for ruta in (constants.OBJECTS_CSV, constants.CROPS_NPY, constants.CROP_METADATA_CSV,
+                 constants.SPLIT_JSON, constants.FOLDS_JSON, constants.MANIFEST_JSON):
+        assert ruta.startswith(base + "/")
+
+
+def test_best_metric_cubre_todos_los_modelos():
+    assert set(constants.BEST_METRIC) == set(constants.SUPPORTED_MODELS)
+    for nombre, maximizar in constants.BEST_METRIC.values():
+        assert nombre.startswith("val_") and isinstance(maximizar, bool)
