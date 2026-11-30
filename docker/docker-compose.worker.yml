@@ -9,7 +9,7 @@ services:
 
     environment:
       COORDINATOR_ADDR: "${COORDINATOR_ADDR:?Debes indicar la IP del coordinador}"
-      WORKER_ID: "${WORKER_ID:-worker-lan}"
+      WORKER_ID: "${WORKER_ID:?Debes indicar un WORKER_ID único para este equipo}"
 
       PYTHONUNBUFFERED: "1"
 
