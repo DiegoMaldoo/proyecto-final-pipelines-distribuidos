@@ -50,7 +50,7 @@ OBJECT_COLUMNS = [
     "length",
     "height",
     "distance",
-    "visibility", #Agregar visibility level 
+    "visibility",
     "visibility_level",
     "num_lidar_pts",
     "num_radar_pts",

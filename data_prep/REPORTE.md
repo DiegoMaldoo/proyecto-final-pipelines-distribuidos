@@ -114,7 +114,7 @@ Incluye información como:
 - Categoría.
 - Dimensiones.
 - Distancia al vehículo.
-- Visibilidad.
+- Visibilidad: texto descriptivo (`visibility`) y nivel numérico `visibility_level`, entero de 1 a 4 (de menos a más visible).
 - Número de puntos LiDAR.
 - Número de puntos radar.
 - Velocidad y componentes disponibles.
@@ -233,6 +233,8 @@ La evaluación considera:
 
 - Pesos de distribución por clase.
 - Un mínimo de 300 ejemplos por clase y partición.
+- Diferencias entre las proporciones de clase y la distribución global.
+- Una puntuación para comparar candidatos válidos.
 
 El mínimo se estableció en 300 porque la escena
 `cc8c0bf57f984915a77078b10eb33198` concentra 2,568 de los
@@ -243,8 +245,6 @@ escena fuera del conjunto de entrenamiento.
 La partición oficial aprobada asigna esta escena a train para
 mejorar la representación de la clase `otros` durante el
 entrenamiento.
-- Diferencias entre las proporciones de clase y la distribución global.
-- Una puntuación para comparar candidatos válidos.
 
 El score es un criterio interno para comparar particiones. No es una métrica de rendimiento de los modelos.
 
