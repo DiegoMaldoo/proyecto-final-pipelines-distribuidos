@@ -1,35 +1,90 @@
-# Entornos y caché de Python
+
+# ==========================================
+# ENTORNOS Y CACHÉ DE PYTHON
+# ==========================================
+
 .venv/
+.venv-*/
 venv/
+env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Datos pesados (nuScenes y derivados): NUNCA a GitHub
+# ==========================================
+# DATOS PESADOS (nuScenes y derivados)
+# NUNCA SUBIR A GITHUB
+# ==========================================
+
 data/*
 !data/.gitkeep
+
 nuscenes/
+datasets/
+
+# Archivos de datos
 *.npy
 *.npz
 *.csv
 *.h5
+*.hdf5
+*.parquet
 *.zip
 *.tar
 *.tar.gz
 
-# Modelos, checkpoints y resultados de entrenamiento
+# Datos temporales de preparación
+data/.staging/
+data/.backup/
+*.tmp
+
+# ==========================================
+# MODELOS, CHECKPOINTS Y RESULTADOS
+# ==========================================
+
 checkpoints/
 results/
 state/
+runs/
+logs/
+
 *.pt
 *.pth
 *.pkl
 *.joblib
 *.ckpt
+*.onnx
+*.safetensors
 
-# Sistema y editores
+# ==========================================
+# SISTEMA Y EDITORES
+# ==========================================
+
 .DS_Store
+.AppleDouble
+.LSOverride
 Thumbs.db
 .idea/
 .vscode/
+
+# ==========================================
+# VARIABLES DE ENTORNO Y SECRETOS
+# ==========================================
+
 .env
+.env.*
+!.env.example
+
+# ==========================================
+# ARCHIVOS TEMPORALES
+# ==========================================
+
+*.log
+*.bak
+*.swp
+*.swo
+*~
