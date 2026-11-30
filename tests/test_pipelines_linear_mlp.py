@@ -16,16 +16,19 @@ def cfg_paths(tmp_path):
     n = 600
     scenes = [f"scene_{i}" for i in range(10)]
     df = pd.DataFrame({
-        "categoria": rng.choice(["vehiculo", "peaton", "otros"], n),
-        "ancho": rng.uniform(0.5, 3, n), "largo": rng.uniform(0.5, 6, n),
-        "alto": rng.uniform(0.5, 3, n), "distancia": rng.uniform(2, 60, n),
-        "visibilidad": rng.integers(1, 5, n).astype(float),
-        "num_radar_pts": rng.integers(0, 20, n), "velocidad": rng.uniform(0, 15, n),
+        "annotation_token": [f"ann_{i}" for i in range(n)],      # único por fila
+        "sample_token": [f"sample_{i % 50}" for i in range(n)],
         "scene_token": rng.choice(scenes, n),
+        "category": rng.choice(["vehicle.car", "human.pedestrian.adult", "movable_object.barrier"], n),
+        "width": rng.uniform(0.5, 3, n), "length": rng.uniform(0.5, 6, n),
+        "height": rng.uniform(0.5, 3, n), "distance": rng.uniform(2, 60, n),
+        "visibility_level": rng.integers(1, 5, n).astype(float),
+        "num_radar_pts": rng.integers(0, 20, n),
+        "velocity": rng.uniform(0, 15, n),
     })
-    df["num_lidar_pts"] = (300 / df["distancia"] * df["ancho"] * df["alto"]
-                           + 5 * df["visibilidad"] + rng.normal(0, 2, n))
-    df.loc[3, "ancho"] = np.nan  # un hueco, para probar el relleno
+    df["num_lidar_pts"] = (300 / df["distance"] * df["width"] * df["height"]
+                           + 5 * df["visibility_level"] + rng.normal(0, 2, n))
+    df.loc[3, "width"] = np.nan  # un hueco, para probar el relleno
     csv, split = tmp_path / "objetos.csv", tmp_path / "split.json"
     df.to_csv(csv, index=False)
     split.write_text(json.dumps({"train": scenes[:6], "val": scenes[6:8], "test": scenes[8:]}))
@@ -95,3 +98,11 @@ def test_mlp_reanudar_da_lo_mismo(cfg_paths):
     reanudado = p.run(on_progress=lambda e, t, l: seen.append(e), resume_checkpoint=ckpt)["metrics"]
     assert seen == [4, 5, 6]                     # no repitio las epocas 1-3
     assert reanudado == completo
+
+def test_variables_de_entrada_no_incluyen_identificadores(cfg_paths):
+    p = make("LINEAR", {"model": "ridge", "alpha": 1.0}, cfg_paths)
+    nombres = p.load_tabular_data().feature_names
+    assert not any("token" in nombre for nombre in nombres)
+    assert "num_radar_pts" not in nombres
+    assert "velocity" not in nombres
+    assert len(nombres) < 20      # con tokens como dummies serian ~600

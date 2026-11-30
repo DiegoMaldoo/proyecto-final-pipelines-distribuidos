@@ -25,11 +25,7 @@ ProgressCallback = Callable[[int, int, float], None]  # (epoca, total_epocas, lo
 
 # Columna que dice a que escena pertenece cada objeto (la usa la particion).
 SCENE_COLUMN = "scene_token"
-# Columnas que NUNCA son variables de entrada (ademas del objetivo y la escena).
-# La tarea es predecir num_lidar_pts con distancia, tamano, categoria y visibilidad.
-# Si Enrique nombra distinto las columnas, se puede fijar la lista exacta con
-# config["feature_columns"] sin tocar este archivo.
-DEFAULT_EXCLUDED_FEATURES = ("num_radar_pts", "velocidad")
+DEFAULT_FEATURE_COLUMNS = ("width", "length", "height", "distance", "category", "visibility_level")
 
 
 @dataclass
@@ -83,10 +79,7 @@ class BasePipeline(ABC):
             if col not in df.columns:
                 raise ValueError(f"Falta la columna '{col}' en {csv_path}")
 
-        features = self.config.get("feature_columns")
-        if not features:
-            excluded = {target, SCENE_COLUMN, *DEFAULT_EXCLUDED_FEATURES}
-            features = [c for c in df.columns if c not in excluded]
+        features = self.config.get("feature_columns") or list(DEFAULT_FEATURE_COLUMNS)
         missing = [c for c in features if c not in df.columns]
         if missing:
             raise ValueError(f"Columnas de entrada que no existen en el CSV: {missing}")
