@@ -66,7 +66,7 @@ CANDIDATE_SPLITS = (
 # VALIDACIÓN Y EXPERIMENTACIÓN
 # ============================================================
 
-MIN_EXAMPLES_PER_CLASS = 500
+MIN_EXAMPLES_PER_CLASS = 300
 
 CLASS_WEIGHTS = {
     "vehiculo": 0.40,

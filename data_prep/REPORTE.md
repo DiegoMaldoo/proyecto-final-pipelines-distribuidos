@@ -232,7 +232,17 @@ La búsqueda evalúa las asignaciones posibles, calcula las distribuciones de cl
 La evaluación considera:
 
 - Pesos de distribución por clase.
-- Un mínimo de 500 ejemplos por clase y partición.
+- Un mínimo de 300 ejemplos por clase y partición.
+
+El mínimo se estableció en 300 porque la escena
+`cc8c0bf57f984915a77078b10eb33198` concentra 2,568 de los
+3,840 ejemplos de la clase `otros`. Al exigir 500 ejemplos
+por clase y partición, las alternativas válidas dejaban esta
+escena fuera del conjunto de entrenamiento.
+
+La partición oficial aprobada asigna esta escena a train para
+mejorar la representación de la clase `otros` durante el
+entrenamiento.
 - Diferencias entre las proporciones de clase y la distribución global.
 - Una puntuación para comparar candidatos válidos.
 
@@ -244,26 +254,26 @@ La búsqueda es informativa: **no modifica automáticamente la partición oficia
 
 La partición oficial aprobada es 5/3/2:
 
-| Conjunto | Escenas | Recortes |
-|---|---:|---:|
-| Train | 5 | 7,748 |
-| Validación | 3 | 8,067 |
-| Test | 2 | 2,707 |
-| **Total** | **10** | **18,522** |
+| Conjunto | Escenas | Recortes | Vehículos | Peatones | Otros |
+|---|---:|---:|---:|---:|---:|
+| Train | 5 | 12,215 | 5,958 | 3,435 | 2,822 |
+| Validación | 3 | 3,600 | 2,285 | 976 | 339 |
+| Test | 2 | 2,707 | 1,399 | 629 | 679 |
+| **Total** | **10** | **18,522** | **9,642** | **5,040** | **3,840** |
 
-Distribución por clase:
+La escena `cc8c0bf57f984915a77078b10eb33198`, que concentra
+2,568 ejemplos de la clase `otros`, se encuentra en train.
 
-| Clase | Train | Validación | Test |
-|---|---:|---:|---:|
-| Vehículo | 4,984 | 3,259 | 1,399 |
-| Peatón | 2,189 | 2,222 | 629 |
-| Otros | 575 | 2,586 | 679 |
+**Consideraciones experimentales:**
 
-Se identificó una concentración importante de la clase `otros` en una escena asignada a validación. Esta condición refleja la distribución natural del dataset.
-
-No se deben mover recortes aleatoriamente entre conjuntos para equilibrar las clases, porque se rompería la separación por escenas.
-
-El desbalance debe analizarse durante los experimentos de entrenamiento.
+- La clase `otros` tiene 339 ejemplos en validación, por lo que
+  sus métricas pueden presentar mayor variabilidad.
+- El conjunto de test contiene únicamente dos escenas.
+- Se recomienda complementar accuracy con balanced accuracy
+  y matriz de confusión, prestando atención al rendimiento
+  individual de cada clase.
+- La partición se realiza por escena para evitar que imágenes
+  de una misma escena aparezcan en diferentes conjuntos.
 
 ## 7. Validación cruzada
 

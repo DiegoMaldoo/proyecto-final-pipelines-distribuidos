@@ -57,6 +57,7 @@ REQUIRED_OBJECT_COLUMNS = {
     "height",
     "distance",
     "visibility",
+    "visibility_level",
     "num_lidar_pts",
     "num_radar_pts",
     "velocity_x",
@@ -84,6 +85,7 @@ NUMERIC_OBJECT_COLUMNS = {
     "length",
     "height",
     "distance",
+    "visibility_level",
     "num_lidar_pts",
     "num_radar_pts",
 }
@@ -373,11 +375,23 @@ def verify_dataset(dataset_root=DATASET_ROOT):
         errors.append("Hay campos esenciales nulos en los metadatos.")
 
     for column in NUMERIC_OBJECT_COLUMNS:
-        values = objects[column]
+        values = pd.to_numeric(
+            objects[column],
+            errors="coerce",
+        )
 
-    if not np.isfinite(values).all():
+        if not np.isfinite(values).all():
+            errors.append(
+                f"Hay valores no numéricos, nulos o infinitos "
+                f"en objetos.csv: {column}"
+            )
+
+    # La visibilidad de nuScenes debe estar entre los niveles 1 y 4.
+    visibility_levels = objects["visibility_level"]
+
+    if not visibility_levels.isin([1, 2, 3, 4]).all():
         errors.append(
-            f"Hay valores no numéricos, nulos o infinitos en objetos.csv: {column}"
+            "visibility_level contiene valores fuera del rango 1-4."
         )
 
     for column in VELOCITY_COLUMNS:

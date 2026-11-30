@@ -50,7 +50,8 @@ OBJECT_COLUMNS = [
     "length",
     "height",
     "distance",
-    "visibility",
+    "visibility", #Agregar visibility level 
+    "visibility_level",
     "num_lidar_pts",
     "num_radar_pts",
     "velocity_x",
@@ -166,9 +167,11 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
         if visibility_token not in visibility_cache:
             visibility_cache[visibility_token] = nusc.get(
                 "visibility", visibility_token
-            )["description"]
+            )
 
-        visibility = visibility_cache[visibility_token]
+        visibility_record = visibility_cache[visibility_token]
+        visibility = visibility_record["description"]
+        visibility_level = int(visibility_record["token"])
 
         # Dimensiones: width, length, height.
         width, length, height = annotation["size"]
@@ -209,6 +212,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
             "height": float(height),
             "distance": distance,
             "visibility": visibility,
+            "visibility_level": visibility_level,
             "num_lidar_pts": annotation["num_lidar_pts"],
             "num_radar_pts": annotation["num_radar_pts"],
             "velocity_x": velocity_x,
