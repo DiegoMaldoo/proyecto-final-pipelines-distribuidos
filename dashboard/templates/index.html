@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Distributed Training Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Distributed Training Dashboard</h1>
+            <p>Sistema de entrenamiento distribuido</p>
+        </div>
+
+        <div id="connection-status" class="connection disconnected">
+            ● Desconectado
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Tarjetas de resumen -->
+        <section class="stats">
+
+            <div class="stat-card green">
+                <h3>Workers activos</h3>
+                <span id="workers-active">0</span>
+            </div>
+
+            <div class="stat-card red">
+                <h3>Workers caídos</h3>
+                <span id="workers-dead">0</span>
+            </div>
+
+            <div class="stat-card blue">
+                <h3>En ejecución</h3>
+                <span id="jobs-running">0</span>
+            </div>
+
+            <div class="stat-card yellow">
+                <h3>Trabajos pendientes</h3>
+                <span id="jobs-pending">0</span>
+            </div>
+
+            <div class="stat-card green">
+                <h3>Completados</h3>
+                <span id="jobs-done">0</span>
+            </div>
+
+            <div class="stat-card red">
+                <h3>Fallidos</h3>
+                <span id="jobs-failed">0</span>
+            </div>
+
+        </section>
+
+        <!-- Estado de los workers -->
+        <section class="panel">
+
+            <h2>Estado de los workers</h2>
+
+            <div id="workers-list" class="workers-grid">
+                <p class="empty">
+                    Esperando workers...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Tabla de trabajos -->
+        <section class="panel">
+
+            <h2>Trabajos de entrenamiento</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID del trabajo</th>
+                            <th>Worker</th>
+                            <th>Estado</th>
+                            <th>Época</th>
+                            <th>Loss</th>
+                            <th>Progreso</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobs-table">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No hay trabajos registrados
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Reasignación de trabajos -->
+        <section class="panel">
+
+            <h2>Reasignación de trabajos</h2>
+
+            <div id="reassigned-jobs">
+                <p class="empty">
+                    No hay trabajos reasignados
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Métricas finales -->
+        <section class="panel">
+
+            <h2>Métricas de entrenamiento</h2>
+
+            <div id="metrics-list">
+                <p class="empty">
+                    Esperando resultados...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Historial de eventos -->
+        <section class="panel">
+
+            <h2>Historial de eventos</h2>
+
+            <div id="events-list" class="events-list">
+                <p class="empty">
+                    Esperando eventos del coordinador...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Sistema de pipelines distribuidos | Dashboard de monitoreo
+    </footer>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+
+</body>
+</html>
