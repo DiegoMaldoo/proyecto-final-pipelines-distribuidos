@@ -2,7 +2,7 @@ import hashlib
 import threading
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from typing import Optional
 
 from coordinator.grid import generate_grid
@@ -116,7 +116,32 @@ class JobQueue:
                     for job in jobs
                 ],
             }
-                
+
+    def to_dict(self) -> dict:
+        with self._lock:
+            return {
+                "version": 1,
+                "jobs": [asdict(job) for job in self._jobs.values()],
+                "pending": list(self._pending),
+                "grids": [asdict(grid) for grid in self._grids.values()],
+            }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "JobQueue":
+        queue= cls()
+        for item in data["jobs"]:
+            job = Job(**item)
+            queue._jobs[job.job_id] = job
+        for job_id in data["pending"]:
+            queue._pending.append(job_id)
+        for job in queue._jobs.values():
+            if job.state == pb.RUNNING:
+                queue._requeue(job, "reinicio del coordinador")
+        for item in data["grids"]:
+            grid = Grid(**item)
+            queue._grids[grid.grid_id] = grid
+        return queue
+    
     def get(self, job_id: str):
         with self._lock:
             return self._jobs.get(job_id)
