@@ -1,15 +1,23 @@
 import json
 import os
+import logging
+import signal
+import threading
+from concurrent import futures
 
 import grpc
 
 from coordinator.events import EventBus
 from coordinator.health import WorkerRegistry
 from coordinator.job_queue import JobQueue
+from coordinator.state_store import StateStore
 from proto import training_service_pb2 as pb
 from proto import training_service_pb2_grpc as pb_grpc
-from shared.constants import CHECKPOINTS_DIR, HEARTBEAT_INTERVAL_S, JOB_TIMEOUT_S
+from shared.constants import CHECKPOINTS_DIR, HEARTBEAT_INTERVAL_S, JOB_TIMEOUT_S, COORDINATOR_PORT
 from shared.utils import canonical_json
+
+WATCH_POLL_S = 1.0
+log = logging.getLogger("coordinator")
 
 def _nombre_modelo(model_type: int) -> str:
     try:
@@ -124,7 +132,7 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
     def ListJobs(self, request, context):
         return pb.ListJobsResponse(jobs=[_estado(job) for job in self.queue.list_jobs()])
 
-        # ------------------------------------------------------------ workers
+        # workers
     def RegisterWorker(self, request, context):
         if not request.worker_id:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "worker_id vacío")
@@ -199,7 +207,35 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
             self._persist()
         return pb.Ack(accepted=accepted, duplicate=duplicate)
 
-    # ----------------------------------------------------------- auxiliares
+    # eventos
+    def WatchEvents(self, request, context):
+        suscripcion = self.bus.subscribe(replay=True)
+        try:
+            while context.is_active():
+                evento = suscripcion.get(timeout=WATCH_POLL_S)
+                if evento is not None:
+                    yield evento
+        finally:
+            suscripcion.close()
+
+    # vigilancia
+    def check_health(self, now=None) -> None:
+        cambios = False
+        for worker_id in self.registry.find_dead(now):
+            self.bus.publish(pb.WORKER_DEAD, worker_id=worker_id,
+                             message="sin latidos")
+            for job_id in self.queue.requeue_worker_jobs(worker_id, "worker caído"):
+                self._publicar_resultado_de_reintento(job_id, worker_id)
+                self._publicar_grids_terminados(job_id)
+                cambios = True
+        for job_id in self.queue.requeue_expired(now):
+            self._publicar_resultado_de_reintento(job_id, "")
+            self._publicar_grids_terminados(job_id)
+            cambios = True
+        if cambios:
+            self._persist()
+
+    # auxiliares
     def _checkpoint_de(self, job) -> str:
         ruta = os.path.join(self.checkpoints_dir, job.job_id, "ckpt.pt")
         if job.attempts > 1 and os.path.exists(ruta):
@@ -219,3 +255,56 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
         for grid_id in self.queue.grid_ids_for_job(job_id):
             if self.queue.get_grid_result(grid_id)["finished"]:
                 self.bus.publish(pb.GRID_DONE, message=grid_id)
+
+
+def iniciar_monitor(servicio, intervalo: float = HEARTBEAT_INTERVAL_S):
+    detener = threading.Event()
+
+    def bucle():
+        while not detener.is_set():
+            try:
+                servicio.check_health()
+            except Exception:
+                log.exception("fallo en la revisión de salud")
+            detener.wait(intervalo)
+
+    hilo = threading.Thread(target=bucle, name="monitor-salud", daemon=True)
+    hilo.start()
+    return hilo, detener
+
+
+def crear_servidor(servicio, puerto: int = COORDINATOR_PORT, max_workers: int = 32):
+    servidor = grpc.server(futures.ThreadPoolExecutor(max_workers=max_workers))
+    pb_grpc.add_CoordinatorServicer_to_server(servicio, servidor)
+    puerto_real = servidor.add_insecure_port(f"0.0.0.0:{puerto}")
+    if puerto_real == 0:
+        raise RuntimeError(f"No se pudo abrir el puerto {puerto}")
+    return servidor, puerto_real
+
+
+def serve(puerto: int = COORDINATOR_PORT) -> None:
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    store = StateStore()
+    queue = store.load()
+    servicio = CoordinatorServicer(queue=queue, store=store)
+    servidor, puerto_real = crear_servidor(servicio, puerto)
+    servidor.start()
+    hilo, detener = iniciar_monitor(servicio)
+
+    def apagar(*_):
+        log.info("Apagando el coordinador...")
+        detener.set()
+        servidor.stop(grace=2)
+
+    signal.signal(signal.SIGTERM, apagar)
+    signal.signal(signal.SIGINT, apagar)
+    log.info("Coordinador escuchando en el puerto %d (%d trabajos cargados)",
+             puerto_real, len(queue.list_jobs()))
+    servidor.wait_for_termination()
+    hilo.join(timeout=2.0)
+    servicio._persist()
+
+
+if __name__ == "__main__":
+    serve()
