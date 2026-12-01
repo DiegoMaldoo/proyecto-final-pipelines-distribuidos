@@ -47,7 +47,7 @@ class JobQueue:
         self._jobs: dict[str, Job] = {}
         self._pending: deque[str] = deque()
         self._lock = threading.Lock()
-        self._grids: dict[str, Grid] = {}
+        self._grids: dict[str, Grid] = {}  
     def submit(self, model_type: str, config: dict, dataset_version: str, seed: int):
         model_type = model_type.upper()
         if model_type not in SUPPORTED_MODELS:
@@ -232,3 +232,18 @@ class JobQueue:
     def list_jobs(self) -> list:
         with self._lock:
             return list(self._jobs.values())
+
+    def report_progress(self, job_id: str, worker_id: str, epoch: int,
+                        total_epochs: int, loss: float) -> bool:
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None or job.state != pb.RUNNING or job.worker_id != worker_id:
+                return False
+            job.epoch = epoch
+            job.total_epochs = total_epochs
+            job.last_loss = loss
+            return True
+
+    def grid_ids_for_job(self, job_id: str) -> list:
+        with self._lock:
+            return [g.grid_id for g in self._grids.values() if job_id in g.job_ids]
