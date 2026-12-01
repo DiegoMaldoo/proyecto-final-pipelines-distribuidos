@@ -2,7 +2,7 @@ import hashlib
 import threading
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from typing import Optional
 
 from coordinator.grid import generate_grid
@@ -47,7 +47,7 @@ class JobQueue:
         self._jobs: dict[str, Job] = {}
         self._pending: deque[str] = deque()
         self._lock = threading.Lock()
-        self._grids: dict[str, Grid] = {}
+        self._grids: dict[str, Grid] = {}  
     def submit(self, model_type: str, config: dict, dataset_version: str, seed: int):
         model_type = model_type.upper()
         if model_type not in SUPPORTED_MODELS:
@@ -116,7 +116,32 @@ class JobQueue:
                     for job in jobs
                 ],
             }
-                
+
+    def to_dict(self) -> dict:
+        with self._lock:
+            return {
+                "version": 1,
+                "jobs": [asdict(job) for job in self._jobs.values()],
+                "pending": list(self._pending),
+                "grids": [asdict(grid) for grid in self._grids.values()],
+            }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "JobQueue":
+        queue= cls()
+        for item in data["jobs"]:
+            job = Job(**item)
+            queue._jobs[job.job_id] = job
+        for job_id in data["pending"]:
+            queue._pending.append(job_id)
+        for job in queue._jobs.values():
+            if job.state == pb.RUNNING:
+                queue._requeue(job, "reinicio del coordinador")
+        for item in data["grids"]:
+            grid = Grid(**item)
+            queue._grids[grid.grid_id] = grid
+        return queue
+    
     def get(self, job_id: str):
         with self._lock:
             return self._jobs.get(job_id)
@@ -204,3 +229,21 @@ class JobQueue:
                     self._retry_or_fail(job, "plazo vencido")
                     affected.append(job.job_id)
             return affected
+    def list_jobs(self) -> list:
+        with self._lock:
+            return list(self._jobs.values())
+
+    def report_progress(self, job_id: str, worker_id: str, epoch: int,
+                        total_epochs: int, loss: float) -> bool:
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None or job.state != pb.RUNNING or job.worker_id != worker_id:
+                return False
+            job.epoch = epoch
+            job.total_epochs = total_epochs
+            job.last_loss = loss
+            return True
+
+    def grid_ids_for_job(self, job_id: str) -> list:
+        with self._lock:
+            return [g.grid_id for g in self._grids.values() if job_id in g.job_ids]
