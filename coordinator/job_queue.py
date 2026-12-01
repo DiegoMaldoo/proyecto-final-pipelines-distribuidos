@@ -229,3 +229,6 @@ class JobQueue:
                     self._retry_or_fail(job, "plazo vencido")
                     affected.append(job.job_id)
             return affected
+    def list_jobs(self) -> list:
+        with self._lock:
+            return list(self._jobs.values())
