@@ -1,14 +1,14 @@
+import hashlib
 import threading
 import time
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Optional
 
+from coordinator.grid import generate_grid
 from proto import training_service_pb2 as pb
-from shared.constants import SUPPORTED_MODELS
+from shared.constants import BEST_METRIC, JOB_MAX_ATTEMPTS, JOB_TIMEOUT_S, SUPPORTED_MODELS
 from shared.utils import compute_job_id
-from shared.constants import JOB_MAX_ATTEMPTS, SUPPORTED_MODELS
-from shared.constants import JOB_MAX_ATTEMPTS, JOB_TIMEOUT_S, SUPPORTED_MODELS
 
 @dataclass
 class Job:
@@ -28,6 +28,12 @@ class Job:
     assigned_at: Optional[float] = None
     created_at: float = field(default_factory=time.time)
 
+@dataclass
+class Grid:
+    grid_id: str
+    model_type: str
+    job_ids: list
+
 VALID_TRANSITIONS = {
     pb.PENDING:    {pb.RUNNING},
     pb.RUNNING:    {pb.DONE, pb.FAILED, pb.REASSIGNED},
@@ -41,6 +47,7 @@ class JobQueue:
         self._jobs: dict[str, Job] = {}
         self._pending: deque[str] = deque()
         self._lock = threading.Lock()
+        self._grids: dict[str, Grid] = {}
     def submit(self, model_type: str, config: dict, dataset_version: str, seed: int):
         model_type = model_type.upper()
         if model_type not in SUPPORTED_MODELS:
@@ -60,7 +67,56 @@ class JobQueue:
             )
             self._pending.append(job_id)
             return job_id, False
-        
+
+    def submit_grid(self, model_type: str, base_config: dict, param_grid: dict,
+                    dataset_version: str, seed: int):
+        model_type = model_type.upper()
+        configs = generate_grid(base_config, param_grid)
+
+        job_ids = []
+        for config in configs:
+            job_id, _ = self.submit(model_type, config, dataset_version, seed)
+            job_ids.append(job_id)
+        job_ids = list(dict.fromkeys(job_ids))
+
+        grid_id = hashlib.sha256("".join(sorted(job_ids)).encode()).hexdigest()
+        with self._lock:
+            self._grids.setdefault(grid_id, Grid(grid_id, model_type, job_ids))
+        return grid_id, job_ids
+    def get_grid_result(self, grid_id: str) -> dict:
+        with self._lock:
+            grid = self._grids[grid_id]
+            jobs = [self._jobs[job_id] for job_id in grid.job_ids]
+            metric_name, maximize = BEST_METRIC[grid.model_type]
+
+            finished = all(job.state in (pb.DONE, pb.FAILED) for job in jobs)
+            candidatos = [
+                job for job in jobs
+                if job.state == pb.DONE and metric_name in job.result["metrics"]
+            ]
+
+            best_job_id = ""
+            if finished and candidatos:
+                elegir = max if maximize else min
+                mejor = elegir(candidatos, key=lambda job: job.result["metrics"][metric_name])
+                best_job_id = mejor.job_id
+
+            return {
+                "grid_id": grid_id,
+                "finished": finished,
+                "metric_name": metric_name,
+                "best_job_id": best_job_id,
+                "jobs": [
+                    {
+                        "job_id": job.job_id,
+                        "state": job.state,
+                        "config": job.config,
+                        "metrics": (job.result or {}).get("metrics", {}),
+                    }
+                    for job in jobs
+                ],
+            }
+                
     def get(self, job_id: str):
         with self._lock:
             return self._jobs.get(job_id)
