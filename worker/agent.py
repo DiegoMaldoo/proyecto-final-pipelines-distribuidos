@@ -50,6 +50,7 @@ def _heartbeat_loop(
     stop_event: threading.Event,
     running_jobs: Set[str],
     jobs_lock: threading.Lock,
+    reg_req: Optional[pb.RegisterWorkerRequest] = None,
 ) -> None:
     while not stop_event.is_set():
         with jobs_lock:
@@ -62,7 +63,13 @@ def _heartbeat_loop(
             mem_percent=0.0,
         )
         try:
-            stub.Heartbeat(req, timeout=5.0)
+            resp = stub.Heartbeat(req, timeout=5.0)
+            if not resp.ack and reg_req is not None:
+                # El coordinador no nos reconoce (nos dio por caidos o se reinicio):
+                # hay que registrarse de nuevo o nunca volveremos a recibir trabajo.
+                logger.warning("El coordinador no reconoce a %s; registrando de nuevo",
+                               worker_id)
+                _register_with_coordinator(stub, reg_req, stop_event)
         except grpc.RpcError as exc:
             logger.warning("Heartbeat fallo para %s: %s", worker_id, exc.code())
         stop_event.wait(interval_s)
@@ -166,6 +173,7 @@ def run_worker(
             stop_event,
             running_jobs,
             jobs_lock,
+            reg_req,
         ),
         daemon=True,
     )
