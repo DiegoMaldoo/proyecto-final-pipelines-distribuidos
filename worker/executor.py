@@ -1,7 +1,8 @@
-"""Ejecucion de trabajos con bulkhead por modelo, timeout, checkpoints y escritura atomica."""
-import concurrent.futures
+"""Ejecucion de trabajos con bulkhead por modelo, timeout en proceso hijo, checkpoints y escritura atomica."""
 import json
+import multiprocessing
 import os
+import queue
 import threading
 import time
 from typing import Any, Callable, Dict, List, Optional
@@ -93,13 +94,50 @@ def _save_job_outputs(
     }
 
 
+def _run_pipeline_process(
+    model_type: str,
+    config: Dict[str, Any],
+    seed: int,
+    job_id: str,
+    resume_ckpt: Optional[str],
+    msg_queue: Any,
+) -> None:
+    """Punto de entrada del proceso hijo que ejecuta el pipeline."""
+    try:
+        set_global_seed(seed)
+        pipeline_cls = pipelines_base.get_pipeline(model_type)
+        pipeline = pipeline_cls(config=config, seed=seed, job_id=job_id)
+
+        def child_on_progress(epoch: int, total_epochs: int, loss: float) -> None:
+            msg_queue.put(("progress", int(epoch), int(total_epochs), float(loss)))
+
+        raw_result = pipeline.run(
+            on_progress=child_on_progress,
+            resume_checkpoint=resume_ckpt,
+        )
+        msg_queue.put(("result", raw_result))
+    except BaseException as exc:
+        msg_queue.put(("error", f"{type(exc).__name__}: {exc}"))
+
+
+def _terminate_process(proc: Any) -> None:
+    """Termina un proceso hijo de forma ordenada y fuerza kill si no responde."""
+    if not proc.is_alive():
+        return
+    proc.terminate()
+    proc.join(timeout=2.0)
+    if proc.is_alive():
+        proc.kill()
+        proc.join(timeout=2.0)
+
+
 def execute_job(
     assignment: pb.JobAssignment,
     on_progress: Optional[ProgressCallback] = None,
     results_dir: str = RESULTS_DIR,
     checkpoints_dir: str = CHECKPOINTS_DIR,
 ) -> Dict[str, Any]:
-    """Ejecuta un JobAssignment usando pipelines.base.get_pipeline y guarda resultados atomicamente."""
+    """Ejecuta un JobAssignment en un proceso hijo con timeout real y guarda resultados atomicamente."""
     spec = assignment.spec
     model_type = _resolve_model_type(spec.model_type)
     config = json.loads(spec.config_json) if spec.config_json else {}
@@ -114,26 +152,61 @@ def execute_job(
     else:
         os.makedirs(os.path.join(checkpoints_dir, assignment.job_id), exist_ok=True)
 
-    pipeline_cls = pipelines_base.get_pipeline(model_type)
-    pipeline = pipeline_cls(config=config, seed=seed, job_id=assignment.job_id)
+    ctx = multiprocessing.get_context("spawn")
+    msg_queue = ctx.Queue()
+    proc = ctx.Process(
+        target=_run_pipeline_process,
+        args=(model_type, config, seed, assignment.job_id, resume_ckpt, msg_queue),
+        daemon=True,
+    )
 
     start = time.monotonic()
-    executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-    future = executor.submit(
-        pipeline.run,
-        on_progress=on_progress,
-        resume_checkpoint=resume_ckpt,
-    )
-    try:
-        raw_result = future.result(timeout=timeout_s)
-    except concurrent.futures.TimeoutError as exc:
-        executor.shutdown(wait=False)
-        raise TimeoutError(
-            f"Trabajo {assignment.job_id} excedio el timeout de {timeout_s}s"
-        ) from exc
-    else:
-        executor.shutdown(wait=True)
+    deadline = start + timeout_s
+    raw_result: Optional[Dict[str, Any]] = None
+    proc.start()
 
+    try:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                _terminate_process(proc)
+                raise TimeoutError(
+                    f"Trabajo {assignment.job_id} excedio el timeout de {timeout_s}s"
+                )
+
+            try:
+                msg = msg_queue.get(timeout=min(0.2, remaining))
+            except queue.Empty:
+                if not proc.is_alive():
+                    try:
+                        msg = msg_queue.get_nowait()
+                    except queue.Empty:
+                        proc.join(timeout=1.0)
+                        raise RuntimeError(
+                            f"Proceso hijo del trabajo {assignment.job_id} termino inesperadamente "
+                            f"(exitcode={proc.exitcode})"
+                        )
+                else:
+                    continue
+
+            kind = msg[0]
+            if kind == "progress":
+                if on_progress is not None:
+                    on_progress(msg[1], msg[2], msg[3])
+            elif kind == "result":
+                raw_result = msg[1]
+                proc.join(timeout=2.0)
+                break
+            elif kind == "error":
+                proc.join(timeout=2.0)
+                raise RuntimeError(msg[1])
+    finally:
+        if proc.is_alive():
+            _terminate_process(proc)
+        msg_queue.close()
+        msg_queue.join_thread()
+
+    assert raw_result is not None
     elapsed = time.monotonic() - start
     if "train_seconds" not in raw_result:
         raw_result["train_seconds"] = elapsed
