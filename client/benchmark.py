@@ -19,6 +19,7 @@ from time import perf_counter
 from client.api import submit_grid, wait_for_grid
 from client.baseline import run_baseline
 from client.reference_set import reference_grids
+from proto import training_service_pb2 as pb
 from shared.constants import BEST_METRIC
 
 
@@ -262,6 +263,18 @@ def _run_distributed(addr: str, nodes: int) -> dict:
             f"Recibidos: {len(distributed_results)}."
         )
 
+    not_done = [
+        result.job_id
+        for result in distributed_results
+        if result.state != pb.DONE
+    ]
+
+    if not_done:
+        raise RuntimeError(
+            f"{len(not_done)} trabajos no terminaron en DONE: "
+            f"{sorted(not_done)}"
+        )
+
     workers = sorted({
         result.worker_id
         for result in distributed_results
@@ -290,6 +303,7 @@ def run_benchmark(
     addr: str,
     nodes: int,
     repeats: int = 3,
+    reset_hook=None,
 ) -> dict:
     """
     Ejecuta y resume las repeticiones del benchmark.
@@ -298,11 +312,11 @@ def run_benchmark(
         addr: dirección del coordinador, por ejemplo localhost:50051.
         nodes: cantidad de workers esperada (1, 2 o 4).
         repeats: número de repeticiones independientes.
-
-    IMPORTANTE:
-        Antes de cada repetición distribuida se debe limpiar el estado
-        del coordinador y reiniciar el entorno para evitar que la
-        idempotencia reutilice trabajos anteriores.
+        reset_hook: función sin argumentos que deja el coordinador sin
+            trabajos. Se llama antes de cada ejecución distribuida,
+            porque la idempotencia haría que un grid ya ejecutado
+            devolviera sus resultados guardados sin volver a entrenar.
+            Es obligatoria si repeats > 1.
     """
     if nodes not in (1, 2, 4):
         raise ValueError("nodes debe ser 1, 2 o 4.")
@@ -312,6 +326,13 @@ def run_benchmark(
 
     if not addr:
         raise ValueError("La dirección del coordinador no puede estar vacía.")
+
+    if repeats > 1 and reset_hook is None:
+        raise ValueError(
+            "Con varias repeticiones se necesita reset_hook (--reset-cmd): "
+            "sin limpiar el estado, la idempotencia devuelve los resultados "
+            "guardados y el tiempo medido no es real."
+        )
 
     repetitions = []
 
@@ -326,6 +347,11 @@ def run_benchmark(
             raise RuntimeError(
                 "El baseline no completó los 34 trabajos."
             )
+
+        # Estado limpio: que el coordinador no reutilice resultados.
+        if reset_hook is not None:
+            print("[BENCHMARK] Limpiando el estado del coordinador...")
+            reset_hook()
 
         # Ejecución distribuida.
         print(f"[BENCHMARK] Ejecutando con {nodes} workers...")

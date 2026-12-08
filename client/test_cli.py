@@ -174,3 +174,105 @@ def test_list_command(monkeypatch, capsys):
     assert len(output) == 2
     assert output[0]["job_id"] == "job-1"
     assert output[1]["job_id"] == "job-2"
+
+# ---------------------------------------------------------------
+# Subcomando benchmark
+# ---------------------------------------------------------------
+
+import grpc
+import pytest
+
+
+def test_build_parser_benchmark_valores_por_defecto():
+    args = cli.build_parser().parse_args(["benchmark", "--nodes", "2"])
+
+    assert args.command == "benchmark"
+    assert args.nodes == 2
+    assert args.repeats == 3
+    assert args.reset_cmd is None
+    assert args.output is None
+
+
+def test_build_parser_benchmark_rechaza_nodos_invalidos():
+    with pytest.raises(SystemExit):
+        cli.build_parser().parse_args(["benchmark", "--nodes", "3"])
+
+
+def test_main_benchmark_guarda_el_resumen(monkeypatch, tmp_path):
+    recibido = {}
+
+    def benchmark_falso(addr, nodes, repeats, reset_hook):
+        recibido.update(addr=addr, nodes=nodes, repeats=repeats,
+                        reset_hook=reset_hook)
+        return {"nodes": nodes, "repeats": repeats,
+                "average_baseline_seconds": 100.0,
+                "average_distributed_seconds": 50.0,
+                "average_reduction_percent": 50.0,
+                "std_reduction_percent": 0.0,
+                "all_metrics_within_tolerance": True,
+                "repetitions": [{"detalle": "x"}]}
+
+    monkeypatch.setattr(cli, "run_benchmark", benchmark_falso)
+    salida = tmp_path / "carpeta" / "bench.json"
+
+    codigo = cli.main(["--addr", "h:1", "benchmark", "--nodes", "2",
+                       "--repeats", "1", "--output", str(salida)])
+
+    assert codigo == 0
+    assert recibido["addr"] == "h:1"
+    assert recibido["nodes"] == 2
+    assert recibido["reset_hook"] is None
+    assert json.loads(salida.read_text())["repetitions"] == [{"detalle": "x"}]
+
+
+def test_make_reset_hook_sin_comando_devuelve_none():
+    assert cli._make_reset_hook(None, "h:1") is None
+
+
+def test_reset_hook_ejecuta_el_comando_y_espera_coordinador_limpio(monkeypatch):
+    ejecutados = []
+    intentos = {"n": 0}
+
+    class ErrorRpc(grpc.RpcError):
+        pass
+
+    def list_jobs_falso(addr):
+        intentos["n"] += 1
+        if intentos["n"] == 1:
+            raise ErrorRpc()
+        return []
+
+    monkeypatch.setattr(cli.subprocess, "run",
+                        lambda cmd, **kw: ejecutados.append(cmd))
+    monkeypatch.setattr(cli, "list_jobs", list_jobs_falso)
+    monkeypatch.setattr(cli.time, "sleep", lambda s: None)
+
+    hook = cli._make_reset_hook("echo reset", "h:1")
+    hook()
+
+    assert ejecutados == ["echo reset"]
+    assert intentos["n"] == 2
+
+
+def test_reset_hook_falla_si_el_coordinador_conserva_trabajos(monkeypatch):
+    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **kw: None)
+    monkeypatch.setattr(cli, "list_jobs", lambda addr: [object()])
+    monkeypatch.setattr(cli.time, "sleep", lambda s: None)
+
+    with pytest.raises(RuntimeError, match="limpio"):
+        cli._make_reset_hook("echo reset", "h:1")()
+
+
+def test_reset_hook_falla_si_el_coordinador_no_vuelve(monkeypatch):
+    class ErrorRpc(grpc.RpcError):
+        pass
+
+    def siempre_caido(addr):
+        raise ErrorRpc()
+
+    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **kw: None)
+    monkeypatch.setattr(cli, "list_jobs", siempre_caido)
+    monkeypatch.setattr(cli.time, "sleep", lambda s: None)
+
+    with pytest.raises(RuntimeError, match="no respondió"):
+        cli._make_reset_hook("echo reset", "h:1", timeout_s=4, poll_s=2)()

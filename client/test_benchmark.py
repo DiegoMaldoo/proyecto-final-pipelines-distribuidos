@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from client import benchmark
+from proto import training_service_pb2 as pb
 
 
 def test_reduction_percent():
@@ -152,6 +153,7 @@ def test_run_benchmark_returns_summary(monkeypatch):
         addr="localhost:50051",
         nodes=1,
         repeats=2,
+        reset_hook=lambda: None,
     )
 
     assert result["repeats"] == 2
@@ -170,3 +172,83 @@ def test_run_benchmark_rejects_invalid_nodes():
 def test_run_benchmark_rejects_invalid_repeats():
     with pytest.raises(ValueError, match="repeats debe ser"):
         benchmark.run_benchmark("localhost:50051", nodes=1, repeats=0)
+
+# ---------------------------------------------------------------
+# Verificación de estado DONE y limpieza entre repeticiones
+# ---------------------------------------------------------------
+
+def _resultado(i, state=pb.DONE, worker="w1"):
+    return SimpleNamespace(
+        job_id=f"job-{i}",
+        state=state,
+        worker_id=worker,
+        metrics_json="{}",
+    )
+
+
+def _parchar_grids(monkeypatch, resultados):
+    """Reparte 8 / 18 / 8 resultados entre los tres grids de referencia."""
+    tamanos = [8, 18, 8]
+    trozos = []
+    inicio = 0
+    for n in tamanos:
+        trozos.append(SimpleNamespace(results=resultados[inicio:inicio + n]))
+        inicio += n
+
+    monkeypatch.setattr(benchmark, "submit_grid", lambda **kw: "grid")
+    llamadas = iter(trozos)
+    monkeypatch.setattr(benchmark, "wait_for_grid",
+                        lambda addr, grid_id: next(llamadas))
+
+
+def test_run_distributed_acepta_trabajos_done(monkeypatch):
+    resultados = [_resultado(i, worker="w1" if i % 2 else "w2")
+                  for i in range(34)]
+    _parchar_grids(monkeypatch, resultados)
+
+    salida = benchmark._run_distributed("localhost:50051", nodes=2)
+
+    assert salida["total_jobs"] == 34
+    assert salida["workers"] == ["w1", "w2"]
+
+
+def test_run_distributed_rechaza_trabajos_que_no_terminaron_en_done(monkeypatch):
+    resultados = [_resultado(i) for i in range(34)]
+    resultados[5] = _resultado(5, state=pb.FAILED)
+    _parchar_grids(monkeypatch, resultados)
+
+    with pytest.raises(RuntimeError, match="DONE"):
+        benchmark._run_distributed("localhost:50051", nodes=1)
+
+
+def test_run_benchmark_limpia_el_estado_antes_de_cada_corrida_distribuida(
+        monkeypatch):
+    eventos = []
+
+    def baseline_falso():
+        eventos.append("baseline")
+        return {"completed_jobs": 34, "elapsed_seconds": 100.0,
+                "run_id": "b", "results": []}
+
+    def distribuido_falso(addr, nodes):
+        eventos.append("distribuido")
+        return {"nodes": nodes, "elapsed_seconds": 50.0, "grid_ids": [],
+                "total_jobs": 34, "workers": ["w1"], "worker_count": 1,
+                "results": []}
+
+    monkeypatch.setattr(benchmark, "run_baseline", baseline_falso)
+    monkeypatch.setattr(benchmark, "_run_distributed", distribuido_falso)
+    monkeypatch.setattr(
+        benchmark, "_compare_results",
+        lambda b, d: {"within_tolerance": True})
+
+    benchmark.run_benchmark("localhost:50051", nodes=1, repeats=2,
+                            reset_hook=lambda: eventos.append("reset"))
+
+    assert eventos == ["baseline", "reset", "distribuido",
+                       "baseline", "reset", "distribuido"]
+
+
+def test_run_benchmark_exige_reset_si_hay_varias_repeticiones():
+    with pytest.raises(ValueError, match="reset"):
+        benchmark.run_benchmark("localhost:50051", nodes=1, repeats=2)

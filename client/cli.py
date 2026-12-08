@@ -8,11 +8,15 @@ Comandos:
 - status: consultar el estado de un trabajo.
 - result: consultar el resultado de un trabajo.
 - list: listar los trabajos registrados.
+- benchmark: medir la reducción de tiempo contra el baseline secuencial.
 """
 
 import argparse
 import json
+import subprocess
 import sys
+import time
+from pathlib import Path
 
 import grpc
 from google.protobuf.json_format import MessageToDict
@@ -24,6 +28,7 @@ from client.api import (
     get_result,
     list_jobs,
 )
+from client.benchmark import run_benchmark
 from shared.constants import COORDINATOR_PORT, DEFAULT_SEED
 
 
@@ -58,6 +63,42 @@ def _message_to_dict(message) -> dict:
 def _print_json(data) -> None:
     """Imprime información con formato JSON."""
     print(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def _make_reset_hook(reset_cmd, addr, timeout_s=90, poll_s=2):
+    """
+    Construye la función que limpia el coordinador entre repeticiones.
+
+    Ejecuta reset_cmd, espera a que el coordinador vuelva a responder y
+    comprueba que no conserva trabajos. Devuelve None si no hay comando.
+    """
+    if not reset_cmd:
+        return None
+
+    def hook():
+        subprocess.run(reset_cmd, shell=True, check=True)
+
+        intentos = max(1, int(timeout_s / poll_s))
+        for _ in range(intentos):
+            try:
+                jobs = list_jobs(addr)
+            except grpc.RpcError:
+                time.sleep(poll_s)
+                continue
+
+            if jobs:
+                raise RuntimeError(
+                    f"El coordinador no quedó limpio: conserva {len(jobs)} "
+                    "trabajos. Revisa que --reset-cmd borre state/."
+                )
+            return
+
+        raise RuntimeError(
+            f"El coordinador no respondió en {timeout_s} s después de "
+            "ejecutar --reset-cmd."
+        )
+
+    return hook
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -177,6 +218,44 @@ def build_parser() -> argparse.ArgumentParser:
         help="Listar todos los trabajos registrados.",
     )
 
+    # ---------------------------------------------------------
+    # BENCHMARK
+    # ---------------------------------------------------------
+    benchmark_parser = subparsers.add_parser(
+        "benchmark",
+        help="Medir la reducción de tiempo contra el baseline.",
+    )
+
+    benchmark_parser.add_argument(
+        "--nodes",
+        type=int,
+        required=True,
+        choices=[1, 2, 4],
+        help="Workers conectados durante la medición.",
+    )
+
+    benchmark_parser.add_argument(
+        "--repeats",
+        type=int,
+        default=3,
+        help="Repeticiones independientes (default: 3).",
+    )
+
+    benchmark_parser.add_argument(
+        "--reset-cmd",
+        default=None,
+        help=(
+            "Comando de shell que deja el coordinador sin estado. Se ejecuta "
+            "antes de cada corrida distribuida. Obligatorio si --repeats > 1."
+        ),
+    )
+
+    benchmark_parser.add_argument(
+        "--output",
+        default=None,
+        help="Archivo JSON donde guardar el resumen completo.",
+    )
+
     return parser
 
 
@@ -224,6 +303,35 @@ def execute_command(args) -> int:
             for job in jobs
         ])
 
+    elif args.command == "benchmark":
+        summary = run_benchmark(
+            addr=args.addr,
+            nodes=args.nodes,
+            repeats=args.repeats,
+            reset_hook=_make_reset_hook(args.reset_cmd, args.addr),
+        )
+
+        if args.output:
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(
+                json.dumps(summary, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+        _print_json({
+            key: summary[key]
+            for key in (
+                "nodes",
+                "repeats",
+                "average_baseline_seconds",
+                "average_distributed_seconds",
+                "average_reduction_percent",
+                "std_reduction_percent",
+                "all_metrics_within_tolerance",
+            )
+        })
+
     return 0
 
 
@@ -238,6 +346,10 @@ def main(argv=None) -> int:
     except (ValueError, argparse.ArgumentTypeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
+
+    except (RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
 
     except grpc.RpcError as exc:
         print(
