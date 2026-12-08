@@ -4,7 +4,8 @@ Clasifica recortes de imagen (nuScenes mini) en CNN_CLASSES = vehiculo / peaton 
 
 Config: {"filters": int (16), "learning_rate": float (1e-3), "epochs": int (10),
          "image_size": int (64), "batch_size": int (opcional, 64),
-         "num_threads": int (opcional, 1)}
+         "num_threads": int (opcional, 1), "class_weights": bool (opcional, True)}
+class_weights=False entrena con la perdida sin ponderar (experimento de desbalance).
 Rutas sobrescribibles por config (para pruebas): "crops_npy", "crops_csv", "split_json",
          "results_dir", "checkpoints_dir".
 Metricas: val_accuracy, val_balanced_accuracy, val_confusion_matrix,
@@ -62,7 +63,11 @@ def _validar_config(cfg):
         "image_size": _entero_positivo(cfg, "image_size"),
         "batch_size": _entero_positivo(cfg, "batch_size"),
         "num_threads": int(cfg.get("num_threads", 1)),
+        "class_weights": cfg.get("class_weights", True),
     }
+    if not isinstance(limpia["class_weights"], bool):
+        raise ValueError(f"class_weights debe ser true o false, "
+                         f"se recibio {limpia['class_weights']!r}")
     if limpia["image_size"] < MIN_IMAGE_SIZE:
         raise ValueError(f"image_size debe ser al menos {MIN_IMAGE_SIZE} "
                          f"(la red reduce la imagen a la mitad 3 veces), "
@@ -207,13 +212,14 @@ class CNNPipeline(BasePipeline):
 
         modelo = _construir_red(cfg["filters"], X_train.shape[-1])  # pesos iniciales: semilla
         optimizador = torch.optim.Adam(modelo.parameters(), lr=cfg["learning_rate"])
-        perdida_fn = nn.CrossEntropyLoss(weight=pesos)
+        perdida_fn = nn.CrossEntropyLoss(weight=pesos if cfg["class_weights"] else None)
         gen_lotes = torch.Generator().manual_seed(self.seed)        # orden de los lotes
 
         # Lo que debe coincidir para poder reanudar (epochs NO: se puede alargar el entrenamiento).
         firma = {"filters": cfg["filters"], "image_size": image_size,
                  "learning_rate": cfg["learning_rate"], "batch_size": batch_size,
-                 "n_canales": int(X_train.shape[-1]), "clases": list(CNN_CLASSES)}
+                 "n_canales": int(X_train.shape[-1]), "clases": list(CNN_CLASSES),
+                 "class_weights": cfg["class_weights"]}
 
         epoca_inicial, segundos_previos = 0, 0.0
         if resume_checkpoint and os.path.exists(resume_checkpoint):

@@ -199,3 +199,30 @@ def test_etiqueta_desconocida(rutas):
 # ------------------------------------------------------------------- fabrica
 def test_get_pipeline_cnn_devuelve_cnn_pipeline():
     assert get_pipeline("CNN").__name__ == "CNNPipeline"
+
+
+# ------------------------------------------------------------- class_weights
+def test_class_weights_por_defecto_es_true(rutas):
+    por_defecto = crear(CONFIG_BASE, rutas).run()["metrics"]
+    explicito = crear({**CONFIG_BASE, "class_weights": True}, rutas).run()["metrics"]
+    assert por_defecto == explicito
+
+
+def test_class_weights_false_cambia_la_perdida(rutas):
+    # quitamos 'otros' de dos escenas de train para que las clases queden desbalanceadas
+    df = pd.read_csv(rutas["crops_csv"])
+    quitar = df["scene_token"].isin(["escena_0", "escena_1"]) & (df["label"] == "otros")
+    df[~quitar].to_csv(rutas["crops_csv"], index=False)
+
+    perdidas = {}
+    for usar in (True, False):
+        historial = []
+        crear({**CONFIG_BASE, "class_weights": usar}, rutas).run(
+            on_progress=lambda e, t, loss: historial.append(loss))
+        perdidas[usar] = historial
+    assert perdidas[True] != perdidas[False]
+
+
+def test_class_weights_no_booleano_falla(rutas):
+    with pytest.raises(ValueError, match="class_weights"):
+        crear({**CONFIG_BASE, "class_weights": "no"}, rutas).run()

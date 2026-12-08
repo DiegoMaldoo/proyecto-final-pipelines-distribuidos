@@ -1,0 +1,6 @@
+{
+  "nombre": "cnn_pesos_de_clase",
+  "base_config": {"epochs": 25, "batch_size": 64, "filters": 16, "learning_rate": 0.001, "image_size": 64},
+  "param_grid": {"class_weights": [true, false]},
+  "seeds": [42, 43, 44]
+}

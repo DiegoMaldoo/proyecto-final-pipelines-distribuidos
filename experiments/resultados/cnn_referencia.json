@@ -1,0 +1,442 @@
+[
+  {
+    "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 8,
+      "image_size": 32,
+      "learning_rate": 0.0003
+    },
+    "estado": "DONE",
+    "worker_id": "2397b8493177",
+    "train_seconds": 99.4,
+    "metricas": {
+      "test_accuracy": 0.6996675286294791,
+      "test_balanced_accuracy": 0.6817509913622488,
+      "test_confusion_matrix": [
+        [
+          1078,
+          71,
+          250
+        ],
+        [
+          0,
+          623,
+          6
+        ],
+        [
+          365,
+          121,
+          193
+        ]
+      ],
+      "val_accuracy": 0.8777777777777778,
+      "val_balanced_accuracy": 0.6911188429619664,
+      "val_confusion_matrix": [
+        [
+          2151,
+          39,
+          95
+        ],
+        [
+          2,
+          958,
+          16
+        ],
+        [
+          160,
+          128,
+          51
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 8,
+      "image_size": 32,
+      "learning_rate": 0.001
+    },
+    "estado": "DONE",
+    "worker_id": "2fdc3d17d665",
+    "train_seconds": 99.4,
+    "metricas": {
+      "test_accuracy": 0.7403029183598079,
+      "test_balanced_accuracy": 0.7511432678885304,
+      "test_confusion_matrix": [
+        [
+          1016,
+          68,
+          315
+        ],
+        [
+          2,
+          616,
+          11
+        ],
+        [
+          183,
+          124,
+          372
+        ]
+      ],
+      "val_accuracy": 0.8672222222222222,
+      "val_balanced_accuracy": 0.7185395012378616,
+      "val_confusion_matrix": [
+        [
+          2079,
+          37,
+          169
+        ],
+        [
+          4,
+          951,
+          21
+        ],
+        [
+          139,
+          108,
+          92
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 8,
+      "image_size": 64,
+      "learning_rate": 0.0003
+    },
+    "estado": "DONE",
+    "worker_id": "049532bece2a",
+    "train_seconds": 339.3,
+    "metricas": {
+      "test_accuracy": 0.7657923900997414,
+      "test_balanced_accuracy": 0.7466729544402629,
+      "test_confusion_matrix": [
+        [
+          1169,
+          73,
+          157
+        ],
+        [
+          0,
+          624,
+          5
+        ],
+        [
+          279,
+          120,
+          280
+        ]
+      ],
+      "val_accuracy": 0.8705555555555555,
+      "val_balanced_accuracy": 0.6850642271293665,
+      "val_confusion_matrix": [
+        [
+          2130,
+          39,
+          116
+        ],
+        [
+          3,
+          955,
+          18
+        ],
+        [
+          145,
+          145,
+          49
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 8,
+      "image_size": 64,
+      "learning_rate": 0.001
+    },
+    "estado": "DONE",
+    "worker_id": "c38bbe163e09",
+    "train_seconds": 340.7,
+    "metricas": {
+      "test_accuracy": 0.7447358699667529,
+      "test_balanced_accuracy": 0.7497278722467294,
+      "test_confusion_matrix": [
+        [
+          1046,
+          70,
+          283
+        ],
+        [
+          0,
+          623,
+          6
+        ],
+        [
+          218,
+          114,
+          347
+        ]
+      ],
+      "val_accuracy": 0.8622222222222222,
+      "val_balanced_accuracy": 0.7209381121607071,
+      "val_confusion_matrix": [
+        [
+          2055,
+          43,
+          187
+        ],
+        [
+          3,
+          951,
+          22
+        ],
+        [
+          103,
+          138,
+          98
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 16,
+      "image_size": 32,
+      "learning_rate": 0.0003
+    },
+    "estado": "DONE",
+    "worker_id": "2397b8493177",
+    "train_seconds": 118.8,
+    "metricas": {
+      "test_accuracy": 0.7196158108607315,
+      "test_balanced_accuracy": 0.7164029812521262,
+      "test_confusion_matrix": [
+        [
+          1045,
+          70,
+          284
+        ],
+        [
+          0,
+          618,
+          11
+        ],
+        [
+          274,
+          120,
+          285
+        ]
+      ],
+      "val_accuracy": 0.8816666666666667,
+      "val_balanced_accuracy": 0.725929553969504,
+      "val_confusion_matrix": [
+        [
+          2132,
+          43,
+          110
+        ],
+        [
+          2,
+          950,
+          24
+        ],
+        [
+          109,
+          138,
+          92
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 16,
+      "image_size": 32,
+      "learning_rate": 0.001
+    },
+    "estado": "DONE",
+    "worker_id": "2fdc3d17d665",
+    "train_seconds": 119.3,
+    "metricas": {
+      "test_accuracy": 0.7495382342076099,
+      "test_balanced_accuracy": 0.7447199267194576,
+      "test_confusion_matrix": [
+        [
+          1090,
+          27,
+          282
+        ],
+        [
+          3,
+          616,
+          10
+        ],
+        [
+          232,
+          124,
+          323
+        ]
+      ],
+      "val_accuracy": 0.8766666666666667,
+      "val_balanced_accuracy": 0.7514390102976946,
+      "val_confusion_matrix": [
+        [
+          2085,
+          34,
+          166
+        ],
+        [
+          8,
+          944,
+          24
+        ],
+        [
+          135,
+          77,
+          127
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 16,
+      "image_size": 64,
+      "learning_rate": 0.0003
+    },
+    "estado": "DONE",
+    "worker_id": "2397b8493177",
+    "train_seconds": 467.4,
+    "metricas": {
+      "test_accuracy": 0.7742888806797192,
+      "test_balanced_accuracy": 0.761967486558516,
+      "test_confusion_matrix": [
+        [
+          1153,
+          70,
+          176
+        ],
+        [
+          0,
+          623,
+          6
+        ],
+        [
+          239,
+          120,
+          320
+        ]
+      ],
+      "val_accuracy": 0.8819444444444444,
+      "val_balanced_accuracy": 0.7184839849403065,
+      "val_confusion_matrix": [
+        [
+          2139,
+          38,
+          108
+        ],
+        [
+          3,
+          954,
+          19
+        ],
+        [
+          116,
+          141,
+          82
+        ]
+      ]
+    }
+  },
+  {
+    "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+    "grid_id": "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee",
+    "seed": 42,
+    "config": {
+      "epochs": 25,
+      "batch_size": 64,
+      "filters": 16,
+      "image_size": 64,
+      "learning_rate": 0.001
+    },
+    "estado": "DONE",
+    "worker_id": "2fdc3d17d665",
+    "train_seconds": 419.5,
+    "metricas": {
+      "test_accuracy": 0.7657923900997414,
+      "test_balanced_accuracy": 0.7415603657314036,
+      "test_confusion_matrix": [
+        [
+          1188,
+          24,
+          187
+        ],
+        [
+          4,
+          616,
+          9
+        ],
+        [
+          293,
+          117,
+          269
+        ]
+      ],
+      "val_accuracy": 0.8844444444444445,
+      "val_balanced_accuracy": 0.7480730225440038,
+      "val_confusion_matrix": [
+        [
+          2115,
+          36,
+          134
+        ],
+        [
+          8,
+          953,
+          15
+        ],
+        [
+          124,
+          99,
+          116
+        ]
+      ]
+    }
+  }
+]

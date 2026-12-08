@@ -1,0 +1,10 @@
+{
+  "nombre": "cnn_referencia",
+  "base_config": {"epochs": 25, "batch_size": 64},
+  "param_grid": {
+    "filters": [8, 16],
+    "learning_rate": [0.0003, 0.001],
+    "image_size": [32, 64]
+  },
+  "seeds": [42]
+}
