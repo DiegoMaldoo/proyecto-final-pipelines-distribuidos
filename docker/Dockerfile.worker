@@ -21,6 +21,7 @@ COPY worker/ ./worker/
 COPY pipelines/ ./pipelines/
 COPY shared/ ./shared/
 COPY proto/ ./proto/
+COPY data_prep/ ./data_prep/
 
 # Directorios de trabajo persistentes
 RUN mkdir -p /app/data /app/results /app/checkpoints

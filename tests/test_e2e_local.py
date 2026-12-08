@@ -29,6 +29,7 @@ def entrenamiento_falso(assignment, on_progress=None):
 @pytest.fixture
 def cluster(monkeypatch):
     monkeypatch.setattr(agente, "execute_job", entrenamiento_falso)
+    monkeypatch.setattr(agente, "validate_data_package", lambda *a, **k: True)
     servicio = CoordinatorServicer()
     servidor, puerto = crear_servidor(servicio, puerto=0)
     servidor.start()
