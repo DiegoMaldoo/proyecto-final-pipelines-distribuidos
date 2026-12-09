@@ -1,0 +1,17 @@
+{
+  "nombre": "mlp_vs_lineal",
+  "grids": [
+    {
+      "modelo": "LINEAR",
+      "base_config": {"alpha": 1.0, "normalize": true},
+      "param_grid": {"model": ["ridge"]},
+      "seeds": [42, 43, 44]
+    },
+    {
+      "modelo": "MLP",
+      "base_config": {"learning_rate": 0.001, "epochs": 50},
+      "param_grid": {"hidden_layers": [[32], [64, 32]]},
+      "seeds": [42, 43, 44]
+    }
+  ]
+}
