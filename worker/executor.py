@@ -106,15 +106,22 @@ def _run_pipeline_process(
     try:
         set_global_seed(seed)
         pipeline_cls = pipelines_base.get_pipeline(model_type)
-        pipeline = pipeline_cls(config=config, seed=seed, job_id=job_id)
 
         def child_on_progress(epoch: int, total_epochs: int, loss: float) -> None:
             msg_queue.put(("progress", int(epoch), int(total_epochs), float(loss)))
 
-        raw_result = pipeline.run(
-            on_progress=child_on_progress,
-            resume_checkpoint=resume_ckpt,
-        )
+        def correr(resume: Optional[str]) -> Dict[str, Any]:
+            pipeline = pipeline_cls(config=config, seed=seed, job_id=job_id)
+            return pipeline.run(on_progress=child_on_progress, resume_checkpoint=resume)
+
+        try:
+            raw_result = correr(resume_ckpt)
+        except ValueError:
+            if resume_ckpt is None:
+                raise
+            # Checkpoint incompatible con esta configuracion (por ejemplo, de una
+            # version anterior del pipeline): empezar de cero en vez de fallar siempre.
+            raw_result = correr(None)
         msg_queue.put(("result", raw_result))
     except BaseException as exc:
         msg_queue.put(("error", f"{type(exc).__name__}: {exc}"))
@@ -129,6 +136,26 @@ def _terminate_process(proc: Any) -> None:
     if proc.is_alive():
         proc.kill()
         proc.join(timeout=2.0)
+
+
+CKPT_FILENAME = "ckpt.pt"
+
+
+def _elegir_checkpoint(assignment: pb.JobAssignment, checkpoints_dir: str) -> Optional[str]:
+    """Devuelve el checkpoint desde el que reanudar, o None para empezar de cero.
+
+    1) La ruta que manda el coordinador, si existe en este nodo (carpeta compartida).
+    2) En un reintento (intento >= 2), el checkpoint de este mismo nodo. Sirve en LAN,
+       donde el coordinador no ve el disco del worker y no puede mandar la ruta.
+    El primer intento nunca reanuda: un checkpoint viejo no debe contaminar una corrida nueva.
+    """
+    if assignment.resume_checkpoint and os.path.exists(assignment.resume_checkpoint):
+        return assignment.resume_checkpoint
+    if assignment.attempt > 1:
+        local = os.path.join(checkpoints_dir, assignment.job_id, CKPT_FILENAME)
+        if os.path.exists(local):
+            return local
+    return None
 
 
 def execute_job(
@@ -146,10 +173,8 @@ def execute_job(
 
     timeout_s = float(assignment.timeout_s or JOB_TIMEOUT_S.get(model_type, 300))
 
-    resume_ckpt: Optional[str] = None
-    if assignment.resume_checkpoint and os.path.exists(assignment.resume_checkpoint):
-        resume_ckpt = assignment.resume_checkpoint
-    else:
+    resume_ckpt = _elegir_checkpoint(assignment, checkpoints_dir)
+    if resume_ckpt is None:
         os.makedirs(os.path.join(checkpoints_dir, assignment.job_id), exist_ok=True)
 
     ctx = multiprocessing.get_context("spawn")

@@ -9,6 +9,9 @@ from pathlib import Path
 import pytest
 
 from proto import training_service_pb2 as pb
+import queue
+
+from worker import executor
 from worker.executor import BulkheadPool, execute_job
 
 
@@ -224,3 +227,99 @@ pipelines_base._REGISTRY["LINEAR"] = ("sitecustomize", "SlowPipeline")
     # Confirmamos que el proceso hijo fue terminado realmente
     assert _is_pid_alive(child_pid) is False
     assert not done_file.exists()
+
+
+# ---------------------------------------------------------------------------
+# Elección del checkpoint al reintentar (también en LAN)
+# ---------------------------------------------------------------------------
+
+def _con_checkpoint_local(tmp_path, job_id):
+    carpeta = tmp_path / "checkpoints" / job_id
+    carpeta.mkdir(parents=True)
+    ruta = carpeta / "ckpt.pt"
+    ruta.write_bytes(b"x")
+    return str(ruta)
+
+
+def _asignacion(job_id, attempt, resume=""):
+    a = _make_assignment(job_id)
+    a.attempt = attempt
+    a.resume_checkpoint = resume
+    return a
+
+
+def test_checkpoint_del_coordinador_se_usa_si_existe_en_este_nodo(tmp_path):
+    ruta = _con_checkpoint_local(tmp_path, "j1")
+    a = _asignacion("j1", attempt=2, resume=ruta)
+
+    assert executor._elegir_checkpoint(a, str(tmp_path / "checkpoints")) == ruta
+
+
+def test_checkpoint_local_se_usa_en_un_reintento_sin_ruta_del_coordinador(tmp_path):
+    ruta = _con_checkpoint_local(tmp_path, "j1")
+    a = _asignacion("j1", attempt=2)
+
+    assert executor._elegir_checkpoint(a, str(tmp_path / "checkpoints")) == ruta
+
+
+def test_checkpoint_local_se_usa_si_la_ruta_del_coordinador_no_existe_aqui(tmp_path):
+    ruta = _con_checkpoint_local(tmp_path, "j1")
+    a = _asignacion("j1", attempt=2, resume="/disco/del/coordinador/ckpt.pt")
+
+    assert executor._elegir_checkpoint(a, str(tmp_path / "checkpoints")) == ruta
+
+
+def test_el_primer_intento_nunca_reanuda(tmp_path):
+    _con_checkpoint_local(tmp_path, "j1")
+    a = _asignacion("j1", attempt=1)
+
+    assert executor._elegir_checkpoint(a, str(tmp_path / "checkpoints")) is None
+
+
+def test_reintento_sin_checkpoint_empieza_de_cero(tmp_path):
+    a = _asignacion("j1", attempt=3)
+
+    assert executor._elegir_checkpoint(a, str(tmp_path / "checkpoints")) is None
+
+
+class _PipelineConCheckpointIncompatible:
+    llamadas = []
+
+    def __init__(self, config, seed, job_id):
+        pass
+
+    def run(self, on_progress=None, resume_checkpoint=None):
+        _PipelineConCheckpointIncompatible.llamadas.append(resume_checkpoint)
+        if resume_checkpoint:
+            raise ValueError("El checkpoint no corresponde a esta configuracion")
+        return {"metrics": {"val_rmse": 1.0}, "model_path": ""}
+
+
+def test_checkpoint_incompatible_reinicia_desde_cero(monkeypatch):
+    _PipelineConCheckpointIncompatible.llamadas = []
+    monkeypatch.setattr(executor.pipelines_base, "get_pipeline",
+                        lambda tipo: _PipelineConCheckpointIncompatible)
+    cola = queue.Queue()
+
+    executor._run_pipeline_process("MLP", {}, 42, "j1", "viejo/ckpt.pt", cola)
+
+    assert _PipelineConCheckpointIncompatible.llamadas == ["viejo/ckpt.pt", None]
+    assert cola.get_nowait()[0] == "result"
+
+
+def test_error_de_configuracion_sin_checkpoint_se_reporta(monkeypatch):
+    class Falla:
+        def __init__(self, config, seed, job_id):
+            pass
+
+        def run(self, on_progress=None, resume_checkpoint=None):
+            raise ValueError("alpha invalido")
+
+    monkeypatch.setattr(executor.pipelines_base, "get_pipeline", lambda tipo: Falla)
+    cola = queue.Queue()
+
+    executor._run_pipeline_process("LINEAR", {}, 42, "j1", None, cola)
+
+    tipo, mensaje = cola.get_nowait()
+    assert tipo == "error"
+    assert "alpha invalido" in mensaje
