@@ -191,6 +191,7 @@ def test_build_parser_benchmark_valores_por_defecto():
     assert args.repeats == 3
     assert args.reset_cmd is None
     assert args.output is None
+    assert args.baseline_file is None
 
 
 def test_build_parser_benchmark_rechaza_nodos_invalidos():
@@ -201,9 +202,9 @@ def test_build_parser_benchmark_rechaza_nodos_invalidos():
 def test_main_benchmark_guarda_el_resumen(monkeypatch, tmp_path):
     recibido = {}
 
-    def benchmark_falso(addr, nodes, repeats, reset_hook):
+    def benchmark_falso(addr, nodes, repeats, reset_hook, baseline_file):
         recibido.update(addr=addr, nodes=nodes, repeats=repeats,
-                        reset_hook=reset_hook)
+                        reset_hook=reset_hook, baseline_file=baseline_file)
         return {"nodes": nodes, "repeats": repeats,
                 "average_baseline_seconds": 100.0,
                 "average_distributed_seconds": 50.0,
@@ -216,12 +217,14 @@ def test_main_benchmark_guarda_el_resumen(monkeypatch, tmp_path):
     salida = tmp_path / "carpeta" / "bench.json"
 
     codigo = cli.main(["--addr", "h:1", "benchmark", "--nodes", "2",
-                       "--repeats", "1", "--output", str(salida)])
+                       "--repeats", "1", "--output", str(salida),
+                       "--baseline-file", "base.json"])
 
     assert codigo == 0
     assert recibido["addr"] == "h:1"
     assert recibido["nodes"] == 2
     assert recibido["reset_hook"] is None
+    assert recibido["baseline_file"] == "base.json"
     assert json.loads(salida.read_text())["repetitions"] == [{"detalle": "x"}]
 
 

@@ -13,6 +13,8 @@ IMPORTANTE:
 
 import json
 import math
+import os
+from pathlib import Path
 from statistics import mean, stdev, pstdev
 from time import perf_counter
 
@@ -299,11 +301,49 @@ def _run_distributed(addr: str, nodes: int) -> dict:
     }
 
 
+def _obtener_baseline(indice: int, baseline_file) -> dict:
+    """
+    Devuelve la medición de baseline número `indice`.
+
+    Sin baseline_file, la mide. Con baseline_file, reutiliza la guardada
+    en el archivo y, si todavía no existe, la mide y la guarda. Así el
+    baseline se mide una sola vez y lo comparten los escenarios de 1, 2
+    y 4 nodos.
+    """
+    if baseline_file is None:
+        return run_baseline()
+
+    path = Path(baseline_file)
+    runs = []
+    if path.exists():
+        runs = json.loads(path.read_text(encoding="utf-8")).get("runs", [])
+
+    if indice < len(runs):
+        print(f"[BENCHMARK] Reutilizando baseline {indice + 1} de {path}")
+        return runs[indice]
+
+    baseline = run_baseline()
+
+    # Solo se guarda un baseline completo.
+    if baseline["completed_jobs"] == 34:
+        runs.append(baseline)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporal = path.with_name(path.name + ".tmp")
+        temporal.write_text(
+            json.dumps({"runs": runs}, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        os.replace(temporal, path)
+
+    return baseline
+
+
 def run_benchmark(
     addr: str,
     nodes: int,
     repeats: int = 3,
     reset_hook=None,
+    baseline_file=None,
 ) -> dict:
     """
     Ejecuta y resume las repeticiones del benchmark.
@@ -317,6 +357,8 @@ def run_benchmark(
             porque la idempotencia haría que un grid ya ejecutado
             devolviera sus resultados guardados sin volver a entrenar.
             Es obligatoria si repeats > 1.
+        baseline_file: archivo JSON donde guardar y reutilizar los
+            baselines, para medirlos una sola vez entre escenarios.
     """
     if nodes not in (1, 2, 4):
         raise ValueError("nodes debe ser 1, 2 o 4.")
@@ -341,7 +383,7 @@ def run_benchmark(
 
         # Baseline secuencial.
         print("[BENCHMARK] Ejecutando baseline...")
-        baseline = run_baseline()
+        baseline = _obtener_baseline(repetition - 1, baseline_file)
 
         if baseline["completed_jobs"] != 34:
             raise RuntimeError(
