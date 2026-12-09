@@ -8,6 +8,7 @@ Comandos:
 - status: consultar el estado de un trabajo.
 - result: consultar el resultado de un trabajo.
 - list: listar los trabajos registrados.
+- baseline: medir el baseline secuencial (se ejecuta dentro del contenedor).
 - benchmark: medir la reducción de tiempo contra el baseline secuencial.
 """
 
@@ -28,7 +29,7 @@ from client.api import (
     get_result,
     list_jobs,
 )
-from client.benchmark import run_benchmark
+from client.benchmark import obtener_baseline, run_benchmark
 from shared.constants import COORDINATOR_PORT, DEFAULT_SEED
 
 
@@ -219,6 +220,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     # ---------------------------------------------------------
+    # BASELINE
+    # ---------------------------------------------------------
+    baseline_parser = subparsers.add_parser(
+        "baseline",
+        help="Medir el baseline secuencial y guardarlo en un JSON.",
+    )
+
+    baseline_parser.add_argument(
+        "--repeats",
+        type=int,
+        default=3,
+        help="Mediciones independientes del baseline (default: 3).",
+    )
+
+    baseline_parser.add_argument(
+        "--output",
+        required=True,
+        help="JSON donde se guardan las mediciones (se reutiliza con "
+             "benchmark --baseline-file). Si ya existe, solo mide las que faltan.",
+    )
+
+    # ---------------------------------------------------------
     # BENCHMARK
     # ---------------------------------------------------------
     benchmark_parser = subparsers.add_parser(
@@ -311,6 +334,19 @@ def execute_command(args) -> int:
             _message_to_dict(job)
             for job in jobs
         ])
+
+    elif args.command == "baseline":
+        tiempos = [
+            obtener_baseline(indice, args.output)["elapsed_seconds"]
+            for indice in range(args.repeats)
+        ]
+
+        _print_json({
+            "repeats": args.repeats,
+            "elapsed_seconds": tiempos,
+            "average_seconds": sum(tiempos) / len(tiempos),
+            "output": args.output,
+        })
 
     elif args.command == "benchmark":
         summary = run_benchmark(

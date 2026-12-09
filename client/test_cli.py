@@ -279,3 +279,36 @@ def test_reset_hook_falla_si_el_coordinador_no_vuelve(monkeypatch):
 
     with pytest.raises(RuntimeError, match="no respondió"):
         cli._make_reset_hook("echo reset", "h:1", timeout_s=4, poll_s=2)()
+
+
+# ---------------------------------------------------------------
+# Subcomando baseline
+# ---------------------------------------------------------------
+
+def test_build_parser_baseline_requiere_output():
+    with pytest.raises(SystemExit):
+        cli.build_parser().parse_args(["baseline"])
+
+    args = cli.build_parser().parse_args(["baseline", "--output", "b.json"])
+    assert args.command == "baseline"
+    assert args.repeats == 3
+    assert args.output == "b.json"
+
+
+def test_main_baseline_mide_las_repeticiones_y_las_guarda(monkeypatch, capsys):
+    llamadas = []
+
+    def obtener_falso(indice, archivo):
+        llamadas.append((indice, archivo))
+        return {"elapsed_seconds": 100.0 + indice, "completed_jobs": 34}
+
+    monkeypatch.setattr(cli, "obtener_baseline", obtener_falso)
+
+    codigo = cli.main(["baseline", "--repeats", "2", "--output", "b.json"])
+
+    assert codigo == 0
+    assert llamadas == [(0, "b.json"), (1, "b.json")]
+    salida = json.loads(capsys.readouterr().out)
+    assert salida["repeats"] == 2
+    assert salida["elapsed_seconds"] == [100.0, 101.0]
+    assert salida["average_seconds"] == 100.5
