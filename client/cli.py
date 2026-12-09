@@ -256,6 +256,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="Archivo JSON donde guardar el resumen completo.",
     )
 
+    benchmark_parser.add_argument(
+        "--baseline-file",
+        default=None,
+        help=(
+            "JSON donde guardar y reutilizar el baseline. La primera vez lo "
+            "mide; los escenarios siguientes (otro --nodes) lo reutilizan."
+        ),
+    )
+
     return parser
 
 
@@ -309,6 +318,7 @@ def execute_command(args) -> int:
             nodes=args.nodes,
             repeats=args.repeats,
             reset_hook=_make_reset_hook(args.reset_cmd, args.addr),
+            baseline_file=args.baseline_file,
         )
 
         if args.output:

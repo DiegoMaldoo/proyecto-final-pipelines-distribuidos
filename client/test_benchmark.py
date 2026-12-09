@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -252,3 +253,67 @@ def test_run_benchmark_limpia_el_estado_antes_de_cada_corrida_distribuida(
 def test_run_benchmark_exige_reset_si_hay_varias_repeticiones():
     with pytest.raises(ValueError, match="reset"):
         benchmark.run_benchmark("localhost:50051", nodes=1, repeats=2)
+
+
+# ---------------------------------------------------------------
+# Reutilización del baseline entre escenarios (--baseline-file)
+# ---------------------------------------------------------------
+
+def _parchar_benchmark(monkeypatch, llamadas_baseline):
+    def baseline_falso():
+        llamadas_baseline.append(1)
+        return {"completed_jobs": 34, "elapsed_seconds": 100.0,
+                "run_id": f"b{len(llamadas_baseline)}", "results": []}
+
+    def distribuido_falso(addr, nodes):
+        return {"nodes": nodes, "elapsed_seconds": 50.0, "grid_ids": [],
+                "total_jobs": 34, "workers": ["w1"], "worker_count": 1,
+                "results": []}
+
+    monkeypatch.setattr(benchmark, "run_baseline", baseline_falso)
+    monkeypatch.setattr(benchmark, "_run_distributed", distribuido_falso)
+    monkeypatch.setattr(benchmark, "_compare_results",
+                        lambda b, d: {"within_tolerance": True})
+
+
+def test_baseline_file_se_crea_y_se_reutiliza(monkeypatch, tmp_path):
+    llamadas = []
+    _parchar_benchmark(monkeypatch, llamadas)
+    archivo = tmp_path / "carpeta" / "baseline.json"
+
+    for nodos in (1, 2):
+        benchmark.run_benchmark("h:1", nodes=nodos, repeats=2,
+                                reset_hook=lambda: None,
+                                baseline_file=str(archivo))
+
+    assert len(llamadas) == 2          # solo se midió en el primer escenario
+    assert len(json.loads(archivo.read_text())["runs"]) == 2
+
+
+def test_baseline_file_completa_las_corridas_que_faltan(monkeypatch, tmp_path):
+    llamadas = []
+    _parchar_benchmark(monkeypatch, llamadas)
+    archivo = tmp_path / "baseline.json"
+    archivo.write_text(json.dumps({"runs": [
+        {"completed_jobs": 34, "elapsed_seconds": 90.0,
+         "run_id": "previo", "results": []}]}))
+
+    resultado = benchmark.run_benchmark(
+        "h:1", nodes=1, repeats=3, reset_hook=lambda: None,
+        baseline_file=str(archivo))
+
+    assert len(llamadas) == 2
+    assert len(json.loads(archivo.read_text())["runs"]) == 3
+    assert resultado["repetitions"][0]["baseline_run_id"] == "previo"
+
+
+def test_baseline_file_rechaza_un_baseline_incompleto(monkeypatch, tmp_path):
+    _parchar_benchmark(monkeypatch, [])
+    archivo = tmp_path / "baseline.json"
+    archivo.write_text(json.dumps({"runs": [
+        {"completed_jobs": 10, "elapsed_seconds": 90.0,
+         "run_id": "malo", "results": []}]}))
+
+    with pytest.raises(RuntimeError, match="34"):
+        benchmark.run_benchmark("h:1", nodes=1, repeats=1,
+                                baseline_file=str(archivo))
