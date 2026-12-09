@@ -301,7 +301,7 @@ def _run_distributed(addr: str, nodes: int) -> dict:
     }
 
 
-def _obtener_baseline(indice: int, baseline_file) -> dict:
+def obtener_baseline(indice: int, baseline_file) -> dict:
     """
     Devuelve la medición de baseline número `indice`.
 
@@ -383,7 +383,7 @@ def run_benchmark(
 
         # Baseline secuencial.
         print("[BENCHMARK] Ejecutando baseline...")
-        baseline = _obtener_baseline(repetition - 1, baseline_file)
+        baseline = obtener_baseline(repetition - 1, baseline_file)
 
         if baseline["completed_jobs"] != 34:
             raise RuntimeError(
