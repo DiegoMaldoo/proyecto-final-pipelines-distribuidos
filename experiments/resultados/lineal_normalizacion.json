@@ -1,0 +1,162 @@
+[
+  {
+    "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 1.0,
+      "model": "ridge",
+      "normalize": true
+    },
+    "estado": "DONE",
+    "worker_id": "4c56b84382d4",
+    "train_seconds": 0.0,
+    "metricas": {
+      "test_r2": 0.11125328508535737,
+      "test_rmse": 362.567172724503,
+      "val_r2": 0.07147096144180287,
+      "val_rmse": 672.0513290017195
+    }
+  },
+  {
+    "job_id": "8e23561acf6a7ee762e1e6ad9cb420a823ac9f89f57f190cc0dac2a3f3711a51",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 1.0,
+      "model": "ridge",
+      "normalize": false
+    },
+    "estado": "DONE",
+    "worker_id": "5f524d0815ec",
+    "train_seconds": 0.0,
+    "metricas": {
+      "test_r2": 0.11242476091298581,
+      "test_rmse": 362.32814020365856,
+      "val_r2": 0.07164796476104385,
+      "val_rmse": 671.9872701621047
+    }
+  },
+  {
+    "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 1.0,
+      "model": "lasso",
+      "normalize": true
+    },
+    "estado": "DONE",
+    "worker_id": "7532bdb8e820",
+    "train_seconds": 8.7,
+    "metricas": {
+      "test_r2": 0.12461586429659577,
+      "test_rmse": 359.8311954363785,
+      "val_r2": 0.06819865661890623,
+      "val_rmse": 673.2345029056168
+    }
+  },
+  {
+    "job_id": "e8f86ab2e87b6d093dac96fdf0ce336d707fbeee417df05174840914eb7dbf5e",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 1.0,
+      "model": "lasso",
+      "normalize": false
+    },
+    "estado": "DONE",
+    "worker_id": "5f524d0815ec",
+    "train_seconds": 7.9,
+    "metricas": {
+      "test_r2": 0.11904824581488505,
+      "test_rmse": 360.97368095317177,
+      "val_r2": 0.06407359038415794,
+      "val_rmse": 674.7230552336697
+    }
+  },
+  {
+    "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 10.0,
+      "model": "ridge",
+      "normalize": true
+    },
+    "estado": "DONE",
+    "worker_id": "7532bdb8e820",
+    "train_seconds": 0.0,
+    "metricas": {
+      "test_r2": 0.11332917503881068,
+      "test_rmse": 362.1434920779461,
+      "val_r2": 0.07158669275713991,
+      "val_rmse": 672.0094456546552
+    }
+  },
+  {
+    "job_id": "f9be7d9a31ad3a7c973dc3a427338cf6c2ed701da5536e1190c3640f40eb07f7",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 10.0,
+      "model": "ridge",
+      "normalize": false
+    },
+    "estado": "DONE",
+    "worker_id": "7532bdb8e820",
+    "train_seconds": 0.0,
+    "metricas": {
+      "test_r2": 0.119304928767198,
+      "test_rmse": 360.9210886630957,
+      "val_r2": 0.07182680361750171,
+      "val_rmse": 671.9225408252114
+    }
+  },
+  {
+    "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 10.0,
+      "model": "lasso",
+      "normalize": true
+    },
+    "estado": "DONE",
+    "worker_id": "5f524d0815ec",
+    "train_seconds": 6.4,
+    "metricas": {
+      "test_r2": 0.09436955121840707,
+      "test_rmse": 365.99485781506837,
+      "val_r2": 0.044032494944322154,
+      "val_rmse": 681.9087515568186
+    }
+  },
+  {
+    "job_id": "c822bb81472847ce5aed6d870e086b650555d979e65b590f5a7951857ee52965",
+    "grid_id": "4588fc1c9bb730e61a8861ea963ab5a84533b5e20975848712562d6637902720",
+    "modelo": "LINEAR",
+    "seed": 42,
+    "config": {
+      "alpha": 10.0,
+      "model": "lasso",
+      "normalize": false
+    },
+    "estado": "DONE",
+    "worker_id": "7532bdb8e820",
+    "train_seconds": 8.5,
+    "metricas": {
+      "test_r2": 0.10700920291652494,
+      "test_rmse": 363.4318353908006,
+      "val_r2": 0.044428268334253285,
+      "val_rmse": 681.7675808185337
+    }
+  }
+]
