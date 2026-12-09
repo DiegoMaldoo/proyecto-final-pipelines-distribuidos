@@ -28,6 +28,11 @@ COPY client/ ./client/
 # Directorios de trabajo persistentes
 RUN mkdir -p /app/data /app/results /app/checkpoints
 
+# Hilos de BLAS/OpenMP limitados a los CPUs del contenedor (2). Sin esto cada
+# proceso lanza tantos hilos como núcleos tiene el equipo y, con varios trabajos
+# a la vez, compiten entre sí y el entrenamiento se vuelve muy lento.
+ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+
 # Variables de conexión
 ENV COORDINATOR_ADDR=coordinator:50051
 
