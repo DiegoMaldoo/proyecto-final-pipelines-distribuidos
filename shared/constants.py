@@ -11,10 +11,10 @@ MODEL_CNN = "CNN"
 SUPPORTED_MODELS = (MODEL_LINEAR, MODEL_MLP, MODEL_CNN)
 
 # --- Timeout (plazo maximo por trabajo, en segundos) segun modelo ---
-JOB_TIMEOUT_S = {MODEL_LINEAR: 60, MODEL_MLP: 300, MODEL_CNN: 900}
+JOB_TIMEOUT_S = {MODEL_LINEAR: 180, MODEL_MLP: 300, MODEL_CNN: 900}
 
 # --- Bulkhead: trabajos simultaneos por worker segun modelo ---
-WORKER_CAPACITY = {MODEL_LINEAR: 4, MODEL_MLP: 2, MODEL_CNN: 1}
+WORKER_CAPACITY = {MODEL_LINEAR: 2, MODEL_MLP: 2, MODEL_CNN: 1}
 
 # --- Heartbeat / health check ---
 HEARTBEAT_INTERVAL_S = 2
