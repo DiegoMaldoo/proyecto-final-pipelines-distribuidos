@@ -1,0 +1,11 @@
+{
+  "nombre": "lineal_normalizacion",
+  "modelo": "LINEAR",
+  "base_config": {},
+  "param_grid": {
+    "model": ["ridge", "lasso"],
+    "alpha": [1.0, 10.0],
+    "normalize": [true, false]
+  },
+  "seeds": [42]
+}
