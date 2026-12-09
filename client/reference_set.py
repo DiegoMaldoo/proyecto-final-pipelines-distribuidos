@@ -2,12 +2,10 @@
 Conjunto de referencia de trabajos para el benchmark distribuido.
 
 ADVERTENCIA:
-Las configuraciones de MLP y CNN son PROVISIONALES.
-Deben confirmarse con Diego L e Isaac antes del benchmark oficial.
+La configuración de MLP es PROVISIONAL. Debe confirmarse con Diego L
+antes del benchmark oficial.
 
-CNN:
-CNN_EPOCHS es provisional. Debe comprobarse que cada trabajo dure
-al menos 60 segundos, según la especificación del proyecto.
+CNN: alineada con el grid de referencia de Isaac (docs/bitacora_cnn.md).
 """
 
 from itertools import product
@@ -43,11 +41,13 @@ MLP_LEARNING_RATES = (0.01, 0.001, 0.0001)
 MLP_EPOCHS = (20, 50)
 
 # CNN: 2 filtros x 2 tasas x 2 tamaños = 8 trabajos
-# PROVISIONAL: confirmar con Isaac.
-CNN_FILTERS = (16, 32)
-CNN_LEARNING_RATES = (0.001, 0.0001)
+# Mismos valores que el grid de referencia de Isaac (docs/bitacora_cnn.md):
+# cada trabajo dura entre 99 y 467 s, por encima del mínimo de 60 s.
+CNN_FILTERS = (8, 16)
+CNN_LEARNING_RATES = (0.0003, 0.001)
 CNN_IMAGE_SIZES = (32, 64)
-CNN_EPOCHS = 10  # PROVISIONAL: validar duración mínima de 60 s
+CNN_EPOCHS = 25
+CNN_BATCH_SIZE = 64
 
 
 def reference_grids() -> list[dict]:
@@ -86,6 +86,7 @@ def reference_grids() -> list[dict]:
             "model_type": MODEL_CNN,
             "base_config": {
                 "epochs": CNN_EPOCHS,
+                "batch_size": CNN_BATCH_SIZE,
             },
             "param_grid": {
                 "filters": list(CNN_FILTERS),
@@ -146,6 +147,7 @@ def reference_jobs() -> list[dict]:
                 "learning_rate": learning_rate,
                 "image_size": image_size,
                 "epochs": CNN_EPOCHS,
+                "batch_size": CNN_BATCH_SIZE,
             },
             "seed": REFERENCE_SEED,
         })
