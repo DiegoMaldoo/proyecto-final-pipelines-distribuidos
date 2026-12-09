@@ -35,10 +35,10 @@ Los trabajos son **independientes**: el paralelismo es entre trabajos, no dentro
 |---|---|---|
 | Coordinador + cola de trabajos | `coordinator/job_queue.py`, `coordinator/server.py` | Un solo lugar con el estado de cada trabajo (pendiente, corriendo, terminado, fallido, reasignado) |
 | Health check + heartbeat | `coordinator/health.py`, `worker/agent.py` | Cada worker avisa cada 2 s. Con 3 avisos perdidos se le marca caído y sus trabajos vuelven a la cola. Un worker no listo no recibe trabajos |
-| Timeout por modelo | `shared/constants.py`, `worker/executor.py` | LINEAR 60 s, MLP 300 s, CNN 900 s. El worker ejecuta cada trabajo en un proceso hijo y lo termina de verdad al vencer el plazo; el coordinador reasigna |
+| Timeout por modelo | `shared/constants.py`, `worker/executor.py` | LINEAR 180 s, MLP 300 s, CNN 900 s. El worker ejecuta cada trabajo en un proceso hijo y lo termina de verdad al vencer el plazo; el coordinador reasigna |
 | Retry con backoff y jitter | `worker/retry.py`, `client/api.py` | Reintenta llamadas gRPC que fallan por causas pasajeras, esperando más cada vez (máximo 5 intentos). Es seguro porque los trabajos son idempotentes |
 | Idempotencia (`job_id`) | `shared/utils.py` | `job_id` = SHA-256 de (modelo, configuración, versión de datos, semilla). Enviar o reasignar el mismo trabajo no lo ejecuta dos veces ni duplica su resultado |
-| Bulkhead | `worker/executor.py` | Cada worker corre como máximo 4 LINEAR, 2 MLP y 1 CNN a la vez, y cada contenedor tiene límite de CPU y memoria. El dashboard corre en su propio contenedor |
+| Bulkhead | `worker/executor.py` | Cada worker corre como máximo 2 LINEAR, 2 MLP y 1 CNN a la vez, y cada contenedor tiene límite de CPU y memoria. El dashboard corre en su propio contenedor |
 | Consumidores competidores | `PullJob` | Los workers piden trabajo cuando están libres: los rápidos toman más y el reparto se equilibra solo |
 | Circuit breaker | `worker/breaker.py` | Si el coordinador falla 3 veces seguidas, el worker deja de llamarlo y vuelve a probar a los 30 s |
 
@@ -134,6 +134,18 @@ python -m client.cli benchmark --nodes 4 --repeats 3 --reset-cmd "$RESET" \
 ```
 
 `--reset-cmd` deja el coordinador sin estado antes de cada repetición. Sin eso, la idempotencia devolvería los resultados guardados y el tiempo medido no sería real. El benchmark comprueba además que los 34 trabajos terminen en `DONE`, que los resultados vengan de al menos `--nodes` workers distintos y que las métricas coincidan con las del baseline (tolerancia relativa de 0.1 %).
+
+Resultados medidos (34 trabajos, 2 repeticiones por escenario, 4 equipos en LAN; detalle en [`docs/reporte_medicion.md`](docs/reporte_medicion.md)):
+
+| Nodos | T_base (s) | T_dist (s) | Reducción | Speedup |
+|---|---|---|---|---|
+| 1 | 1641.2 | 1677.4 | -2.21 % | 0.98× |
+| 2 | 1641.2 | 848.5 | 48.30 % | 1.93× |
+| 4 | 1641.2 | 575.4 | 64.94 % | 2.85× |
+
+Con 1 nodo no hay ganancia posible (el costo del sistema es de 1 a 3 %). Con 4 nodos la reducción queda por debajo del 75 % teórico porque las 8 CNN duran entre 71 y 377 s y el worker más cargado fija el tiempo total. Las métricas coinciden con el baseline en todos los trabajos.
+
+Cada worker limita los hilos de BLAS y OpenMP a 2 (`ENV` en `docker/Dockerfile.worker`), el número de CPUs de su contenedor. Sin ese límite, con dos trabajos a la vez algunos LINEAR (Lasso) superaban el timeout.
 
 ### 8. Varias computadoras (LAN)
 
