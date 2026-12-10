@@ -1,13 +1,5 @@
 
-"""
-Partición de escenas y validación cruzada.
-
-IMPORTANTE:
-- La búsqueda de particiones es exclusiva del mantenimiento del dataset.
-- El worker nunca debe ejecutar la búsqueda.
-- La partición oficial debe aprobarse explícitamente.
-- Las escenas de test nunca participan en los folds.
-"""
+"""Partición de escenas y validación cruzada."""
 
 from __future__ import annotations
 
@@ -32,10 +24,6 @@ from data_prep.config import (
     TEST_SCENES,
 )
 
-
-# ============================================================
-# VALIDACIONES BÁSICAS
-# ============================================================
 
 def _validate_scene_tokens(scene_tokens: list[str]) -> list[str]:
     """Valida y normaliza una colección de identificadores de escena."""
@@ -67,12 +55,7 @@ def _deterministic_order(
     scene_tokens: list[str],
     seed: int = DEFAULT_SEED,
 ) -> list[str]:
-    """
-    Orden determinista de escenas.
-
-    No utiliza random.shuffle(), por lo que el resultado no depende
-    del estado global del generador aleatorio.
-    """
+    """Orden determinista de escenas."""
 
     return sorted(
         scene_tokens,
@@ -82,26 +65,10 @@ def _deterministic_order(
     )
 
 
-# ============================================================
-# CONTEO DE CLASES POR ESCENA
-# ============================================================
-
 def scene_counts_from_metadata(
     metadata_path: str,
 ) -> dict[str, dict[str, int]]:
-    """
-    Obtiene el número de recortes por clase y escena.
-
-    Retorna:
-    {
-        "scene_token_1": {
-            "vehiculo": 100,
-            "peaton": 50,
-            "otros": 20
-        },
-        ...
-    }
-    """
+    """Obtiene el número de recortes por clase y escena."""
 
     metadata = pd.read_csv(metadata_path)
 
@@ -138,7 +105,6 @@ def scene_counts_from_metadata(
         metadata["label"],
     )
 
-    # Garantizar que todas las clases aparezcan como columnas.
     counts = counts.reindex(
         columns=CLASSES,
         fill_value=0,
@@ -155,22 +121,12 @@ def scene_counts_from_metadata(
     return result
 
 
-# ============================================================
-# VALIDACIÓN DE PARTICIONES
-# ============================================================
-
 def validate_partition(
     partition: dict[str, list[str]],
     scene_tokens: list[str],
     expected_sizes: tuple[int, int, int] | None = None,
 ) -> bool:
-    """
-    Comprueba que una partición:
-    - Contenga train, val y test.
-    - No tenga escenas repetidas.
-    - No tenga escenas faltantes.
-    - Respete los tamaños esperados.
-    """
+    """Comprueba que una partición: - Contenga train, val y test."""
 
     scene_tokens = _validate_scene_tokens(scene_tokens)
 
@@ -218,20 +174,11 @@ def validate_partition(
     return True
 
 
-# ============================================================
-# EVALUACIÓN DEL BALANCE
-# ============================================================
-
 def _evaluate_partition(
     partition: dict[str, list[str]],
     scene_class_counts: dict[str, dict[str, int]],
 ) -> dict[str, Any]:
-    """
-    Evalúa qué tan similares son las proporciones de clases
-    de train, val y test respecto al conjunto completo.
-
-    El score menor representa un mejor balance.
-    """
+    """Evalúa qué tan similares son las proporciones de clases de train, val y test respecto al conjunto completo."""
 
     global_counts = {
         class_name: sum(
@@ -313,23 +260,12 @@ def _evaluate_partition(
     }
 
 
-# ============================================================
-# BÚSQUEDA EXPERIMENTAL DE PARTICIONES
-# ============================================================
-
 def search_best_partition(
     scene_class_counts: dict[str, dict[str, int]],
     seed: int = DEFAULT_SEED,
     min_examples_per_class: int = MIN_EXAMPLES_PER_CLASS,
 ) -> dict[str, Any]:
-    """
-    Busca la mejor partición entre las estrategias configuradas.
-
-    Esta función es exclusiva del mantenimiento del dataset.
-
-    No debe ejecutarse automáticamente durante el arranque
-    de los workers.
-    """
+    """Busca la mejor partición entre las estrategias configuradas."""
 
     scene_tokens = _validate_scene_tokens(
         list(scene_class_counts.keys())
@@ -341,7 +277,6 @@ def search_best_partition(
             f"pero se recibieron {len(scene_tokens)}."
         )
 
-    # Validar que cada escena tenga todas las clases.
     for scene, counts in scene_class_counts.items():
 
         missing_classes = set(CLASSES) - set(counts)
@@ -411,8 +346,6 @@ def search_best_partition(
                     scene_class_counts,
                 )
 
-                # Exigir presencia mínima de cada clase
-                # en cada partición.
                 meets_minimum = all(
                     evaluation["partitions"][part]["class_counts"][class_name]
                     >= min_examples_per_class
@@ -456,7 +389,6 @@ def search_best_partition(
             "el mínimo de ejemplos por clase."
         )
 
-    # Elegir la estrategia con menor score.
     selected = min(
         candidates,
         key=lambda candidate: candidate["evaluation"]["score"],
@@ -478,27 +410,12 @@ def search_best_partition(
     }
 
 
-# ============================================================
-# GENERACIÓN DE GROUP K-FOLD
-# ============================================================
-
 def generate_official_folds(
     approved_partition: dict[str, list[str]],
     n_splits: int = CV_FOLDS,
     seed: int = DEFAULT_SEED,
 ) -> dict[str, Any]:
-    """
-    Genera Group K-Fold sobre train + val.
-
-    Para el protocolo actual:
-    - 8 escenas de desarrollo.
-    - 6 escenas de entrenamiento por fold.
-    - 2 escenas de validación por fold.
-    - 2 escenas de test completamente excluidas.
-
-    Cada escena de desarrollo aparece exactamente una vez
-    como validación.
-    """
+    """Genera Group K-Fold sobre train + val."""
 
     if n_splits != CV_FOLDS:
         raise ValueError(
@@ -576,22 +493,11 @@ def generate_official_folds(
     return result
 
 
-# ============================================================
-# VALIDACIÓN DE FOLDS
-# ============================================================
-
 def validate_folds(
     folds_document: dict[str, Any],
     approved_partition: dict[str, list[str]],
 ) -> bool:
-    """
-    Comprueba que los folds:
-    - Tengan la cantidad correcta.
-    - No mezclen train y val.
-    - No incluyan escenas de test.
-    - Cubran las 8 escenas de desarrollo.
-    - Utilicen cada escena exactamente una vez como validación.
-    """
+    """Comprueba que los folds: - Tengan la cantidad correcta."""
 
     folds = folds_document.get("folds", [])
 

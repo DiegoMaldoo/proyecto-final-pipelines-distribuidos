@@ -46,7 +46,7 @@ class WorkerRegistry:
             worker.cpu_percent = cpu_percent
             worker.mem_percent = mem_percent
             return True
-    
+
     def _expired(self, worker: WorkerInfo, now: float) -> bool:
         return now - worker.last_seen > self._limit_s
 

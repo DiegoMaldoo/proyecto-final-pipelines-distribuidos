@@ -1,0 +1,2977 @@
+{
+  "runs": [
+    {
+      "run_id": "6be357cb9f4c4624b1d440a8c1911967",
+      "nodes": 1,
+      "total_jobs": 34,
+      "completed_jobs": 34,
+      "elapsed_seconds": 1655.2661843800001,
+      "results": [
+        {
+          "job_id": "a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.6374749589999997,
+          "train_seconds": 0.004281999999999897,
+          "metrics": {
+            "val_rmse": 672.0570222166991,
+            "val_r2": 0.07145522949516592,
+            "test_rmse": 362.6173563524854,
+            "test_r2": 0.1110072417339969
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073/model.pkl"
+        },
+        {
+          "job_id": "18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03349583299999992,
+          "train_seconds": 0.002165957999999968,
+          "metrics": {
+            "val_rmse": 672.0564950362977,
+            "val_r2": 0.07145668624778245,
+            "test_rmse": 362.6127630411917,
+            "test_r2": 0.11102976351648985
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68/model.pkl"
+        },
+        {
+          "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03150858300000037,
+          "train_seconds": 0.002087665999999988,
+          "metrics": {
+            "val_rmse": 672.0513290017195,
+            "val_r2": 0.07147096144180287,
+            "test_rmse": 362.567172724503,
+            "test_r2": 0.11125328508535737
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4/model.pkl"
+        },
+        {
+          "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03384979200000027,
+          "train_seconds": 0.0021503329999998932,
+          "metrics": {
+            "val_rmse": 672.0094456546552,
+            "val_r2": 0.07158669275713991,
+            "test_rmse": 362.1434920779461,
+            "test_r2": 0.11332917503881068
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b/model.pkl"
+        },
+        {
+          "job_id": "b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5424591259999998,
+          "train_seconds": 0.512661875,
+          "metrics": {
+            "val_rmse": 672.029069308664,
+            "val_r2": 0.07153246992546725,
+            "test_rmse": 362.5217992319532,
+            "test_r2": 0.11147571569799952
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03/model.pkl"
+        },
+        {
+          "job_id": "4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.06819254099999972,
+          "train_seconds": 0.037313584000000066,
+          "metrics": {
+            "val_rmse": 671.8515686719778,
+            "val_r2": 0.0720228707749726,
+            "test_rmse": 361.7310405097376,
+            "test_r2": 0.11534771478436101
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d/model.pkl"
+        },
+        {
+          "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03631337499999976,
+          "train_seconds": 0.006370707999999947,
+          "metrics": {
+            "val_rmse": 673.2345029056169,
+            "val_r2": 0.068198656618906,
+            "test_rmse": 359.8311954363785,
+            "test_r2": 0.12461586429659577
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee/model.pkl"
+        },
+        {
+          "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03327029100000001,
+          "train_seconds": 0.0027422079999999127,
+          "metrics": {
+            "val_rmse": 681.9087515568186,
+            "val_r2": 0.044032494944322154,
+            "test_rmse": 365.99485781506837,
+            "test_r2": 0.09436955121840707
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282/model.pkl"
+        },
+        {
+          "job_id": "3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.0339765009999997,
+          "train_seconds": 0.5288486670000001,
+          "metrics": {
+            "val_rmse": 519.9861385438483,
+            "val_r2": 0.4441288492981307,
+            "test_rmse": 213.72433704062087,
+            "test_r2": 0.6911774492941605
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630/model.pt"
+        },
+        {
+          "job_id": "1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3556033339999995,
+          "train_seconds": 1.320668168,
+          "metrics": {
+            "val_rmse": 373.55315657396073,
+            "val_r2": 0.7131232032184199,
+            "test_rmse": 238.8005000081245,
+            "test_r2": 0.6144581632227074
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0/model.pt"
+        },
+        {
+          "job_id": "a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.6526109999999994,
+          "train_seconds": 0.6210373330000003,
+          "metrics": {
+            "val_rmse": 598.221352644926,
+            "val_r2": 0.26427684808668483,
+            "test_rmse": 286.3919269088837,
+            "test_r2": 0.4454731345594114
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253/model.pt"
+        },
+        {
+          "job_id": "13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3667972510000004,
+          "train_seconds": 1.335497417,
+          "metrics": {
+            "val_rmse": 539.3968055093069,
+            "val_r2": 0.4018538083753679,
+            "test_rmse": 285.40567141650763,
+            "test_r2": 0.4492858361021721
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18/model.pt"
+        },
+        {
+          "job_id": "8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.565905250000001,
+          "train_seconds": 0.5362253340000009,
+          "metrics": {
+            "val_rmse": 659.9295800782913,
+            "val_r2": 0.10466452552528416,
+            "test_rmse": 339.1527499016279,
+            "test_r2": 0.22233646715347066
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa/model.pt"
+        },
+        {
+          "job_id": "88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3414772510000006,
+          "train_seconds": 1.312606917,
+          "metrics": {
+            "val_rmse": 636.8357360975925,
+            "val_r2": 0.16623155718490434,
+            "test_rmse": 314.1148847349353,
+            "test_r2": 0.33291975214231706
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86/model.pt"
+        },
+        {
+          "job_id": "7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8138341669999996,
+          "train_seconds": 0.7841930420000001,
+          "metrics": {
+            "val_rmse": 521.4546941527525,
+            "val_r2": 0.4409846099410447,
+            "test_rmse": 194.4069516964526,
+            "test_r2": 0.7444801583613254
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440/model.pt"
+        },
+        {
+          "job_id": "fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9698006669999995,
+          "train_seconds": 1.9406339169999995,
+          "metrics": {
+            "val_rmse": 397.35078778244605,
+            "val_r2": 0.6754072924550322,
+            "test_rmse": 350.8084766114474,
+            "test_r2": 0.16796574641318807
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309/model.pt"
+        },
+        {
+          "job_id": "ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8090491669999995,
+          "train_seconds": 0.7790561669999985,
+          "metrics": {
+            "val_rmse": 461.5952575953631,
+            "val_r2": 0.5619604962557676,
+            "test_rmse": 193.27481765492072,
+            "test_r2": 0.7474475459543856
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796/model.pt"
+        },
+        {
+          "job_id": "f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9463902099999988,
+          "train_seconds": 1.9160260840000003,
+          "metrics": {
+            "val_rmse": 338.28972932391497,
+            "val_r2": 0.7647290929323131,
+            "test_rmse": 250.89623265402145,
+            "test_r2": 0.5744120442009841
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078/model.pt"
+        },
+        {
+          "job_id": "23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.7983530840000022,
+          "train_seconds": 0.7687417089999986,
+          "metrics": {
+            "val_rmse": 622.7301630405402,
+            "val_r2": 0.20275756692968383,
+            "test_rmse": 285.8160724820957,
+            "test_r2": 0.4477008908728426
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf/model.pt"
+        },
+        {
+          "job_id": "02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9856721259999972,
+          "train_seconds": 1.955714916999998,
+          "metrics": {
+            "val_rmse": 567.7541396153526,
+            "val_r2": 0.3373087739194227,
+            "test_rmse": 237.66879109499152,
+            "test_r2": 0.6181037773622527
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21/model.pt"
+        },
+        {
+          "job_id": "6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9464343329999991,
+          "train_seconds": 0.9156134580000028,
+          "metrics": {
+            "val_rmse": 546.1261710474403,
+            "val_r2": 0.3868360973992616,
+            "test_rmse": 210.82826129272766,
+            "test_r2": 0.6994901562056091
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd/model.pt"
+        },
+        {
+          "job_id": "a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.3110199599999994,
+          "train_seconds": 2.2794590429999992,
+          "metrics": {
+            "val_rmse": 373.30510879356376,
+            "val_r2": 0.7135040621446016,
+            "test_rmse": 1361.5787912159728,
+            "test_r2": -11.533910937394058
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9/model.pt"
+        },
+        {
+          "job_id": "9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9680907090000019,
+          "train_seconds": 0.9371062919999993,
+          "metrics": {
+            "val_rmse": 463.30444452530753,
+            "val_r2": 0.5587105602868637,
+            "test_rmse": 156.7130871549979,
+            "test_r2": 0.8339604374301992
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f/model.pt"
+        },
+        {
+          "job_id": "548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.3260596680000027,
+          "train_seconds": 2.295296000999997,
+          "metrics": {
+            "val_rmse": 350.5487597897025,
+            "val_r2": 0.7473685168829622,
+            "test_rmse": 217.77934153469846,
+            "test_r2": 0.6793476632276904
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab/model.pt"
+        },
+        {
+          "job_id": "729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9466658339999974,
+          "train_seconds": 0.9146870000000007,
+          "metrics": {
+            "val_rmse": 605.5792061533479,
+            "val_r2": 0.24606742111357072,
+            "test_rmse": 272.0081207133878,
+            "test_r2": 0.4997756962893517
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20/model.pt"
+        },
+        {
+          "job_id": "f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.3342031259999985,
+          "train_seconds": 2.302990501,
+          "metrics": {
+            "val_rmse": 541.6220399632631,
+            "val_r2": 0.39690842866728193,
+            "test_rmse": 230.17557632683912,
+            "test_r2": 0.6418049936803942
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc/model.pt"
+        },
+        {
+          "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 70.525007157,
+          "train_seconds": 69.474807656,
+          "metrics": {
+            "val_accuracy": 0.8777777777777778,
+            "val_balanced_accuracy": 0.6911188429619664,
+            "val_confusion_matrix": [
+              [
+                2151,
+                39,
+                95
+              ],
+              [
+                2,
+                958,
+                16
+              ],
+              [
+                160,
+                128,
+                51
+              ]
+            ],
+            "test_accuracy": 0.6996675286294791,
+            "test_balanced_accuracy": 0.6817509913622488,
+            "test_confusion_matrix": [
+              [
+                1078,
+                71,
+                250
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                365,
+                121,
+                193
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41/model.pt"
+        },
+        {
+          "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 277.07041591800004,
+          "train_seconds": 275.50181254200004,
+          "metrics": {
+            "val_accuracy": 0.8705555555555555,
+            "val_balanced_accuracy": 0.6850642271293665,
+            "val_confusion_matrix": [
+              [
+                2130,
+                39,
+                116
+              ],
+              [
+                3,
+                955,
+                18
+              ],
+              [
+                145,
+                145,
+                49
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7466729544402629,
+            "test_confusion_matrix": [
+              [
+                1169,
+                73,
+                157
+              ],
+              [
+                0,
+                624,
+                5
+              ],
+              [
+                279,
+                120,
+                280
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88/model.pt"
+        },
+        {
+          "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 71.22257332499998,
+          "train_seconds": 70.31614207500002,
+          "metrics": {
+            "val_accuracy": 0.8672222222222222,
+            "val_balanced_accuracy": 0.7185395012378616,
+            "val_confusion_matrix": [
+              [
+                2079,
+                37,
+                169
+              ],
+              [
+                4,
+                951,
+                21
+              ],
+              [
+                139,
+                108,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7403029183598079,
+            "test_balanced_accuracy": 0.7511432678885304,
+            "test_confusion_matrix": [
+              [
+                1016,
+                68,
+                315
+              ],
+              [
+                2,
+                616,
+                11
+              ],
+              [
+                183,
+                124,
+                372
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66/model.pt"
+        },
+        {
+          "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 278.12718070999995,
+          "train_seconds": 276.612966084,
+          "metrics": {
+            "val_accuracy": 0.8622222222222222,
+            "val_balanced_accuracy": 0.7209381121607071,
+            "val_confusion_matrix": [
+              [
+                2055,
+                43,
+                187
+              ],
+              [
+                3,
+                951,
+                22
+              ],
+              [
+                103,
+                138,
+                98
+              ]
+            ],
+            "test_accuracy": 0.7447358699667529,
+            "test_balanced_accuracy": 0.7497278722467294,
+            "test_confusion_matrix": [
+              [
+                1046,
+                70,
+                283
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                218,
+                114,
+                347
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c/model.pt"
+        },
+        {
+          "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 90.61421691600003,
+          "train_seconds": 89.57169895699997,
+          "metrics": {
+            "val_accuracy": 0.8816666666666667,
+            "val_balanced_accuracy": 0.725929553969504,
+            "val_confusion_matrix": [
+              [
+                2132,
+                43,
+                110
+              ],
+              [
+                2,
+                950,
+                24
+              ],
+              [
+                109,
+                138,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7196158108607315,
+            "test_balanced_accuracy": 0.7164029812521262,
+            "test_confusion_matrix": [
+              [
+                1045,
+                70,
+                284
+              ],
+              [
+                0,
+                618,
+                11
+              ],
+              [
+                274,
+                120,
+                285
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1/model.pt"
+        },
+        {
+          "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 377.4784072140001,
+          "train_seconds": 375.23852812899986,
+          "metrics": {
+            "val_accuracy": 0.8819444444444444,
+            "val_balanced_accuracy": 0.7184839849403065,
+            "val_confusion_matrix": [
+              [
+                2139,
+                38,
+                108
+              ],
+              [
+                3,
+                954,
+                19
+              ],
+              [
+                116,
+                141,
+                82
+              ]
+            ],
+            "test_accuracy": 0.7742888806797192,
+            "test_balanced_accuracy": 0.761967486558516,
+            "test_confusion_matrix": [
+              [
+                1153,
+                70,
+                176
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                239,
+                120,
+                320
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54/model.pt"
+        },
+        {
+          "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 93.04675608399998,
+          "train_seconds": 91.75716266699988,
+          "metrics": {
+            "val_accuracy": 0.8766666666666667,
+            "val_balanced_accuracy": 0.7514390102976946,
+            "val_confusion_matrix": [
+              [
+                2085,
+                34,
+                166
+              ],
+              [
+                8,
+                944,
+                24
+              ],
+              [
+                135,
+                77,
+                127
+              ]
+            ],
+            "test_accuracy": 0.7495382342076099,
+            "test_balanced_accuracy": 0.7447199267194576,
+            "test_confusion_matrix": [
+              [
+                1090,
+                27,
+                282
+              ],
+              [
+                3,
+                616,
+                10
+              ],
+              [
+                232,
+                124,
+                323
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab/model.pt"
+        },
+        {
+          "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 370.66164250199995,
+          "train_seconds": 368.59371029299996,
+          "metrics": {
+            "val_accuracy": 0.8844444444444445,
+            "val_balanced_accuracy": 0.7480730225440038,
+            "val_confusion_matrix": [
+              [
+                2115,
+                36,
+                134
+              ],
+              [
+                8,
+                953,
+                15
+              ],
+              [
+                124,
+                99,
+                116
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7415603657314036,
+            "test_confusion_matrix": [
+              [
+                1188,
+                24,
+                187
+              ],
+              [
+                4,
+                616,
+                9
+              ],
+              [
+                293,
+                117,
+                269
+              ]
+            ]
+          },
+          "model_path": "results/baseline/6be357cb9f4c4624b1d440a8c1911967/ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c/model.pt"
+        }
+      ]
+    },
+    {
+      "run_id": "e8d5ed384ef24f77819190256efe2c95",
+      "nodes": 1,
+      "total_jobs": 34,
+      "completed_jobs": 34,
+      "elapsed_seconds": 1627.1413852809997,
+      "results": [
+        {
+          "job_id": "a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.4032674169998245,
+          "train_seconds": 0.0030050000000301225,
+          "metrics": {
+            "val_rmse": 672.0570222166991,
+            "val_r2": 0.07145522949516592,
+            "test_rmse": 362.6173563524854,
+            "test_r2": 0.1110072417339969
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073/model.pkl"
+        },
+        {
+          "job_id": "18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03109004099997037,
+          "train_seconds": 0.002430625000215514,
+          "metrics": {
+            "val_rmse": 672.0564950362977,
+            "val_r2": 0.07145668624778245,
+            "test_rmse": 362.6127630411917,
+            "test_r2": 0.11102976351648985
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68/model.pkl"
+        },
+        {
+          "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03048845800003619,
+          "train_seconds": 0.0021249579999675916,
+          "metrics": {
+            "val_rmse": 672.0513290017195,
+            "val_r2": 0.07147096144180287,
+            "test_rmse": 362.567172724503,
+            "test_r2": 0.11125328508535737
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4/model.pkl"
+        },
+        {
+          "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03133629200010546,
+          "train_seconds": 0.0025507919999654405,
+          "metrics": {
+            "val_rmse": 672.0094456546552,
+            "val_r2": 0.07158669275713991,
+            "test_rmse": 362.1434920779461,
+            "test_r2": 0.11332917503881068
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b/model.pkl"
+        },
+        {
+          "job_id": "b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5459682919999977,
+          "train_seconds": 0.5168279169997732,
+          "metrics": {
+            "val_rmse": 672.029069308664,
+            "val_r2": 0.07153246992546725,
+            "test_rmse": 362.5217992319532,
+            "test_r2": 0.11147571569799952
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03/model.pkl"
+        },
+        {
+          "job_id": "4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.06968537499960803,
+          "train_seconds": 0.03834983300021122,
+          "metrics": {
+            "val_rmse": 671.8515686719778,
+            "val_r2": 0.0720228707749726,
+            "test_rmse": 361.7310405097376,
+            "test_r2": 0.11534771478436101
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d/model.pkl"
+        },
+        {
+          "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03630629200006297,
+          "train_seconds": 0.006681041999854642,
+          "metrics": {
+            "val_rmse": 673.2345029056169,
+            "val_r2": 0.068198656618906,
+            "test_rmse": 359.8311954363785,
+            "test_r2": 0.12461586429659577
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee/model.pkl"
+        },
+        {
+          "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03260566700009804,
+          "train_seconds": 0.0030374579996532702,
+          "metrics": {
+            "val_rmse": 681.9087515568186,
+            "val_r2": 0.044032494944322154,
+            "test_rmse": 365.99485781506837,
+            "test_r2": 0.09436955121840707
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282/model.pkl"
+        },
+        {
+          "job_id": "3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.93929637500014,
+          "train_seconds": 0.5403673339997113,
+          "metrics": {
+            "val_rmse": 519.9861385438483,
+            "val_r2": 0.4441288492981307,
+            "test_rmse": 213.72433704062087,
+            "test_r2": 0.6911774492941605
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630/model.pt"
+        },
+        {
+          "job_id": "1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3695357510000576,
+          "train_seconds": 1.3405448759999672,
+          "metrics": {
+            "val_rmse": 373.55315657396073,
+            "val_r2": 0.7131232032184199,
+            "test_rmse": 238.8005000081245,
+            "test_r2": 0.6144581632227074
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0/model.pt"
+        },
+        {
+          "job_id": "a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5661656249999396,
+          "train_seconds": 0.5361082919998807,
+          "metrics": {
+            "val_rmse": 598.221352644926,
+            "val_r2": 0.26427684808668483,
+            "test_rmse": 286.3919269088837,
+            "test_r2": 0.4454731345594114
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253/model.pt"
+        },
+        {
+          "job_id": "13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3627756259998023,
+          "train_seconds": 1.334138791999976,
+          "metrics": {
+            "val_rmse": 539.3968055093069,
+            "val_r2": 0.4018538083753679,
+            "test_rmse": 285.40567141650763,
+            "test_r2": 0.4492858361021721
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18/model.pt"
+        },
+        {
+          "job_id": "8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5566942919999747,
+          "train_seconds": 0.5276533339997513,
+          "metrics": {
+            "val_rmse": 659.9295800782913,
+            "val_r2": 0.10466452552528416,
+            "test_rmse": 339.1527499016279,
+            "test_r2": 0.22233646715347066
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa/model.pt"
+        },
+        {
+          "job_id": "88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3714552920000642,
+          "train_seconds": 1.3422125420001976,
+          "metrics": {
+            "val_rmse": 636.8357360975925,
+            "val_r2": 0.16623155718490434,
+            "test_rmse": 314.1148847349353,
+            "test_r2": 0.33291975214231706
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86/model.pt"
+        },
+        {
+          "job_id": "7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.7961223759998575,
+          "train_seconds": 0.7666521259998262,
+          "metrics": {
+            "val_rmse": 521.4546941527525,
+            "val_r2": 0.4409846099410447,
+            "test_rmse": 194.4069516964526,
+            "test_r2": 0.7444801583613254
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440/model.pt"
+        },
+        {
+          "job_id": "fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9769886670001142,
+          "train_seconds": 1.9468362090001392,
+          "metrics": {
+            "val_rmse": 397.35078778244605,
+            "val_r2": 0.6754072924550322,
+            "test_rmse": 350.8084766114474,
+            "test_r2": 0.16796574641318807
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309/model.pt"
+        },
+        {
+          "job_id": "ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8100130829998307,
+          "train_seconds": 0.7796393749999879,
+          "metrics": {
+            "val_rmse": 461.5952575953631,
+            "val_r2": 0.5619604962557676,
+            "test_rmse": 193.27481765492072,
+            "test_r2": 0.7474475459543856
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796/model.pt"
+        },
+        {
+          "job_id": "f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9623332090000076,
+          "train_seconds": 1.9324593340002139,
+          "metrics": {
+            "val_rmse": 338.28972932391497,
+            "val_r2": 0.7647290929323131,
+            "test_rmse": 250.89623265402145,
+            "test_r2": 0.5744120442009841
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078/model.pt"
+        },
+        {
+          "job_id": "23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8042950000003657,
+          "train_seconds": 0.7741244579997328,
+          "metrics": {
+            "val_rmse": 622.7301630405402,
+            "val_r2": 0.20275756692968383,
+            "test_rmse": 285.8160724820957,
+            "test_r2": 0.4477008908728426
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf/model.pt"
+        },
+        {
+          "job_id": "02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.0122297090001666,
+          "train_seconds": 1.9830515839998952,
+          "metrics": {
+            "val_rmse": 567.7541396153526,
+            "val_r2": 0.3373087739194227,
+            "test_rmse": 237.66879109499152,
+            "test_r2": 0.6181037773622527
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21/model.pt"
+        },
+        {
+          "job_id": "6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9771442920000482,
+          "train_seconds": 0.9465770420001718,
+          "metrics": {
+            "val_rmse": 546.1261710474403,
+            "val_r2": 0.3868360973992616,
+            "test_rmse": 210.82826129272766,
+            "test_r2": 0.6994901562056091
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd/model.pt"
+        },
+        {
+          "job_id": "a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.334406584000135,
+          "train_seconds": 2.303665625999656,
+          "metrics": {
+            "val_rmse": 373.30510879356376,
+            "val_r2": 0.7135040621446016,
+            "test_rmse": 1361.5787912159728,
+            "test_r2": -11.533910937394058
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9/model.pt"
+        },
+        {
+          "job_id": "9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9615692510001281,
+          "train_seconds": 0.9312602089999018,
+          "metrics": {
+            "val_rmse": 463.30444452530753,
+            "val_r2": 0.5587105602868637,
+            "test_rmse": 156.7130871549979,
+            "test_r2": 0.8339604374301992
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f/model.pt"
+        },
+        {
+          "job_id": "548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.3340412090001337,
+          "train_seconds": 2.303902209000171,
+          "metrics": {
+            "val_rmse": 350.5487597897025,
+            "val_r2": 0.7473685168829622,
+            "test_rmse": 217.77934153469846,
+            "test_r2": 0.6793476632276904
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab/model.pt"
+        },
+        {
+          "job_id": "729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9514210010001989,
+          "train_seconds": 0.9200387089999822,
+          "metrics": {
+            "val_rmse": 605.5792061533479,
+            "val_r2": 0.24606742111357072,
+            "test_rmse": 272.0081207133878,
+            "test_r2": 0.4997756962893517
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20/model.pt"
+        },
+        {
+          "job_id": "f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.35281841799997,
+          "train_seconds": 2.321909250999852,
+          "metrics": {
+            "val_rmse": 541.6220399632631,
+            "val_r2": 0.39690842866728193,
+            "test_rmse": 230.17557632683912,
+            "test_r2": 0.6418049936803942
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc/model.pt"
+        },
+        {
+          "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 69.58743219799999,
+          "train_seconds": 68.68837290600004,
+          "metrics": {
+            "val_accuracy": 0.8777777777777778,
+            "val_balanced_accuracy": 0.6911188429619664,
+            "val_confusion_matrix": [
+              [
+                2151,
+                39,
+                95
+              ],
+              [
+                2,
+                958,
+                16
+              ],
+              [
+                160,
+                128,
+                51
+              ]
+            ],
+            "test_accuracy": 0.6996675286294791,
+            "test_balanced_accuracy": 0.6817509913622488,
+            "test_confusion_matrix": [
+              [
+                1078,
+                71,
+                250
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                365,
+                121,
+                193
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41/model.pt"
+        },
+        {
+          "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 273.7883825409999,
+          "train_seconds": 272.24731229100007,
+          "metrics": {
+            "val_accuracy": 0.8705555555555555,
+            "val_balanced_accuracy": 0.6850642271293665,
+            "val_confusion_matrix": [
+              [
+                2130,
+                39,
+                116
+              ],
+              [
+                3,
+                955,
+                18
+              ],
+              [
+                145,
+                145,
+                49
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7466729544402629,
+            "test_confusion_matrix": [
+              [
+                1169,
+                73,
+                157
+              ],
+              [
+                0,
+                624,
+                5
+              ],
+              [
+                279,
+                120,
+                280
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88/model.pt"
+        },
+        {
+          "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 69.22353374099976,
+          "train_seconds": 68.27112311599967,
+          "metrics": {
+            "val_accuracy": 0.8672222222222222,
+            "val_balanced_accuracy": 0.7185395012378616,
+            "val_confusion_matrix": [
+              [
+                2079,
+                37,
+                169
+              ],
+              [
+                4,
+                951,
+                21
+              ],
+              [
+                139,
+                108,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7403029183598079,
+            "test_balanced_accuracy": 0.7511432678885304,
+            "test_confusion_matrix": [
+              [
+                1016,
+                68,
+                315
+              ],
+              [
+                2,
+                616,
+                11
+              ],
+              [
+                183,
+                124,
+                372
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66/model.pt"
+        },
+        {
+          "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 274.82745670899976,
+          "train_seconds": 273.3142136659999,
+          "metrics": {
+            "val_accuracy": 0.8622222222222222,
+            "val_balanced_accuracy": 0.7209381121607071,
+            "val_confusion_matrix": [
+              [
+                2055,
+                43,
+                187
+              ],
+              [
+                3,
+                951,
+                22
+              ],
+              [
+                103,
+                138,
+                98
+              ]
+            ],
+            "test_accuracy": 0.7447358699667529,
+            "test_balanced_accuracy": 0.7497278722467294,
+            "test_confusion_matrix": [
+              [
+                1046,
+                70,
+                283
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                218,
+                114,
+                347
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c/model.pt"
+        },
+        {
+          "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 88.27254704000006,
+          "train_seconds": 87.26092858099992,
+          "metrics": {
+            "val_accuracy": 0.8816666666666667,
+            "val_balanced_accuracy": 0.725929553969504,
+            "val_confusion_matrix": [
+              [
+                2132,
+                43,
+                110
+              ],
+              [
+                2,
+                950,
+                24
+              ],
+              [
+                109,
+                138,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7196158108607315,
+            "test_balanced_accuracy": 0.7164029812521262,
+            "test_confusion_matrix": [
+              [
+                1045,
+                70,
+                284
+              ],
+              [
+                0,
+                618,
+                11
+              ],
+              [
+                274,
+                120,
+                285
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1/model.pt"
+        },
+        {
+          "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 370.206105667,
+          "train_seconds": 367.838898041,
+          "metrics": {
+            "val_accuracy": 0.8819444444444444,
+            "val_balanced_accuracy": 0.7184839849403065,
+            "val_confusion_matrix": [
+              [
+                2139,
+                38,
+                108
+              ],
+              [
+                3,
+                954,
+                19
+              ],
+              [
+                116,
+                141,
+                82
+              ]
+            ],
+            "test_accuracy": 0.7742888806797192,
+            "test_balanced_accuracy": 0.761967486558516,
+            "test_confusion_matrix": [
+              [
+                1153,
+                70,
+                176
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                239,
+                120,
+                320
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54/model.pt"
+        },
+        {
+          "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 88.71624441500035,
+          "train_seconds": 87.41808783099987,
+          "metrics": {
+            "val_accuracy": 0.8766666666666667,
+            "val_balanced_accuracy": 0.7514390102976946,
+            "val_confusion_matrix": [
+              [
+                2085,
+                34,
+                166
+              ],
+              [
+                8,
+                944,
+                24
+              ],
+              [
+                135,
+                77,
+                127
+              ]
+            ],
+            "test_accuracy": 0.7495382342076099,
+            "test_balanced_accuracy": 0.7447199267194576,
+            "test_confusion_matrix": [
+              [
+                1090,
+                27,
+                282
+              ],
+              [
+                3,
+                616,
+                10
+              ],
+              [
+                232,
+                124,
+                323
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab/model.pt"
+        },
+        {
+          "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 366.5092410829998,
+          "train_seconds": 364.0983443729997,
+          "metrics": {
+            "val_accuracy": 0.8844444444444445,
+            "val_balanced_accuracy": 0.7480730225440038,
+            "val_confusion_matrix": [
+              [
+                2115,
+                36,
+                134
+              ],
+              [
+                8,
+                953,
+                15
+              ],
+              [
+                124,
+                99,
+                116
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7415603657314036,
+            "test_confusion_matrix": [
+              [
+                1188,
+                24,
+                187
+              ],
+              [
+                4,
+                616,
+                9
+              ],
+              [
+                293,
+                117,
+                269
+              ]
+            ]
+          },
+          "model_path": "results/baseline/e8d5ed384ef24f77819190256efe2c95/ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c/model.pt"
+        }
+      ]
+    },
+    {
+      "run_id": "799fb639e54d473ab419272fc1e3ff5f",
+      "nodes": 1,
+      "total_jobs": 34,
+      "completed_jobs": 34,
+      "elapsed_seconds": 1662.668401299,
+      "results": [
+        {
+          "job_id": "a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.6075687919999999,
+          "train_seconds": 0.0038333330000002164,
+          "metrics": {
+            "val_rmse": 672.0570222166991,
+            "val_r2": 0.07145522949516592,
+            "test_rmse": 362.6173563524854,
+            "test_r2": 0.1110072417339969
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073/model.pkl"
+        },
+        {
+          "job_id": "18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.032589250000000014,
+          "train_seconds": 0.002173291999999716,
+          "metrics": {
+            "val_rmse": 672.0564950362977,
+            "val_r2": 0.07145668624778245,
+            "test_rmse": 362.6127630411917,
+            "test_r2": 0.11102976351648985
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68/model.pkl"
+        },
+        {
+          "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.030677999999999983,
+          "train_seconds": 0.0021023749999997676,
+          "metrics": {
+            "val_rmse": 672.0513290017195,
+            "val_r2": 0.07147096144180287,
+            "test_rmse": 362.567172724503,
+            "test_r2": 0.11125328508535737
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4/model.pkl"
+        },
+        {
+          "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "ridge",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.029984583000000065,
+          "train_seconds": 0.0020816670000001203,
+          "metrics": {
+            "val_rmse": 672.0094456546552,
+            "val_r2": 0.07158669275713991,
+            "test_rmse": 362.1434920779461,
+            "test_r2": 0.11332917503881068
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b/model.pkl"
+        },
+        {
+          "job_id": "b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.01,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5835352919999997,
+          "train_seconds": 0.5539575009999997,
+          "metrics": {
+            "val_rmse": 672.029069308664,
+            "val_r2": 0.07153246992546725,
+            "test_rmse": 362.5217992319532,
+            "test_r2": 0.11147571569799952
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03/model.pkl"
+        },
+        {
+          "job_id": "4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 0.1,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.0749758749999998,
+          "train_seconds": 0.04314329199999989,
+          "metrics": {
+            "val_rmse": 671.8515686719778,
+            "val_r2": 0.0720228707749726,
+            "test_rmse": 361.7310405097376,
+            "test_r2": 0.11534771478436101
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d/model.pkl"
+        },
+        {
+          "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 1.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03657233300000007,
+          "train_seconds": 0.007063500000000111,
+          "metrics": {
+            "val_rmse": 673.2345029056169,
+            "val_r2": 0.068198656618906,
+            "test_rmse": 359.8311954363785,
+            "test_r2": 0.12461586429659577
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee/model.pkl"
+        },
+        {
+          "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+          "model_type": "LINEAR",
+          "config": {
+            "model": "lasso",
+            "alpha": 10.0,
+            "normalize": true
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.03393587500000006,
+          "train_seconds": 0.0031302080000004118,
+          "metrics": {
+            "val_rmse": 681.9087515568186,
+            "val_r2": 0.044032494944322154,
+            "test_rmse": 365.99485781506837,
+            "test_r2": 0.09436955121840707
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282/model.pkl"
+        },
+        {
+          "job_id": "3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.0403005840000001,
+          "train_seconds": 0.5328273330000002,
+          "metrics": {
+            "val_rmse": 519.9861385438483,
+            "val_r2": 0.4441288492981307,
+            "test_rmse": 213.72433704062087,
+            "test_r2": 0.6911774492941605
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630/model.pt"
+        },
+        {
+          "job_id": "1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3801412919999994,
+          "train_seconds": 1.3469890420000006,
+          "metrics": {
+            "val_rmse": 373.55315657396073,
+            "val_r2": 0.7131232032184199,
+            "test_rmse": 238.8005000081245,
+            "test_r2": 0.6144581632227074
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0/model.pt"
+        },
+        {
+          "job_id": "a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5800554590000004,
+          "train_seconds": 0.5484879999999999,
+          "metrics": {
+            "val_rmse": 598.221352644926,
+            "val_r2": 0.26427684808668483,
+            "test_rmse": 286.3919269088837,
+            "test_r2": 0.4454731345594114
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253/model.pt"
+        },
+        {
+          "job_id": "13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3689238340000003,
+          "train_seconds": 1.338667376,
+          "metrics": {
+            "val_rmse": 539.3968055093069,
+            "val_r2": 0.4018538083753679,
+            "test_rmse": 285.40567141650763,
+            "test_r2": 0.4492858361021721
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18/model.pt"
+        },
+        {
+          "job_id": "8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.5622521669999996,
+          "train_seconds": 0.5325130830000004,
+          "metrics": {
+            "val_rmse": 659.9295800782913,
+            "val_r2": 0.10466452552528416,
+            "test_rmse": 339.1527499016279,
+            "test_r2": 0.22233646715347066
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa/model.pt"
+        },
+        {
+          "job_id": "88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.3521161250000002,
+          "train_seconds": 1.322158709,
+          "metrics": {
+            "val_rmse": 636.8357360975925,
+            "val_r2": 0.16623155718490434,
+            "test_rmse": 314.1148847349353,
+            "test_r2": 0.33291975214231706
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86/model.pt"
+        },
+        {
+          "job_id": "7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8096944589999993,
+          "train_seconds": 0.7791666250000002,
+          "metrics": {
+            "val_rmse": 521.4546941527525,
+            "val_r2": 0.4409846099410447,
+            "test_rmse": 194.4069516964526,
+            "test_r2": 0.7444801583613254
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440/model.pt"
+        },
+        {
+          "job_id": "fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9980245009999997,
+          "train_seconds": 1.9681996260000005,
+          "metrics": {
+            "val_rmse": 397.35078778244605,
+            "val_r2": 0.6754072924550322,
+            "test_rmse": 350.8084766114474,
+            "test_r2": 0.16796574641318807
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309/model.pt"
+        },
+        {
+          "job_id": "ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8147938749999994,
+          "train_seconds": 0.7843113749999997,
+          "metrics": {
+            "val_rmse": 461.5952575953631,
+            "val_r2": 0.5619604962557676,
+            "test_rmse": 193.27481765492072,
+            "test_r2": 0.7474475459543856
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796/model.pt"
+        },
+        {
+          "job_id": "f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.975799876,
+          "train_seconds": 1.9458288350000004,
+          "metrics": {
+            "val_rmse": 338.28972932391497,
+            "val_r2": 0.7647290929323131,
+            "test_rmse": 250.89623265402145,
+            "test_r2": 0.5744120442009841
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078/model.pt"
+        },
+        {
+          "job_id": "23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.8279372499999997,
+          "train_seconds": 0.7983955839999997,
+          "metrics": {
+            "val_rmse": 622.7301630405402,
+            "val_r2": 0.20275756692968383,
+            "test_rmse": 285.8160724820957,
+            "test_r2": 0.4477008908728426
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf/model.pt"
+        },
+        {
+          "job_id": "02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              64,
+              32
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 1.9620616670000004,
+          "train_seconds": 1.9320970429999988,
+          "metrics": {
+            "val_rmse": 567.7541396153526,
+            "val_r2": 0.3373087739194227,
+            "test_rmse": 237.66879109499152,
+            "test_r2": 0.6181037773622527
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21/model.pt"
+        },
+        {
+          "job_id": "6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9522963760000032,
+          "train_seconds": 0.9204378339999977,
+          "metrics": {
+            "val_rmse": 546.1261710474403,
+            "val_r2": 0.3868360973992616,
+            "test_rmse": 210.82826129272766,
+            "test_r2": 0.6994901562056091
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd/model.pt"
+        },
+        {
+          "job_id": "a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.01,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.3448002510000023,
+          "train_seconds": 2.3135034589999997,
+          "metrics": {
+            "val_rmse": 373.30510879356376,
+            "val_r2": 0.7135040621446016,
+            "test_rmse": 1361.5787912159728,
+            "test_r2": -11.533910937394058
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9/model.pt"
+        },
+        {
+          "job_id": "9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9706156670000006,
+          "train_seconds": 0.9380430000000004,
+          "metrics": {
+            "val_rmse": 463.30444452530753,
+            "val_r2": 0.5587105602868637,
+            "test_rmse": 156.7130871549979,
+            "test_r2": 0.8339604374301992
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f/model.pt"
+        },
+        {
+          "job_id": "548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.331453876000001,
+          "train_seconds": 2.2995342930000007,
+          "metrics": {
+            "val_rmse": 350.5487597897025,
+            "val_r2": 0.7473685168829622,
+            "test_rmse": 217.77934153469846,
+            "test_r2": 0.6793476632276904
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab/model.pt"
+        },
+        {
+          "job_id": "729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 20
+          },
+          "seed": 42,
+          "elapsed_seconds": 0.9701010429999997,
+          "train_seconds": 0.9373082090000011,
+          "metrics": {
+            "val_rmse": 605.5792061533479,
+            "val_r2": 0.24606742111357072,
+            "test_rmse": 272.0081207133878,
+            "test_r2": 0.4997756962893517
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20/model.pt"
+        },
+        {
+          "job_id": "f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc",
+          "model_type": "MLP",
+          "config": {
+            "hidden_layers": [
+              128,
+              64
+            ],
+            "learning_rate": 0.0001,
+            "epochs": 50
+          },
+          "seed": 42,
+          "elapsed_seconds": 2.336477126000002,
+          "train_seconds": 2.3047402509999984,
+          "metrics": {
+            "val_rmse": 541.6220399632631,
+            "val_r2": 0.39690842866728193,
+            "test_rmse": 230.17557632683912,
+            "test_r2": 0.6418049936803942
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc/model.pt"
+        },
+        {
+          "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 70.434032824,
+          "train_seconds": 69.409483657,
+          "metrics": {
+            "val_accuracy": 0.8777777777777778,
+            "val_balanced_accuracy": 0.6911188429619664,
+            "val_confusion_matrix": [
+              [
+                2151,
+                39,
+                95
+              ],
+              [
+                2,
+                958,
+                16
+              ],
+              [
+                160,
+                128,
+                51
+              ]
+            ],
+            "test_accuracy": 0.6996675286294791,
+            "test_balanced_accuracy": 0.6817509913622488,
+            "test_confusion_matrix": [
+              [
+                1078,
+                71,
+                250
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                365,
+                121,
+                193
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41/model.pt"
+        },
+        {
+          "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 276.780510209,
+          "train_seconds": 275.24419425,
+          "metrics": {
+            "val_accuracy": 0.8705555555555555,
+            "val_balanced_accuracy": 0.6850642271293665,
+            "val_confusion_matrix": [
+              [
+                2130,
+                39,
+                116
+              ],
+              [
+                3,
+                955,
+                18
+              ],
+              [
+                145,
+                145,
+                49
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7466729544402629,
+            "test_confusion_matrix": [
+              [
+                1169,
+                73,
+                157
+              ],
+              [
+                0,
+                624,
+                5
+              ],
+              [
+                279,
+                120,
+                280
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88/model.pt"
+        },
+        {
+          "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 70.307893406,
+          "train_seconds": 69.40729157200002,
+          "metrics": {
+            "val_accuracy": 0.8672222222222222,
+            "val_balanced_accuracy": 0.7185395012378616,
+            "val_confusion_matrix": [
+              [
+                2079,
+                37,
+                169
+              ],
+              [
+                4,
+                951,
+                21
+              ],
+              [
+                139,
+                108,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7403029183598079,
+            "test_balanced_accuracy": 0.7511432678885304,
+            "test_confusion_matrix": [
+              [
+                1016,
+                68,
+                315
+              ],
+              [
+                2,
+                616,
+                11
+              ],
+              [
+                183,
+                124,
+                372
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66/model.pt"
+        },
+        {
+          "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 8,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 277.27838950100005,
+          "train_seconds": 275.74704429099995,
+          "metrics": {
+            "val_accuracy": 0.8622222222222222,
+            "val_balanced_accuracy": 0.7209381121607071,
+            "val_confusion_matrix": [
+              [
+                2055,
+                43,
+                187
+              ],
+              [
+                3,
+                951,
+                22
+              ],
+              [
+                103,
+                138,
+                98
+              ]
+            ],
+            "test_accuracy": 0.7447358699667529,
+            "test_balanced_accuracy": 0.7497278722467294,
+            "test_confusion_matrix": [
+              [
+                1046,
+                70,
+                283
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                218,
+                114,
+                347
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c/model.pt"
+        },
+        {
+          "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 90.11770587299998,
+          "train_seconds": 89.04317349799999,
+          "metrics": {
+            "val_accuracy": 0.8816666666666667,
+            "val_balanced_accuracy": 0.725929553969504,
+            "val_confusion_matrix": [
+              [
+                2132,
+                43,
+                110
+              ],
+              [
+                2,
+                950,
+                24
+              ],
+              [
+                109,
+                138,
+                92
+              ]
+            ],
+            "test_accuracy": 0.7196158108607315,
+            "test_balanced_accuracy": 0.7164029812521262,
+            "test_confusion_matrix": [
+              [
+                1045,
+                70,
+                284
+              ],
+              [
+                0,
+                618,
+                11
+              ],
+              [
+                274,
+                120,
+                285
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1/model.pt"
+        },
+        {
+          "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.0003,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 378.16752013200005,
+          "train_seconds": 376.03087792299993,
+          "metrics": {
+            "val_accuracy": 0.8819444444444444,
+            "val_balanced_accuracy": 0.7184839849403065,
+            "val_confusion_matrix": [
+              [
+                2139,
+                38,
+                108
+              ],
+              [
+                3,
+                954,
+                19
+              ],
+              [
+                116,
+                141,
+                82
+              ]
+            ],
+            "test_accuracy": 0.7742888806797192,
+            "test_balanced_accuracy": 0.761967486558516,
+            "test_confusion_matrix": [
+              [
+                1153,
+                70,
+                176
+              ],
+              [
+                0,
+                623,
+                6
+              ],
+              [
+                239,
+                120,
+                320
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54/model.pt"
+        },
+        {
+          "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 32,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 94.89338270999997,
+          "train_seconds": 93.55526074999989,
+          "metrics": {
+            "val_accuracy": 0.8766666666666667,
+            "val_balanced_accuracy": 0.7514390102976946,
+            "val_confusion_matrix": [
+              [
+                2085,
+                34,
+                166
+              ],
+              [
+                8,
+                944,
+                24
+              ],
+              [
+                135,
+                77,
+                127
+              ]
+            ],
+            "test_accuracy": 0.7495382342076099,
+            "test_balanced_accuracy": 0.7447199267194576,
+            "test_confusion_matrix": [
+              [
+                1090,
+                27,
+                282
+              ],
+              [
+                3,
+                616,
+                10
+              ],
+              [
+                232,
+                124,
+                323
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab/model.pt"
+        },
+        {
+          "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+          "model_type": "CNN",
+          "config": {
+            "filters": 16,
+            "learning_rate": 0.001,
+            "image_size": 64,
+            "epochs": 25,
+            "batch_size": 64
+          },
+          "seed": 42,
+          "elapsed_seconds": 378.06472487999986,
+          "train_seconds": 375.63458662900007,
+          "metrics": {
+            "val_accuracy": 0.8844444444444445,
+            "val_balanced_accuracy": 0.7480730225440038,
+            "val_confusion_matrix": [
+              [
+                2115,
+                36,
+                134
+              ],
+              [
+                8,
+                953,
+                15
+              ],
+              [
+                124,
+                99,
+                116
+              ]
+            ],
+            "test_accuracy": 0.7657923900997414,
+            "test_balanced_accuracy": 0.7415603657314036,
+            "test_confusion_matrix": [
+              [
+                1188,
+                24,
+                187
+              ],
+              [
+                4,
+                616,
+                9
+              ],
+              [
+                293,
+                117,
+                269
+              ]
+            ]
+          },
+          "model_path": "results/baseline/799fb639e54d473ab419272fc1e3ff5f/ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c/model.pt"
+        }
+      ]
+    }
+  ]
+}

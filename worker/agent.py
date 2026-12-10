@@ -51,7 +51,6 @@ class SystemMetricsSampler:
 
     @staticmethod
     def _read_cgroup_mem_percent() -> Optional[float]:
-        # cgroup v2
         for cur_path, max_path in (
             ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory.max"),
             ("/sys/fs/cgroup/memory/memory.usage_in_bytes", "/sys/fs/cgroup/memory/memory.limit_in_bytes"),
@@ -64,7 +63,6 @@ class SystemMetricsSampler:
                     continue
                 cur_val = int(raw_cur)
                 max_val = int(raw_max)
-                # Ignorar limites sinteticos enormes (sin limite real en cgroup v1)
                 if max_val <= 0 or max_val >= (1 << 60):
                     continue
                 return _clamp_percent((cur_val / max_val) * 100.0)
@@ -270,8 +268,6 @@ def _heartbeat_loop(
         try:
             resp = stub.Heartbeat(req, timeout=5.0)
             if not resp.ack and reg_req is not None:
-                # El coordinador no nos reconoce (nos dio por caidos o se reinicio):
-                # hay que registrarse de nuevo o nunca volveremos a recibir trabajo.
                 logger.warning("El coordinador no reconoce a %s; registrando de nuevo",
                                worker_id)
                 _register_with_coordinator(stub, reg_req, stop_event)
@@ -356,7 +352,7 @@ def run_worker(
     breaker = CircuitBreaker()
     pool = BulkheadPool(WORKER_CAPACITY)
 
-    ready_event = threading.Event()  # Empieza en False hasta completar el registro/health check
+    ready_event = threading.Event()
     running_jobs: Set[str] = set()
     jobs_lock = threading.Lock()
     job_threads: list[threading.Thread] = []
@@ -390,7 +386,6 @@ def run_worker(
     )
     hb_thread.start()
 
-    # Health check inicial: paquete validado y worker registrado -> ready=True
     ready_event.set()
     logger.info("Worker %s listo, conectado a %s", worker_id, coordinator_addr)
 

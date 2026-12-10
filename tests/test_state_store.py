@@ -50,13 +50,13 @@ def test_trabajo_en_ejecucion_se_reasigna_al_recuperar(tmp_path):
     q = JobQueue()
     j1, _ = q.submit("LINEAR", {"alpha": 1}, "v1", 42)
     q.submit("LINEAR", {"alpha": 2}, "v1", 42)
-    q.pull("w1", ["LINEAR"])                       # j1 queda RUNNING
+    q.pull("w1", ["LINEAR"])
     q2 = guardar_y_cargar(q, ruta(tmp_path))
     assert q2.get(j1).state == pb.REASSIGNED
     assert q2.get(j1).worker_id == ""
     primero = q2.pull("w2", ["LINEAR"])
-    assert primero.job_id == j1                    # vuelve al frente de la cola
-    assert primero.attempts == 2                   # conserva el intento anterior
+    assert primero.job_id == j1
+    assert primero.attempts == 2
 
 
 def test_los_grids_sobreviven(tmp_path):

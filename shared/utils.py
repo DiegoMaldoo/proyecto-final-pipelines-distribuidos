@@ -1,7 +1,4 @@
-"""Utilidades compartidas: job_id determinista (SHA-256) y escritura atomica.
-
-Solo Diego M (Lider) modifica este archivo, via Pull Request.
-"""
+"""Utilidades compartidas: job_id determinista (SHA-256) y escritura atomica."""
 import hashlib
 import json
 import os
@@ -11,16 +8,13 @@ from typing import Any, Dict
 
 
 def canonical_json(obj: Any) -> str:
-    """JSON canonico: claves ordenadas y sin espacios. Mismo dict => mismo texto."""
+    """JSON canonico: claves ordenadas y sin espacios."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
 def compute_job_id(model_type: str, config: Dict[str, Any],
                    dataset_version: str, seed: int) -> str:
-    """job_id determinista = SHA-256(tipo de modelo, config, version de datos, semilla).
-
-    El mismo trabajo SIEMPRE produce el mismo job_id (clave de la idempotencia).
-    """
+    """job_id determinista = SHA-256(tipo de modelo, config, version de datos, semilla)."""
     payload = canonical_json({
         "model_type": str(model_type).upper(),
         "config": config,
@@ -31,10 +25,7 @@ def compute_job_id(model_type: str, config: Dict[str, Any],
 
 
 def atomic_write_bytes(path: str, data: bytes) -> None:
-    """Escribe a un archivo temporal en la misma carpeta y lo renombra al terminar.
-
-    Nadie puede leer un resultado a medias: os.replace es atomico.
-    """
+    """Escribe a un archivo temporal en la misma carpeta y lo renombra al terminar."""
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".tmp_")

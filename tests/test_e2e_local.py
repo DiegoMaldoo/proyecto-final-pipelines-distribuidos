@@ -1,9 +1,4 @@
-"""Extremo a extremo local: servidor gRPC real + worker real + cliente real.
-
-Solo se reemplaza el entrenamiento (execute_job) por uno falso y rápido.
-Todo lo demás (red, registro, latidos, PullJob, avance, resultado, eventos)
-es el código de verdad.
-"""
+"""Extremo a extremo local: servidor gRPC real + worker real + cliente real."""
 import json
 import threading
 import time

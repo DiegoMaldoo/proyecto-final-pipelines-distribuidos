@@ -1,16 +1,5 @@
 
-"""
-Interfaz de línea de comandos para el sistema distribuido.
-
-Comandos:
-- submit: enviar un trabajo individual.
-- grid: enviar una búsqueda de hiperparámetros.
-- status: consultar el estado de un trabajo.
-- result: consultar el resultado de un trabajo.
-- list: listar los trabajos registrados.
-- baseline: medir el baseline secuencial (se ejecuta dentro del contenedor).
-- benchmark: medir la reducción de tiempo contra el baseline secuencial.
-"""
+"""Interfaz de línea de comandos para el sistema distribuido."""
 
 import argparse
 import json
@@ -67,12 +56,7 @@ def _print_json(data) -> None:
 
 
 def _make_reset_hook(reset_cmd, addr, timeout_s=90, poll_s=2):
-    """
-    Construye la función que limpia el coordinador entre repeticiones.
-
-    Ejecuta reset_cmd, espera a que el coordinador vuelva a responder y
-    comprueba que no conserva trabajos. Devuelve None si no hay comando.
-    """
+    """Construye la función que limpia el coordinador entre repeticiones."""
     if not reset_cmd:
         return None
 
@@ -120,9 +104,6 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
     )
 
-    # ---------------------------------------------------------
-    # SUBMIT
-    # ---------------------------------------------------------
     submit_parser = subparsers.add_parser(
         "submit",
         help="Enviar un trabajo individual.",
@@ -149,9 +130,6 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Semilla de reproducibilidad (default: {DEFAULT_SEED}).",
     )
 
-    # ---------------------------------------------------------
-    # GRID
-    # ---------------------------------------------------------
     grid_parser = subparsers.add_parser(
         "grid",
         help="Enviar una búsqueda de hiperparámetros.",
@@ -185,9 +163,6 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Semilla de reproducibilidad (default: {DEFAULT_SEED}).",
     )
 
-    # ---------------------------------------------------------
-    # STATUS
-    # ---------------------------------------------------------
     status_parser = subparsers.add_parser(
         "status",
         help="Consultar el estado de un trabajo.",
@@ -198,9 +173,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Identificador del trabajo.",
     )
 
-    # ---------------------------------------------------------
-    # RESULT
-    # ---------------------------------------------------------
     result_parser = subparsers.add_parser(
         "result",
         help="Consultar el resultado de un trabajo.",
@@ -211,17 +183,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Identificador del trabajo.",
     )
 
-    # ---------------------------------------------------------
-    # LIST
-    # ---------------------------------------------------------
     subparsers.add_parser(
         "list",
         help="Listar todos los trabajos registrados.",
     )
 
-    # ---------------------------------------------------------
-    # BASELINE
-    # ---------------------------------------------------------
     baseline_parser = subparsers.add_parser(
         "baseline",
         help="Medir el baseline secuencial y guardarlo en un JSON.",
@@ -241,9 +207,6 @@ def build_parser() -> argparse.ArgumentParser:
              "benchmark --baseline-file). Si ya existe, solo mide las que faltan.",
     )
 
-    # ---------------------------------------------------------
-    # BENCHMARK
-    # ---------------------------------------------------------
     benchmark_parser = subparsers.add_parser(
         "benchmark",
         help="Medir la reducción de tiempo contra el baseline.",

@@ -2,6 +2,8 @@
 
 Este reporte mide cuánto se reduce el tiempo de entrenamiento al repartir el conjunto de referencia (34 trabajos) entre 1, 2 y 4 nodos, frente a ejecutarlo de forma secuencial en un solo equipo. Las tablas se generan con `python -m client.reporte` a partir de los JSON que producen `client.cli baseline` y `client.cli benchmark`.
 
+Los datos crudos de cada medición están en `docs/resultados_medicion/` (`baseline_v2.json`, `benchmark_1nodo.json`, `benchmark_2nodos.json` y `benchmark_4nodos.json`).
+
 ## 1. Entorno y condiciones
 
 - **Datos:** nuScenes mini (`nuscenes-mini-v1`), semilla 42 y la misma partición por escena en todas las mediciones. Los datos están copiados localmente en cada nodo, por lo que no hay transferencia durante el entrenamiento.

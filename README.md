@@ -3,9 +3,9 @@
 Sistema distribuido que recibe peticiones de entrenamiento (Regresión Lineal, MLP y CNN) sobre **nuScenes mini**, las reparte en paralelo entre varios nodos con **gRPC + Docker**, tolera fallos y reduce el tiempo frente a una ejecución no distribuida.
 
 - Especificación completa: [`docs/especificacion_proyecto.md`](docs/especificacion_proyecto.md)
-- ¿Primera vez con Git/GitHub? [`docs/GUIA_EQUIPO.md`](docs/GUIA_EQUIPO.md)
 - Red LAN con varias computadoras: [`docker/LAN.md`](docker/LAN.md)
 - Bitácoras de experimentos: [`docs/bitacora_cnn.md`](docs/bitacora_cnn.md) y [`docs/bitacora_experimentos.md`](docs/bitacora_experimentos.md)
+- Reporte de medición (1, 2 y 4 nodos): [`docs/reporte_medicion.md`](docs/reporte_medicion.md); datos crudos en [`docs/resultados_medicion/`](docs/resultados_medicion/)
 
 ## Arquitectura
 
@@ -196,5 +196,3 @@ El coordinador sigue siendo un punto único de falla: no hay una réplica. Es un
 | `data_prep/`, `client/` | Enrique | Preparación de nuScenes, cliente, baseline y benchmark |
 | `docker/`, `dashboard/` | Jesús | Imágenes, compose, red LAN, dashboard en tiempo real |
 | `docs/`, `tests/` | Todos | Documentación y pruebas |
-
-Cada carpeta tiene un `INSTRUCCIONES_MODULO.md` con lo que contiene.

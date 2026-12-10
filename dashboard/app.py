@@ -15,14 +15,12 @@ def create_app(coordinator_addr=None):
 
     app = Flask(__name__)
 
-    # Estado compartido del dashboard
     state = create_state()
     state["connected"] = False
 
     condition = threading.Condition()
     version = 0
 
-    # Actualizar estado cuando llega un evento
     def on_event(event):
         nonlocal version
 
@@ -31,7 +29,6 @@ def create_app(coordinator_addr=None):
             version += 1
             condition.notify_all()
 
-    # Actualizar estado de la conexión
     def on_connection(connected):
         nonlocal version
 
@@ -39,13 +36,11 @@ def create_app(coordinator_addr=None):
             state["connected"] = connected
             version += 1
             condition.notify_all()
-        # Obtener trabajos registrados
     def get_jobs():
 
         with condition:
             return deepcopy(list(state["jobs"].values()))
 
-    # Actualizar métricas y total de épocas
     def on_details(job_id, details):
 
         nonlocal version
@@ -64,12 +59,10 @@ def create_app(coordinator_addr=None):
                 version += 1
 
                 condition.notify_all()
-    # Página principal
     @app.route("/")
     def index():
         return render_template("index.html")
 
-    # Consultar estado actual
     @app.route("/api/state")
     def get_state():
 
@@ -78,7 +71,6 @@ def create_app(coordinator_addr=None):
 
         return jsonify(snapshot)
 
-    # Enviar actualizaciones en tiempo real
     @app.route("/stream")
     def stream():
 
@@ -113,7 +105,6 @@ def create_app(coordinator_addr=None):
             }
         )
 
-    # Ejecutar el cliente gRPC en segundo plano
     if coordinator_addr:
 
         thread = threading.Thread(
@@ -127,7 +118,6 @@ def create_app(coordinator_addr=None):
         )
 
         thread.start()
-                # Hilo independiente para consultar resultados
         details_thread = threading.Thread(
             target=refresh_job_details,
             args=(

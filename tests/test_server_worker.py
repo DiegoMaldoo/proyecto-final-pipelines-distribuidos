@@ -52,7 +52,6 @@ def nuevo(**kwargs):
     return s
 
 
-# ------------------------------------------------------------ RegisterWorker
 def test_register_worker_responde_ok_y_publica_evento():
     s = CoordinatorServicer()
     sub = s.bus.subscribe(replay=False)
@@ -72,21 +71,19 @@ def test_register_worker_sin_id_es_invalid_argument():
 def test_register_worker_de_nuevo_reasigna_sus_trabajos_en_ejecucion():
     s = nuevo()
     job_id = enviar(s).job_id
-    pedir(s)                                       # w1 ejecuta el trabajo
+    pedir(s)
     sub = s.bus.subscribe(replay=False)
-    registrar(s)                                   # w1 se reinicio y vuelve a registrarse
+    registrar(s)
     assert s.queue.get(job_id).state == pb.REASSIGNED
     assert pb.JOB_REASSIGNED in tipos(sub)
 
 
-# ----------------------------------------------------------------- Heartbeat
 def test_heartbeat_de_worker_registrado_y_desconocido():
     s = nuevo()
     assert latido(s).ack is True
     assert latido(s, worker="fantasma").ack is False
 
 
-# ------------------------------------------------------------------- PullJob
 def test_pull_sin_trabajos_no_entrega_nada():
     assert pedir(nuevo()).has_job is False
 
@@ -157,7 +154,6 @@ def test_reasignacion_sin_checkpoint_en_disco_no_pide_reanudar(tmp_path):
     assert a.resume_checkpoint == ""
 
 
-# ------------------------------------------------------------ ReportProgress
 def test_report_progress_actualiza_estado_y_publica_evento():
     s = nuevo()
     job_id = enviar(s, model=pb.MLP, config={"epochs": 5}).job_id
@@ -182,7 +178,6 @@ def test_report_progress_de_otro_worker_se_rechaza():
     assert tipos(sub) == []
 
 
-# -------------------------------------------------------------- ReportResult
 def test_report_result_exitoso_guarda_el_resultado_y_publica_job_done(tmp_path):
     path = str(tmp_path / "estado.json")
     s = nuevo(store=StateStore(path))
@@ -206,7 +201,7 @@ def test_report_result_duplicado_se_descarta_sin_eventos():
     ack = reportar(s, job_id, metrics={"val_rmse": 99.0})
     assert (ack.accepted, ack.duplicate) == (False, True)
     r = s.GetResult(pb.GetResultRequest(job_id=job_id), ContextoFalso())
-    assert json.loads(r.metrics_json) == {"val_rmse": 2.0}      # gana el primero
+    assert json.loads(r.metrics_json) == {"val_rmse": 2.0}
     assert tipos(sub) == []
 
 

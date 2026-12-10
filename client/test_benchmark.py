@@ -174,9 +174,6 @@ def test_run_benchmark_rejects_invalid_repeats():
     with pytest.raises(ValueError, match="repeats debe ser"):
         benchmark.run_benchmark("localhost:50051", nodes=1, repeats=0)
 
-# ---------------------------------------------------------------
-# Verificación de estado DONE y limpieza entre repeticiones
-# ---------------------------------------------------------------
 
 def _resultado(i, state=pb.DONE, worker="w1"):
     return SimpleNamespace(
@@ -255,10 +252,6 @@ def test_run_benchmark_exige_reset_si_hay_varias_repeticiones():
         benchmark.run_benchmark("localhost:50051", nodes=1, repeats=2)
 
 
-# ---------------------------------------------------------------
-# Reutilización del baseline entre escenarios (--baseline-file)
-# ---------------------------------------------------------------
-
 def _parchar_benchmark(monkeypatch, llamadas_baseline):
     def baseline_falso():
         llamadas_baseline.append(1)
@@ -286,7 +279,7 @@ def test_baseline_file_se_crea_y_se_reutiliza(monkeypatch, tmp_path):
                                 reset_hook=lambda: None,
                                 baseline_file=str(archivo))
 
-    assert len(llamadas) == 2          # solo se midió en el primer escenario
+    assert len(llamadas) == 2
     assert len(json.loads(archivo.read_text())["runs"]) == 2
 
 

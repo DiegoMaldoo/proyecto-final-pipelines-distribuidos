@@ -1,13 +1,5 @@
 
-"""
-Baseline secuencial para el benchmark del proyecto.
-
-Ejecuta los trabajos de referencia en un solo proceso, sin gRPC
-ni distribución entre workers.
-
-Los resultados y checkpoints se guardan en directorios separados
-de los utilizados por el sistema distribuido.
-"""
+"""Baseline secuencial para el benchmark del proyecto."""
 
 from copy import deepcopy
 from pathlib import Path
@@ -22,22 +14,7 @@ from client.reference_set import reference_jobs
 
 
 def run_baseline(jobs: list[dict] | None = None) -> dict:
-    """
-    Ejecuta secuencialmente un conjunto de trabajos.
-
-    Args:
-        jobs: trabajos a ejecutar. Si se omite, utiliza los 34
-              trabajos definidos en reference_jobs().
-
-    Returns:
-        Diccionario con:
-            run_id: identificador de esta ejecución.
-            nodes: número de procesos de entrenamiento (1).
-            total_jobs: trabajos solicitados.
-            completed_jobs: trabajos completados.
-            elapsed_seconds: tiempo total de pared.
-            results: métricas y tiempos individuales.
-    """
+    """Ejecuta secuencialmente un conjunto de trabajos."""
     if jobs is None:
         jobs = reference_jobs()
 
@@ -46,7 +23,6 @@ def run_baseline(jobs: list[dict] | None = None) -> dict:
 
     run_id = uuid4().hex
 
-    # Directorios independientes para esta ejecución del baseline.
     results_root = str(Path("results") / "baseline" / run_id)
     checkpoints_root = str(Path("checkpoints") / "baseline" / run_id)
 
@@ -58,8 +34,6 @@ def run_baseline(jobs: list[dict] | None = None) -> dict:
         config = deepcopy(job["config"])
         seed = int(job["seed"])
 
-        # Identificador determinista según modelo, configuración,
-        # versión del dataset y semilla.
         job_id = compute_job_id(
             model_type,
             config,
@@ -67,7 +41,6 @@ def run_baseline(jobs: list[dict] | None = None) -> dict:
             seed,
         )
 
-        # Separar archivos del baseline de los del sistema distribuido.
         config["results_dir"] = results_root
         config["checkpoints_dir"] = checkpoints_root
 

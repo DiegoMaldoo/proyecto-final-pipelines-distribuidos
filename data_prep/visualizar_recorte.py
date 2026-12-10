@@ -24,7 +24,6 @@ seleccionados = {
     "otros": [],
 }
 
-# Buscar anotaciones de las tres clases
 for sample in nusc.sample:
     for annotation_token in sample["anns"]:
 
@@ -80,7 +79,6 @@ for sample in nusc.sample:
     ):
         break
 
-# Mostrar resultados
 fig, axes = plt.subplots(3, 3, figsize=(9, 9))
 
 for row, (label, items) in enumerate(seleccionados.items()):

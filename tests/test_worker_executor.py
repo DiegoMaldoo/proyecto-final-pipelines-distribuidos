@@ -15,10 +15,6 @@ from worker import executor
 from worker.executor import BulkheadPool, execute_job
 
 
-# ---------------------------------------------------------------------------
-# BulkheadPool
-# ---------------------------------------------------------------------------
-
 def test_bulkhead_respects_capacity_and_releases():
     pool = BulkheadPool({"LINEAR": 2, "MLP": 1, "CNN": 1})
 
@@ -33,7 +29,6 @@ def test_bulkhead_respects_capacity_and_releases():
     assert pool.active_count("LINEAR") == 1
     assert "LINEAR" in pool.available_models()
 
-    # Release extra no vuelve negativo el contador
     pool.release("LINEAR")
     pool.release("LINEAR")
     assert pool.active_count("LINEAR") == 0
@@ -74,10 +69,6 @@ def test_bulkhead_thread_safety():
     assert max_seen <= 2
     assert pool.active_count("MLP") == 0
 
-
-# ---------------------------------------------------------------------------
-# Helpers importables para spawn de execute_job
-# ---------------------------------------------------------------------------
 
 def _write_fake_pipeline_module(tmp_path: Path, module_name: str, code: str) -> str:
     pkg_dir = tmp_path / "fake_pipelines_pkg"
@@ -176,7 +167,6 @@ def test_execute_job_timeout_terminates_child_process(tmp_path, monkeypatch):
     pid_file = tmp_path / "child.pid"
     done_file = tmp_path / "should_not_exist.txt"
 
-    # Escribimos un sitecustomize temporal para registrar el pipeline lento en el proceso hijo spawn
     site_dir = tmp_path / "site_inject"
     site_dir.mkdir()
     (site_dir / "sitecustomize.py").write_text(
@@ -224,14 +214,9 @@ pipelines_base._REGISTRY["LINEAR"] = ("sitecustomize", "SlowPipeline")
     assert pid_file.is_file()
     child_pid = int(pid_file.read_text(encoding="utf-8").strip())
     assert child_pid != os.getpid()
-    # Confirmamos que el proceso hijo fue terminado realmente
     assert _is_pid_alive(child_pid) is False
     assert not done_file.exists()
 
-
-# ---------------------------------------------------------------------------
-# Elección del checkpoint al reintentar (también en LAN)
-# ---------------------------------------------------------------------------
 
 def _con_checkpoint_local(tmp_path, job_id):
     carpeta = tmp_path / "checkpoints" / job_id

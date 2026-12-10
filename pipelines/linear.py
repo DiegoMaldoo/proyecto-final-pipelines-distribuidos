@@ -1,8 +1,4 @@
-"""Pipeline de Regresion Lineal (Ridge/Lasso). Asignado a: Diego L.
-
-Config: {"model": "ridge"|"lasso", "alpha": float, "normalize": bool}
-Metricas: val_rmse, val_r2, test_rmse, test_r2
-"""
+"""Pipeline de Regresion Lineal (Ridge/Lasso)."""
 import os
 import pickle
 import time
@@ -17,8 +13,6 @@ from shared.utils import atomic_write_bytes, set_global_seed
 
 class LinearPipeline(BasePipeline):
     def run(self, on_progress=None, resume_checkpoint=None):
-        # La regresion lineal tarda segundos: no tiene epocas ni checkpoints,
-        # asi que on_progress y resume_checkpoint no se usan.
         kind = str(self.config.get("model", "ridge")).lower()
         if kind not in ("ridge", "lasso"):
             raise ValueError(f"model debe ser 'ridge' o 'lasso', no {kind!r}")

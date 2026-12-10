@@ -47,7 +47,7 @@ class JobQueue:
         self._jobs: dict[str, Job] = {}
         self._pending: deque[str] = deque()
         self._lock = threading.Lock()
-        self._grids: dict[str, Grid] = {}  
+        self._grids: dict[str, Grid] = {}
     def submit(self, model_type: str, config: dict, dataset_version: str, seed: int):
         model_type = model_type.upper()
         if model_type not in SUPPORTED_MODELS:
@@ -141,15 +141,15 @@ class JobQueue:
             grid = Grid(**item)
             queue._grids[grid.grid_id] = grid
         return queue
-    
+
     def get(self, job_id: str):
         with self._lock:
             return self._jobs.get(job_id)
-    
+
     def pending_count(self) -> int:
         with self._lock:
             return len(self._pending)
-    
+
     def _transition(self, job: Job, new_state: int) -> None:
         if new_state not in VALID_TRANSITIONS[job.state]:
             raise ValueError(f"Transición inválida: {job.state} -> {new_state}")
@@ -208,7 +208,7 @@ class JobQueue:
             else:
                 self._retry_or_fail(job, error_message)
             return True, False
-    
+
     def requeue_worker_jobs(self, worker_id: str, reason: str = "worker caído") -> list:
         with self._lock:
             affected = []

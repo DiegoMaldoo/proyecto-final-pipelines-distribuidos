@@ -16,6 +16,24 @@ python -m experiments.enviar experiments/mlp_vs_lineal.json
 python -m experiments.enviar experiments/lineal_normalizacion.json
 ```
 
+## Conjunto de referencia (34 trabajos)
+
+- **Definición:** 8 LINEAR, 18 MLP y 8 CNN, definidos en [reference_set.py](../client/reference_set.py) (el grid de CNN es el de [bitacora_cnn.md](bitacora_cnn.md)). Es el conjunto sobre el que se mide la reducción de tiempo en [reporte_medicion.md](reporte_medicion.md). Semilla 42 en todos.
+- **LINEAR:** Ridge y Lasso con alpha en {0.01, 0.1, 1, 10} y variables normalizadas.
+- **MLP:** capas ocultas {(32), (64, 32), (128, 64)} x tasa {0.01, 0.001, 0.0001} x épocas {20, 50}.
+- **Resultados** (primera corrida del baseline, ejecutada con la misma imagen que los workers; las corridas distribuidas dieron las mismas métricas dentro de la tolerancia de 1e-3):
+
+| Modelo | Trabajos | val RMSE (mín. a máx.) | val R² (mín. a máx.) | Tiempo por trabajo en el baseline |
+|---|---|---|---|---|
+| LINEAR | 8 | 671.9 a 681.9 | 0.044 a 0.072 | menos de 1 s |
+| MLP | 18 | 338.3 a 659.9 | 0.105 a 0.765 | 0.6 a 2.3 s |
+| CNN | 8 | exactitud balanceada de validación 0.685 a 0.751 | | 71 a 377 s |
+
+- **Mejor LINEAR en validación:** Lasso con alpha 0.1 (RMSE 671.9), pero la diferencia con Ridge (672.0 a 672.1) es de décimas: la regresión lineal casi no explica el número de puntos de lidar (R² cercano a 0.07) sin importar el alpha. Lasso con alpha 10 es el peor (681.9).
+- **Mejor MLP en validación:** capas (64, 32), tasa 0.001 y 50 épocas (RMSE 338.3, R² 0.765). Con tasa 0.01, la red (128, 64) llegó a un RMSE de validación de 373.3 pero a un RMSE de prueba de 1361.6 (R² de -11.5): una configuración inestable, que no se debe elegir por su resultado en validación.
+- **Patrón de la tasa de aprendizaje:** con 20 épocas y tasa 0.0001 las redes quedan sin entrenar (R² de validación entre 0.10 y 0.25); más épocas y tasa 0.001 son las mejores. En esta tarea la capacidad del modelo y el tiempo de entrenamiento importan más que el ajuste fino de la tasa.
+- **Peso en el tiempo total:** las 8 CNN son el 98.4 % del tiempo del baseline (1622 s de 1648 s en promedio), así que el reparto de las CNN entre nodos manda la reducción de tiempo.
+
 ## Experimento 2: MLP contra regresión lineal
 
 - **ID:** grids `f05dfd84`, `0afc6110`, `a04b9e13` (Ridge, semillas 42, 43 y 44) y `fb5679d2`, `84ee0f85`, `ae6c5847` (MLP, mismas semillas)
