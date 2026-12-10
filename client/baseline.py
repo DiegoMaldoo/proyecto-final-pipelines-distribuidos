@@ -23,6 +23,7 @@ def run_baseline(jobs: list[dict] | None = None) -> dict:
 
     run_id = uuid4().hex
 
+    # Directorios independientes para esta ejecución del baseline.
     results_root = str(Path("results") / "baseline" / run_id)
     checkpoints_root = str(Path("checkpoints") / "baseline" / run_id)
 
@@ -41,6 +42,7 @@ def run_baseline(jobs: list[dict] | None = None) -> dict:
             seed,
         )
 
+        # Separar archivos del baseline de los del sistema distribuido.
         config["results_dir"] = results_root
         config["checkpoints_dir"] = checkpoints_root
 

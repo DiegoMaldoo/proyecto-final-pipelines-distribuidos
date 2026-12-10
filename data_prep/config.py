@@ -11,12 +11,17 @@ from shared.constants import (
 )
 
 
+# RUTAS
+
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 DATA_ROOT = REPOSITORY_ROOT / DATA_DIR
 
+# Directorio definitivo del paquete de datos.
 DATASET_ROOT = DATA_ROOT / DATASET_VERSION
 
+
+# DATASET
 
 NUSCENES_VERSION = "v1.0-mini"
 SEED = DEFAULT_SEED
@@ -27,6 +32,8 @@ CROP_DTYPE = "uint8"
 
 CLASSES = tuple(CNN_CLASSES)
 
+
+# PARTICIONES
 
 EXPECTED_SCENE_COUNT = 10
 
@@ -44,6 +51,8 @@ CANDIDATE_SPLITS = (
 )
 
 
+# VALIDACIÓN Y EXPERIMENTACIÓN
+
 MIN_EXAMPLES_PER_CLASS = 300
 
 CLASS_WEIGHTS = {
@@ -53,6 +62,8 @@ CLASS_WEIGHTS = {
 }
 
 
+# ARCHIVOS DEL PAQUETE
+
 OBJECTS_FILE = "objetos.csv"
 CROPS_FILE = "recortes.npy"
 CROP_METADATA_FILE = "recortes_metadata.csv"
@@ -60,6 +71,8 @@ SPLIT_FILE = "particion_escenas.json"
 FOLDS_FILE = "folds.json"
 MANIFEST_FILE = "manifest.json"
 
+
+# ESTRUCTURA ESPERADA DE LOS RECORTES
 
 EXPECTED_CROP_SHAPE = (
     CROP_SIZE,

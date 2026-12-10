@@ -30,6 +30,8 @@ from data_prep.config import (
 )
 
 
+# COLUMNAS Y CONTRATOS
+
 REQUIRED_OBJECT_COLUMNS = {
     "annotation_token",
     "sample_token",
@@ -62,6 +64,7 @@ REQUIRED_METADATA_COLUMNS = {
     "bbox_y_max",
 }
 
+# Columnas que deben contener exclusivamente valores finitos.
 NUMERIC_OBJECT_COLUMNS = {
     "width",
     "length",
@@ -72,6 +75,7 @@ NUMERIC_OBJECT_COLUMNS = {
     "num_radar_pts",
 }
 
+# Columnas de velocidad: pueden contener NaN, pero no infinito.
 VELOCITY_COLUMNS = {
     "velocity_x",
     "velocity_y",
@@ -94,6 +98,7 @@ CAMERA_CHANNELS = {
     "CAM_BACK_RIGHT",
 }
 
+# UTILIDADES
 
 def expected_label(category):
     """Convierte una categoría nuScenes a una clase del proyecto."""
@@ -182,6 +187,8 @@ def normalize_folds(raw_folds):
     return normalized
 
 
+# VERIFICACIÓN PRINCIPAL
+
 def verify_dataset(dataset_root=DATASET_ROOT):
     """Ejecuta todas las validaciones del paquete."""
 
@@ -200,6 +207,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
     print("=" * 70)
     print(f"Directorio: {dataset_root}")
 
+    # 1. EXISTENCIA DE ARCHIVOS
 
     print("\n1. ARCHIVOS")
 
@@ -221,6 +229,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
         report_errors(errors)
         return False
 
+    # 2. CARGA DE ARCHIVOS
 
     print("\n2. CARGA DE DATOS")
 
@@ -228,6 +237,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
         objects = pd.read_csv(objects_path)
         metadata = pd.read_csv(metadata_path)
 
+        # Memoria mapeada: evita cargar todas las imágenes en RAM.
         crops = np.load(crops_path, mmap_mode="r", allow_pickle=False)
 
         with open(partition_path, "r", encoding="utf-8") as file:
@@ -243,6 +253,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
 
     print("[OK] CSV, NPY y JSON cargados.")
 
+    # 3. DIMENSIONES Y TIPOS
 
     print("\n3. DIMENSIONES Y TIPOS")
 
@@ -271,6 +282,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
     if crops.shape[0] == 0:
         errors.append("El archivo NPY no contiene recortes.")
 
+    # 4. ESTRUCTURA DE CSV
 
     print("\n4. ESTRUCTURA DE CSV")
 
@@ -293,6 +305,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
 
     print("[OK] Columnas obligatorias presentes.")
 
+    # 5. VALORES NULOS Y NUMÉRICOS
 
     print("\n5. VALORES NULOS Y NUMÉRICOS")
 
@@ -330,6 +343,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
                 f"en objetos.csv: {column}"
             )
 
+    # La visibilidad de nuScenes debe estar entre los niveles 1 y 4.
     visibility_levels = objects["visibility_level"]
 
     if not visibility_levels.isin([1, 2, 3, 4]).all():
@@ -345,6 +359,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
                 f"Hay valores infinitos en objetos.csv: {column}"
             )
 
+    # 6. IDENTIFICADORES Y CORRESPONDENCIA
 
     print("\n6. IDENTIFICADORES Y CORRESPONDENCIA")
 
@@ -404,6 +419,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
     print(f"Índices: {metadata['crop_index'].nunique():,}")
     print(f"Escenas: {metadata['scene_token'].nunique()}")
 
+    # 7. ETIQUETAS
 
     print("\n7. ETIQUETAS")
 
@@ -427,6 +443,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
 
     print(metadata["label"].value_counts().to_string())
 
+    # 8. CÁMARAS Y BOUNDING BOXES
 
     print("\n8. CÁMARAS Y BOUNDING BOXES")
 
@@ -468,10 +485,12 @@ def verify_dataset(dataset_root=DATASET_ROOT):
         print(f"Ancho mediano: {widths.median():.1f} px")
         print(f"Alto mediano: {heights.median():.1f} px")
 
+    # 9. CONTENIDO DE RECORTES
 
     print("\n9. CONTENIDO DE RECORTES")
 
     if crops.shape[0] > 0 and crops.dtype == np.uint8:
+        # Se inspecciona por bloques para limitar el uso de RAM.
         block_size = 256
         all_black = 0
 
@@ -488,6 +507,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
                 f"Hay {all_black} recortes completamente negros."
             )
 
+    # 10. PARTICIÓN OFICIAL
 
     print("\n10. PARTICIÓN OFICIAL")
 
@@ -582,6 +602,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
                         f"{name} no contiene ejemplos de {label}."
                     )
 
+    # 11. VALIDACIÓN CRUZADA
 
     print("\n11. VALIDACIÓN CRUZADA")
 
@@ -660,6 +681,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
     except (ValueError, TypeError, KeyError) as exc:
         errors.append(f"No se pudieron validar los folds: {exc}")
 
+    # 12. HASHES
 
     print("\n12. HASHES SHA-256")
 
@@ -667,6 +689,7 @@ def verify_dataset(dataset_root=DATASET_ROOT):
         digest = sha256_file(path)
         print(f"{path.name}: {digest}")
 
+    # 13. RESULTADO
 
     print("\n" + "=" * 70)
     print("RESULTADO DE LA AUDITORÍA")
@@ -693,6 +716,8 @@ def verify_dataset(dataset_root=DATASET_ROOT):
 
     return True
 
+
+# CLI
 
 def main():
     parser = argparse.ArgumentParser(

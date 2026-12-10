@@ -104,6 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
     )
 
+    # SUBMIT
     submit_parser = subparsers.add_parser(
         "submit",
         help="Enviar un trabajo individual.",
@@ -130,6 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Semilla de reproducibilidad (default: {DEFAULT_SEED}).",
     )
 
+    # GRID
     grid_parser = subparsers.add_parser(
         "grid",
         help="Enviar una búsqueda de hiperparámetros.",
@@ -163,6 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Semilla de reproducibilidad (default: {DEFAULT_SEED}).",
     )
 
+    # STATUS
     status_parser = subparsers.add_parser(
         "status",
         help="Consultar el estado de un trabajo.",
@@ -173,6 +176,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Identificador del trabajo.",
     )
 
+    # RESULT
     result_parser = subparsers.add_parser(
         "result",
         help="Consultar el resultado de un trabajo.",
@@ -183,11 +187,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Identificador del trabajo.",
     )
 
+    # LIST
     subparsers.add_parser(
         "list",
         help="Listar todos los trabajos registrados.",
     )
 
+    # BASELINE
     baseline_parser = subparsers.add_parser(
         "baseline",
         help="Medir el baseline secuencial y guardarlo en un JSON.",
@@ -207,6 +213,7 @@ def build_parser() -> argparse.ArgumentParser:
              "benchmark --baseline-file). Si ya existe, solo mide las que faltan.",
     )
 
+    # BENCHMARK
     benchmark_parser = subparsers.add_parser(
         "benchmark",
         help="Medir la reducción de tiempo contra el baseline.",

@@ -292,6 +292,7 @@ def obtener_baseline(indice: int, baseline_file) -> dict:
 
     baseline = run_baseline()
 
+    # Solo se guarda un baseline completo.
     if baseline["completed_jobs"] == 34:
         runs.append(baseline)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -334,6 +335,7 @@ def run_benchmark(
     for repetition in range(1, repeats + 1):
         print(f"\n[BENCHMARK] Repetición {repetition}/{repeats}")
 
+        # Baseline secuencial.
         print("[BENCHMARK] Ejecutando baseline...")
         baseline = obtener_baseline(repetition - 1, baseline_file)
 
@@ -342,13 +344,16 @@ def run_benchmark(
                 "El baseline no completó los 34 trabajos."
             )
 
+        # Estado limpio: que el coordinador no reutilice resultados.
         if reset_hook is not None:
             print("[BENCHMARK] Limpiando el estado del coordinador...")
             reset_hook()
 
+        # Ejecución distribuida.
         print(f"[BENCHMARK] Ejecutando con {nodes} workers...")
         distributed = _run_distributed(addr, nodes)
 
+        # Comparación de métricas por job_id.
         comparison = _compare_results(
             baseline["results"],
             distributed["results"],

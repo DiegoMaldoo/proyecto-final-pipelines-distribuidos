@@ -1,3 +1,4 @@
+/* Configuración general */
 
 :root {
     --background: #0f172a;
@@ -24,6 +25,7 @@ body {
     line-height: 1.6;
 }
 
+/* Encabezado */
 
 .header {
     background: var(--panel);
@@ -62,6 +64,7 @@ body {
     color: var(--red);
 }
 
+/* Contenedor principal */
 
 .container {
     width: 94%;
@@ -69,6 +72,7 @@ body {
     margin: 25px auto;
 }
 
+/* Tarjetas de resumen */
 
 .stats {
     display: grid;
@@ -118,6 +122,7 @@ body {
     color: var(--yellow);
 }
 
+/* Paneles */
 
 .panel {
     background: var(--panel);
@@ -132,6 +137,7 @@ body {
     margin-bottom: 18px;
 }
 
+/* Tarjetas de workers */
 
 .workers-grid {
     display: grid;
@@ -166,6 +172,7 @@ body {
     color: var(--muted);
 }
 
+/* Tabla de trabajos */
 
 .table-container {
     overflow-x: auto;
@@ -197,6 +204,7 @@ tbody tr:hover {
     background: rgba(148, 163, 184, 0.05);
 }
 
+/* Estados de los trabajos */
 
 .status {
     display: inline-block;
@@ -229,6 +237,7 @@ tbody tr:hover {
     background: #422006;
 }
 
+/* Barras de progreso */
 
 .progress-bar {
     width: 100%;
@@ -252,6 +261,7 @@ tbody tr:hover {
     margin-top: 4px;
 }
 
+/* Trabajos reasignados */
 
 .reassigned-card {
     background: var(--background);
@@ -266,6 +276,7 @@ tbody tr:hover {
     color: var(--muted);
 }
 
+/* Métricas de entrenamiento */
 
 .metrics-card {
     background: var(--background);
@@ -287,6 +298,7 @@ tbody tr:hover {
     border-bottom: 1px solid var(--border);
 }
 
+/* Historial de eventos */
 
 .events-list {
     max-height: 350px;
@@ -320,6 +332,7 @@ tbody tr:hover {
     font-size: 12px;
 }
 
+/* Mensajes sin información */
 
 .empty {
     text-align: center;
@@ -327,6 +340,7 @@ tbody tr:hover {
     padding: 20px;
 }
 
+/* Pie de página */
 
 footer {
     text-align: center;
@@ -335,6 +349,7 @@ footer {
     padding: 20px;
 }
 
+/* Barras de desplazamiento */
 
 ::-webkit-scrollbar {
     width: 8px;
@@ -346,6 +361,7 @@ footer {
     border-radius: 10px;
 }
 
+/* Diseño adaptable */
 
 @media (max-width: 768px) {
     .header h1 {

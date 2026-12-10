@@ -12,8 +12,9 @@ from shared.constants import (CHECKPOINTS_DIR, MODEL_CNN, MODEL_LINEAR, MODEL_ML
                               OBJECTS_CSV, RESULTS_DIR, SPLIT_JSON, TARGET_COLUMN)
 from shared.utils import atomic_write_json
 
-ProgressCallback = Callable[[int, int, float], None]
+ProgressCallback = Callable[[int, int, float], None]  # (epoca, total_epocas, loss)
 
+# Columna que dice a que escena pertenece cada objeto (la usa la particion).
 SCENE_COLUMN = "scene_token"
 DEFAULT_FEATURE_COLUMNS = ("width", "length", "height", "distance", "category", "visibility_level")
 
@@ -36,6 +37,7 @@ class BasePipeline(ABC):
         self.seed = seed
         self.job_id = job_id
 
+    # ---------------------------------------------------------------- rutas
     @property
     def results_dir(self) -> str:
         """results/<job_id>/ (se puede cambiar con config['results_dir'])."""
@@ -46,6 +48,7 @@ class BasePipeline(ABC):
         """checkpoints/<job_id>/ (se puede cambiar con config['checkpoints_dir'])."""
         return os.path.join(self.config.get("checkpoints_dir", CHECKPOINTS_DIR), self.job_id)
 
+    # ---------------------------------------------------------------- datos
     def load_tabular_data(self) -> TabularData:
         """Lee objetos.csv y lo parte en train/val/test segun particion_escenas.json."""
         import pandas as pd
@@ -84,6 +87,7 @@ class BasePipeline(ABC):
             if not masks[name].any():
                 raise ValueError(f"La particion '{name}' no tiene filas en {csv_path}")
 
+        # Huecos (NaN) se rellenan con la mediana de ENTRENAMIENTO (nada de val/test).
         medians = X_all[masks["train"]].median().fillna(0.0)
         X_all = X_all.fillna(medians)
 
@@ -95,6 +99,7 @@ class BasePipeline(ABC):
             feature_names=feature_names,
         )
 
+    # -------------------------------------------------------------- metricas
     @staticmethod
     def regression_metrics(y_true: np.ndarray, y_pred: np.ndarray, prefix: str) -> Dict[str, float]:
         """{'<prefix>_rmse': ..., '<prefix>_r2': ...}"""
@@ -106,6 +111,7 @@ class BasePipeline(ABC):
         """results/<job_id>/metrics.json (escritura atomica)."""
         atomic_write_json(os.path.join(self.results_dir, "metrics.json"), metrics)
 
+    # ------------------------------------------------------------------ API
     @abstractmethod
     def run(self, on_progress: Optional[ProgressCallback] = None,
             resume_checkpoint: Optional[str] = None) -> Dict[str, Any]:

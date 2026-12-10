@@ -23,6 +23,9 @@ from nuscenes.nuscenes import NuScenes
 from nuscenes.utils.geometry_utils import BoxVisibility, view_points
 
 
+# CONFIGURACIÓN
+
+
 CAMERA_CHANNELS = [
     "CAM_FRONT",
     "CAM_FRONT_LEFT",
@@ -67,6 +70,8 @@ CROP_METADATA_COLUMNS = [
 ]
 
 
+# CARGA DEL DATASET
+
 def _load_nuscenes(nuscenes_root: str) -> NuScenes:
     """Carga nuScenes mini y comprueba que exista el directorio."""
 
@@ -84,11 +89,14 @@ def _load_nuscenes(nuscenes_root: str) -> NuScenes:
     )
 
 
+# 1. EXTRACCIÓN TABULAR
+
 def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
     """Genera objetos.csv con una fila por anotación de nuScenes."""
 
     nusc = _load_nuscenes(nuscenes_root)
 
+    # Cachés para evitar consultas repetidas.
     sample_cache = {}
     ego_position_cache = {}
     category_cache = {}
@@ -105,6 +113,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
         annotation_token = annotation["token"]
         sample_token = annotation["sample_token"]
 
+        # Obtener muestra.
         if sample_token not in sample_cache:
             sample_cache[sample_token] = nusc.get(
                 "sample", sample_token
@@ -112,6 +121,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
 
         sample = sample_cache[sample_token]
 
+        # Obtener posición del vehículo ego.
         if sample_token not in ego_position_cache:
             lidar_token = sample["data"]["LIDAR_TOP"]
 
@@ -130,6 +140,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
 
         ego_position = ego_position_cache[sample_token]
 
+        # Obtener categoría original.
         instance_token = annotation["instance_token"]
         instance = nusc.get("instance", instance_token)
         category_token = instance["category_token"]
@@ -141,6 +152,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
 
         category = category_cache[category_token]
 
+        # Obtener visibilidad.
         visibility_token = annotation["visibility_token"]
 
         if visibility_token not in visibility_cache:
@@ -152,8 +164,10 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
         visibility = visibility_record["description"]
         visibility_level = int(visibility_record["token"])
 
+        # Dimensiones: width, length, height.
         width, length, height = annotation["size"]
 
+        # Distancia del objeto respecto al vehículo ego.
         object_position = np.asarray(
             annotation["translation"],
             dtype=float,
@@ -163,6 +177,7 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
             np.linalg.norm(object_position - ego_position)
         )
 
+        # Velocidad estimada en coordenadas globales.
         velocity = np.asarray(
             nusc.box_velocity(annotation_token),
             dtype=float,
@@ -209,6 +224,8 @@ def build_objects_table(nuscenes_root: str, out_csv: str) -> None:
     print(f"Archivo generado: {output_path}")
 
 
+# 2. CLASIFICACIÓN DE CATEGORÍAS PARA CNN
+
 def map_category(category: str) -> str:
     """Agrupa categorías originales en tres clases."""
 
@@ -220,6 +237,8 @@ def map_category(category: str) -> str:
 
     return "otros"
 
+
+# 3. PROYECCIÓN DE ANOTACIONES 3D SOBRE CÁMARAS
 
 def _project_annotation(
     nusc: NuScenes,
@@ -248,6 +267,7 @@ def _project_annotation(
         box = boxes[0]
         corners = box.corners()
 
+        # Considerar esquinas delante del plano de la cámara.
         in_front = corners[2, :] > 1e-3
 
         if not np.any(in_front):
@@ -264,6 +284,7 @@ def _project_annotation(
         x_max = float(np.max(projected[0]))
         y_max = float(np.max(projected[1]))
 
+        # Obtener dimensiones originales de la imagen.
         sample_data = nusc.get(
             "sample_data", sample_data_token
         )
@@ -271,6 +292,7 @@ def _project_annotation(
         image_width = sample_data["width"]
         image_height = sample_data["height"]
 
+        # Limitar coordenadas a la imagen.
         x_min = max(0.0, min(x_min, image_width))
         y_min = max(0.0, min(y_min, image_height))
         x_max = max(0.0, min(x_max, image_width))
@@ -284,6 +306,7 @@ def _project_annotation(
         crop_width = right - left
         crop_height = bottom - top
 
+        # Descartar recortes inválidos o demasiado pequeños.
         if crop_width < 2 or crop_height < 2:
             continue
 
@@ -303,6 +326,8 @@ def _project_annotation(
     return best_projection
 
 
+# 4. GENERACIÓN DE RECORTES CUADRADOS
+
 def _make_square_crop(
     image: Image.Image,
     bbox: tuple[int, int, int, int],
@@ -317,6 +342,7 @@ def _make_square_crop(
     width, height = crop.size
     side = max(width, height)
 
+    # Crear lienzo cuadrado con relleno negro.
     square = Image.new(
         "RGB",
         (side, side),
@@ -334,6 +360,9 @@ def _make_square_crop(
     )
 
     return np.asarray(resized, dtype=np.uint8)
+
+
+# 5. EXTRACCIÓN DE RECORTES Y METADATOS
 
 
 def build_crops(
@@ -355,6 +384,7 @@ def build_crops(
         CROP_METADATA_FILE
     )
 
+    # Preparar archivos temporales
 
     npy_fd, temporary_npy_name = tempfile.mkstemp(
         prefix=f".{output_path.stem}_",
@@ -374,11 +404,13 @@ def build_crops(
     temporary_csv = Path(temporary_csv_name)
 
     try:
+        # Orden determinista de las muestras.
         samples = sorted(
             nusc.sample,
             key=lambda sample: sample["token"],
         )
 
+        # PASADA 1: identificar proyecciones válidas
 
         projection_rows = []
 
@@ -431,6 +463,7 @@ def build_crops(
 
         crop_count = len(projection_rows)
 
+        # PASADA 2: generar recortes en memoria mapeada
 
         images = np.lib.format.open_memmap(
             temporary_npy,
@@ -446,6 +479,7 @@ def build_crops(
 
         for crop_index, row in enumerate(projection_rows):
 
+            # Liberar imágenes al cambiar de muestra.
             if row["sample_token"] != current_sample_token:
                 image_cache.clear()
                 current_sample_token = row["sample_token"]
@@ -480,10 +514,12 @@ def build_crops(
                 "bbox_y_max": bottom,
             })
 
+        # Asegurar que los datos se escriban en disco.
         images.flush()
         del images
         image_cache.clear()
 
+        # Guardar metadatos
 
         metadata = pd.DataFrame(
             metadata_rows,
@@ -495,10 +531,12 @@ def build_crops(
             index=False,
         )
 
+        # Publicar los dos resultados
 
         os.replace(temporary_npy, output_path)
         os.replace(temporary_csv, metadata_path)
 
+        # Resumen
 
         print("\nExtracción de recortes completada.")
         print(f"Anotaciones procesadas: {processed_annotations}")
@@ -517,11 +555,15 @@ def build_crops(
             print(metadata["label"].value_counts())
 
     finally:
+        # Limpiar temporales si ocurre un error.
         if temporary_npy.exists():
             temporary_npy.unlink()
 
         if temporary_csv.exists():
             temporary_csv.unlink()
+
+
+# EJECUCIÓN DESDE CLI
 
 
 def prepare_dataset(

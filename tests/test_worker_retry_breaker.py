@@ -17,6 +17,8 @@ class FakeRpcError(grpc.RpcError):
         return self._code
 
 
+# retry.py
+
 def test_is_transient_error():
     assert is_transient_error(FakeRpcError(grpc.StatusCode.UNAVAILABLE)) is True
     assert is_transient_error(FakeRpcError(grpc.StatusCode.DEADLINE_EXCEEDED)) is True
@@ -103,6 +105,8 @@ def test_retry_does_not_retry_permanent_error(monkeypatch):
     assert calls == 1
     assert sleeps == []
 
+
+# breaker.py
 
 def test_breaker_opens_after_threshold_and_blocks():
     breaker = CircuitBreaker(failure_threshold=3, reset_timeout_s=30.0)

@@ -28,17 +28,13 @@ COPY client/ ./client/
 # Directorios de trabajo persistentes
 RUN mkdir -p /app/data /app/results /app/checkpoints
 
-# Hilos de BLAS/OpenMP limitados a los CPUs del contenedor (2). Sin esto cada
-# proceso lanza tantos hilos como núcleos tiene el equipo y, con varios trabajos
-# a la vez, compiten entre sí y el entrenamiento se vuelve muy lento.
+# Hilos de BLAS y OpenMP limitados a los 2 CPUs del contenedor
 ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
 
 # Variables de conexión
 ENV COORDINATOR_ADDR=coordinator:50051
 
-# Healthcheck provisional: comprueba que el coordinador
-# sea accesible desde el worker mediante TCP.
-# No sustituye la comprobación de registro del worker.
+# Healthcheck provisional: el coordinador responde por TCP
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=3 \
     CMD python -c "import os,socket; h,p=os.environ['COORDINATOR_ADDR'].rsplit(':',1); s=socket.create_connection((h,int(p)),timeout=3); s.close()" || exit 1
 
