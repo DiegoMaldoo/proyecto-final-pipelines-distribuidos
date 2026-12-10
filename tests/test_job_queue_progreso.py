@@ -25,7 +25,7 @@ def test_report_progress_de_otro_worker_se_rechaza():
 def test_report_progress_de_trabajo_desconocido_o_pendiente_se_rechaza():
     q = JobQueue()
     job_id, _ = q.submit("MLP", {"epochs": 5}, "v1", 42)
-    assert q.report_progress(job_id, "w1", 1, 5, 0.5) is False   # sigue PENDING
+    assert q.report_progress(job_id, "w1", 1, 5, 0.5) is False
     assert q.report_progress("nada", "w1", 1, 5, 0.5) is False
 
 

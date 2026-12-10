@@ -104,7 +104,6 @@ def main():
     objects = pd.read_csv(OBJECTS_FILE)
     metadata = pd.read_csv(METADATA_FILE)
 
-    # Obtener las escenas reales del dataset.
     scene_tokens = sorted(objects["scene_token"].dropna().unique())
 
     if len(scene_tokens) != NUSCENES_MINI_SCENES:
@@ -116,7 +115,6 @@ def main():
     print(f"Escenas encontradas: {len(scene_tokens)}")
     print(f"Semilla: {DEFAULT_SEED}")
 
-    # 1. Partición principal 6/2/2.
     split = make_scene_split(
         scene_tokens=scene_tokens,
         seed=DEFAULT_SEED,
@@ -132,7 +130,6 @@ def main():
         "test": split["test"],
     }
 
-    # 2. Folds sobre las ocho escenas de desarrollo.
     development_scenes = split["train"] + split["val"]
 
     folds = make_group_folds(
@@ -143,7 +140,6 @@ def main():
 
     validate_folds(folds, development_scenes)
 
-    # 3. Guardar JSON.
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     with open(PARTITION_FILE, "w", encoding="utf-8") as file:
@@ -166,7 +162,6 @@ def main():
     print(f"- {PARTITION_FILE}")
     print(f"- {FOLDS_FILE}")
 
-    # 4. Distribución de clases.
     print("\n" + "=" * 60)
     print("DISTRIBUCIÓN DE CLASES")
     print("=" * 60)

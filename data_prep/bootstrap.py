@@ -1,18 +1,5 @@
 
-"""
-Orquestador del subsistema Data Preparation.
-
-Modos:
-    audit:
-        Audita un paquete existente sin modificarlo.
-
-    maintenance:
-        Prepara datos, aplica la partición aprobada,
-        genera folds, crea el manifiesto y valida el paquete.
-
-La publicación se realiza mediante staging para evitar
-sobrescribir un paquete válido durante la preparación.
-"""
+"""Orquestador del subsistema Data Preparation."""
 
 from __future__ import annotations
 
@@ -68,10 +55,6 @@ APPROVED_PARTITION_PATH = (
 STAGING_ROOT = DATA_ROOT / ".staging"
 BACKUP_ROOT = DATA_ROOT / ".backup"
 
-
-# ============================================================
-# UTILIDADES
-# ============================================================
 
 def print_header(title: str) -> None:
     print("\n" + "=" * 70)
@@ -170,8 +153,6 @@ def validate_approved_partition(
             f"Escenas desconocidas: {sorted(unknown)}"
         )
 
-    # Validación adicional del módulo split.py.
-        # Validación adicional del módulo split.py.
     validate_partition(
         approved,
         scene_tokens,
@@ -238,10 +219,6 @@ def validate_complete_package(dataset_root: Path) -> None:
     validate_manifest(dataset_root)
 
 
-# ============================================================
-# MODO AUDIT
-# ============================================================
-
 def audit_existing_package(dataset_root: Path) -> None:
     """Audita un paquete existente sin modificarlo."""
 
@@ -262,17 +239,8 @@ def audit_existing_package(dataset_root: Path) -> None:
     print("No se modificó ningún archivo.")
 
 
-# ============================================================
-# MODO MAINTENANCE
-# ============================================================
-
 def run_candidate_analysis(metadata_path: Path) -> None:
-    """
-    Evalúa particiones candidatas.
-
-    Este resultado es informativo. Nunca sustituye la
-    partición oficial aprobada.
-    """
+    """Evalúa particiones candidatas."""
 
     print_header("ANÁLISIS INTERNO DE PARTICIONES CANDIDATAS")
 
@@ -288,9 +256,6 @@ def run_candidate_analysis(metadata_path: Path) -> None:
         "El resultado es informativo y no modifica "
         "la partición oficial aprobada."
     )
-
-    # Conservar el resultado en memoria; no se incorpora
-    # al paquete distribuible.
 
 
 def generate_partition_and_folds(
@@ -328,8 +293,6 @@ def generate_partition_and_folds(
 
     print_header("GENERACIÓN DE FOLDS")
 
-        # Las funciones de split.py reciben únicamente
-    # las tres secciones de la partición oficial.
     partition_for_folds = {
         "train": partition["train"],
         "val": partition["val"],
@@ -360,12 +323,7 @@ def publish_staging(
     destination: Path,
     replace: bool = False,
 ) -> None:
-    """
-    Publica el paquete validado.
-
-    Si el destino ya existe, exige --replace y conserva
-    temporalmente una copia de respaldo para rollback.
-    """
+    """Publica el paquete validado."""
 
     if destination.exists() and not replace:
         raise FileExistsError(
@@ -485,10 +443,6 @@ def run_maintenance(
         if STAGING_ROOT.exists():
             shutil.rmtree(STAGING_ROOT)
 
-
-# ============================================================
-# CLI
-# ============================================================
 
 def main() -> None:
     parser = argparse.ArgumentParser(

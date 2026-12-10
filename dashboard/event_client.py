@@ -38,17 +38,14 @@ def watch_events(coordinator_addr, on_event, on_connection=None):
 
                 logger.info("Coordinador conectado")
 
-                # Escuchar eventos del coordinador
                 stream = stub.WatchEvents(
                     pb.WatchEventsRequest()
                 )
 
                 for event in stream:
 
-                    # Restablecer el tiempo de reconexión
                     delay = RETRY_BASE_DELAY_S
 
-                    # Enviar evento al dashboard
                     on_event(event)
 
         except (grpc.RpcError, grpc.FutureTimeoutError) as error:
@@ -63,7 +60,6 @@ def watch_events(coordinator_addr, on_event, on_connection=None):
             if on_connection:
                 on_connection(False)
 
-        # Reconexión automática con backoff y jitter
         jitter = random.uniform(
             -RETRY_JITTER,
             RETRY_JITTER
@@ -85,7 +81,6 @@ def watch_events(coordinator_addr, on_event, on_connection=None):
             delay * 2,
             RETRY_MAX_DELAY_S
         )
-        # Consultar información adicional de los trabajos
 def refresh_job_details(coordinator_addr, get_jobs, on_details):
 
     import json
@@ -102,7 +97,6 @@ def refresh_job_details(coordinator_addr, get_jobs, on_details):
                 details = {}
 
                 try:
-                    # Consultar el total de épocas
                     if not job.get("total_epochs"):
 
                         status = stub.GetJobStatus(
@@ -115,7 +109,6 @@ def refresh_job_details(coordinator_addr, get_jobs, on_details):
                         if status.total_epochs > 0:
                             details["total_epochs"] = status.total_epochs
 
-                    # Consultar resultados de trabajos terminados
                     if (
                         job["status"] == "DONE"
                         and not job.get("metrics")

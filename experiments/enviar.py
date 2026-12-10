@@ -1,21 +1,4 @@
-"""Envia un experimento al coordinador, espera y guarda los resultados.
-
-Uso (desde la raiz del repo):
-    python -m experiments.enviar experiments/cnn_referencia.json [--coordinador host:50051]
-
-El archivo de experimento puede tener dos formas:
-
-  1) Un solo modelo (CNN por defecto):
-       {"nombre": ..., "modelo": "CNN", "base_config": {...},
-        "param_grid": {...}, "seeds": [42]}
-
-  2) Varios grids, por ejemplo para comparar modelos:
-       {"nombre": ..., "grids": [
-           {"modelo": "LINEAR", "base_config": {...}, "param_grid": {...}, "seeds": [42]},
-           {"modelo": "MLP",    "base_config": {...}, "param_grid": {...}, "seeds": [42]}]}
-
-Se envia un grid search por semilla. Reenviar el mismo archivo no repite trabajos.
-"""
+"""Envia un experimento al coordinador, espera y guarda los resultados."""
 import argparse
 import json
 import time
@@ -85,7 +68,6 @@ def main():
             break
         time.sleep(5)
 
-    # los job_ids vienen en el orden del producto cartesiano (claves ordenadas)
     from coordinator.grid import generate_grid
     filas = []
     for (grid, r), resultado in zip(enviados, res):

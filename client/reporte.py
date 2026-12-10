@@ -1,19 +1,4 @@
-"""
-Reporte de medicion a partir de los JSON del baseline y de los benchmarks.
-
-Lee el archivo de baselines ({"runs": [...]}) y los JSON que escribe
-`cli benchmark --output`, y genera el reporte en Markdown: tiempos,
-reduccion, reparto por worker y comparacion de metricas contra el baseline.
-
-Solo usa la biblioteca estandar, asi que se puede correr sin gRPC:
-
-    python -m client.reporte \\
-        --baseline results/baseline_v2.json \\
-        --benchmarks results/benchmark_1nodo.json \\
-                     results/benchmark_2nodos.json \\
-                     results/benchmark_4nodos.json \\
-        --output docs/reporte_medicion.md
-"""
+"""Reporte de medicion a partir de los JSON del baseline y de los benchmarks."""
 
 import argparse
 import json

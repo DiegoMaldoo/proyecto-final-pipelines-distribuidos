@@ -132,7 +132,6 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
     def ListJobs(self, request, context):
         return pb.ListJobsResponse(jobs=[_estado(job) for job in self.queue.list_jobs()])
 
-        # workers
     def RegisterWorker(self, request, context):
         if not request.worker_id:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "worker_id vacío")
@@ -175,7 +174,7 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
             resume_checkpoint=self._checkpoint_de(job),
         )
         return pb.PullJobResponse(has_job=True, assignment=assignment)
-    
+
     def ReportProgress(self, request, context):
         accepted = self.queue.report_progress(
             request.job_id, request.worker_id, request.epoch,
@@ -207,7 +206,6 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
             self._persist()
         return pb.Ack(accepted=accepted, duplicate=duplicate)
 
-    # eventos
     def WatchEvents(self, request, context):
         suscripcion = self.bus.subscribe(replay=True)
         try:
@@ -218,7 +216,6 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
         finally:
             suscripcion.close()
 
-    # vigilancia
     def check_health(self, now=None) -> None:
         cambios = False
         for worker_id in self.registry.find_dead(now):
@@ -235,7 +232,6 @@ class CoordinatorServicer(pb_grpc.CoordinatorServicer):
         if cambios:
             self._persist()
 
-    # auxiliares
     def _checkpoint_de(self, job) -> str:
         ruta = os.path.join(self.checkpoints_dir, job.job_id, "ckpt.pt")
         if job.attempts > 1 and os.path.exists(ruta):

@@ -1,14 +1,5 @@
 
-"""Analiza particiones 6/2/2 por escena sin modificar los datos.
-
-Evalúa todas las combinaciones posibles:
-- 2 escenas para test.
-- 2 de las restantes para validation.
-- Las 6 restantes para train.
-
-Prioriza que las tres clases estén representadas y que sus
-proporciones sean similares a las del dataset completo.
-"""
+"""Analiza particiones 6/2/2 por escena sin modificar los datos."""
 
 from itertools import combinations
 from pathlib import Path
@@ -127,11 +118,9 @@ def analyze():
 
     candidates = []
 
-    # Elegir las dos escenas de test.
     for test_scenes in combinations(scenes, 2):
         remaining = [s for s in scenes if s not in test_scenes]
 
-        # Elegir dos de las ocho restantes para validation.
         for val_scenes in combinations(remaining, 2):
             train_scenes = [
                 s for s in remaining if s not in val_scenes
@@ -148,7 +137,6 @@ def analyze():
                 for name, selected in splits.items()
             }
 
-            # Las tres clases deben aparecer en cada conjunto.
             all_classes_present = all(
                 all(
                     distributions[name]["counts"][label] > 0
@@ -169,7 +157,6 @@ def analyze():
                 "distributions": distributions,
             })
 
-    # Menor score primero; las particiones completas tienen prioridad.
     candidates.sort(
         key=lambda candidate: (
             not candidate["valid"],
@@ -177,14 +164,12 @@ def analyze():
         )
     )
 
-    
+
     valid_candidates = [
         candidate for candidate in candidates if candidate["valid"]
     ]
 
 
-    # Tercera evaluación: mínimo de 500 ejemplos por clase
-    # en train, validation y test.
     MIN_CLASS_COUNT = 500
 
     robust_candidates = [
@@ -198,8 +183,6 @@ def analyze():
         )
     ]
 
-    # Error de distribución de test y validation.
-    # Se prioriza test porque es la evaluación final.
     def evaluation_score(candidate):
         test_error = sum(
             (
@@ -266,7 +249,6 @@ def analyze():
     print(f"Combinaciones evaluadas: {len(candidates)}")
     print(f"Con las 3 clases en train/val/test: {len(valid_candidates)}")
 
-    # Calcular score de la partición actual.
     current_distributions = {
         name: distribution(scene_counts, selected)
         for name, selected in CURRENT_SPLIT.items()

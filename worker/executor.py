@@ -119,8 +119,6 @@ def _run_pipeline_process(
         except ValueError:
             if resume_ckpt is None:
                 raise
-            # Checkpoint incompatible con esta configuracion (por ejemplo, de una
-            # version anterior del pipeline): empezar de cero en vez de fallar siempre.
             raw_result = correr(None)
         msg_queue.put(("result", raw_result))
     except BaseException as exc:
@@ -142,13 +140,7 @@ CKPT_FILENAME = "ckpt.pt"
 
 
 def _elegir_checkpoint(assignment: pb.JobAssignment, checkpoints_dir: str) -> Optional[str]:
-    """Devuelve el checkpoint desde el que reanudar, o None para empezar de cero.
-
-    1) La ruta que manda el coordinador, si existe en este nodo (carpeta compartida).
-    2) En un reintento (intento >= 2), el checkpoint de este mismo nodo. Sirve en LAN,
-       donde el coordinador no ve el disco del worker y no puede mandar la ruta.
-    El primer intento nunca reanuda: un checkpoint viejo no debe contaminar una corrida nueva.
-    """
+    """Devuelve el checkpoint desde el que reanudar, o None para empezar de cero."""
     if assignment.resume_checkpoint and os.path.exists(assignment.resume_checkpoint):
         return assignment.resume_checkpoint
     if assignment.attempt > 1:

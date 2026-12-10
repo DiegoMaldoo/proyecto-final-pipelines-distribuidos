@@ -1,15 +1,5 @@
 
-"""
-Benchmark del sistema distribuido.
-
-Compara el baseline secuencial con la ejecución mediante grids
-distribuidos en 1, 2 o 4 workers.
-
-IMPORTANTE:
-- Los workers y el coordinador deben estar levantados previamente.
-- La limpieza del estado distribuido es responsabilidad del operador.
-- No se modifica Docker ni se eliminan directorios automáticamente.
-"""
+"""Benchmark del sistema distribuido."""
 
 import json
 import math
@@ -25,16 +15,11 @@ from proto import training_service_pb2 as pb
 from shared.constants import BEST_METRIC
 
 
-# Tolerancia relativa propuesta por el coordinador.
-# Pendiente de confirmación con el equipo.
 METRIC_RELATIVE_TOLERANCE = 1e-3
 
 
 def reduction_percent(t_base: float, t_dist: float) -> float:
-    """
-    Calcula la reducción porcentual del tiempo distribuido
-    respecto al baseline secuencial.
-    """
+    """Calcula la reducción porcentual del tiempo distribuido respecto al baseline secuencial."""
     if t_base <= 0:
         raise ValueError("t_base debe ser mayor que cero.")
 
@@ -60,12 +45,7 @@ def _parse_metrics(metrics_json: str) -> dict:
 
 
 def _compare_values(reference, distributed, path="metrics") -> list[dict]:
-    """
-    Compara recursivamente métricas numéricas, incluyendo matrices
-    de confusión representadas como listas.
-
-    Devuelve las diferencias encontradas.
-    """
+    """Compara recursivamente métricas numéricas, incluyendo matrices de confusión representadas como listas."""
     differences = []
 
     if isinstance(reference, dict) and isinstance(distributed, dict):
@@ -224,12 +204,7 @@ def _compare_results(baseline_results: list[dict],
 
 
 def _run_distributed(addr: str, nodes: int) -> dict:
-    """
-    Envía los tres grids y espera su finalización.
-
-    El cronómetro comienza justo antes del primer envío y termina
-    cuando el último grid ha finalizado.
-    """
+    """Envía los tres grids y espera su finalización."""
     grids = reference_grids()
 
     grid_ids = []
@@ -302,14 +277,7 @@ def _run_distributed(addr: str, nodes: int) -> dict:
 
 
 def obtener_baseline(indice: int, baseline_file) -> dict:
-    """
-    Devuelve la medición de baseline número `indice`.
-
-    Sin baseline_file, la mide. Con baseline_file, reutiliza la guardada
-    en el archivo y, si todavía no existe, la mide y la guarda. Así el
-    baseline se mide una sola vez y lo comparten los escenarios de 1, 2
-    y 4 nodos.
-    """
+    """Devuelve la medición de baseline número `indice`."""
     if baseline_file is None:
         return run_baseline()
 
@@ -324,7 +292,6 @@ def obtener_baseline(indice: int, baseline_file) -> dict:
 
     baseline = run_baseline()
 
-    # Solo se guarda un baseline completo.
     if baseline["completed_jobs"] == 34:
         runs.append(baseline)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -345,21 +312,7 @@ def run_benchmark(
     reset_hook=None,
     baseline_file=None,
 ) -> dict:
-    """
-    Ejecuta y resume las repeticiones del benchmark.
-
-    Args:
-        addr: dirección del coordinador, por ejemplo localhost:50051.
-        nodes: cantidad de workers esperada (1, 2 o 4).
-        repeats: número de repeticiones independientes.
-        reset_hook: función sin argumentos que deja el coordinador sin
-            trabajos. Se llama antes de cada ejecución distribuida,
-            porque la idempotencia haría que un grid ya ejecutado
-            devolviera sus resultados guardados sin volver a entrenar.
-            Es obligatoria si repeats > 1.
-        baseline_file: archivo JSON donde guardar y reutilizar los
-            baselines, para medirlos una sola vez entre escenarios.
-    """
+    """Ejecuta y resume las repeticiones del benchmark."""
     if nodes not in (1, 2, 4):
         raise ValueError("nodes debe ser 1, 2 o 4.")
 
@@ -381,7 +334,6 @@ def run_benchmark(
     for repetition in range(1, repeats + 1):
         print(f"\n[BENCHMARK] Repetición {repetition}/{repeats}")
 
-        # Baseline secuencial.
         print("[BENCHMARK] Ejecutando baseline...")
         baseline = obtener_baseline(repetition - 1, baseline_file)
 
@@ -390,16 +342,13 @@ def run_benchmark(
                 "El baseline no completó los 34 trabajos."
             )
 
-        # Estado limpio: que el coordinador no reutilice resultados.
         if reset_hook is not None:
             print("[BENCHMARK] Limpiando el estado del coordinador...")
             reset_hook()
 
-        # Ejecución distribuida.
         print(f"[BENCHMARK] Ejecutando con {nodes} workers...")
         distributed = _run_distributed(addr, nodes)
 
-        # Comparación de métricas por job_id.
         comparison = _compare_results(
             baseline["results"],
             distributed["results"],

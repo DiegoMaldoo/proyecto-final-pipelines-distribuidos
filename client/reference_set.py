@@ -1,12 +1,4 @@
-"""
-Conjunto de referencia de trabajos para el benchmark distribuido.
-
-ADVERTENCIA:
-La configuración de MLP es PROVISIONAL. Debe confirmarse con Diego L
-antes del benchmark oficial.
-
-CNN: alineada con el grid de referencia de Isaac (docs/bitacora_cnn.md).
-"""
+"""Conjunto de referencia de trabajos para el benchmark distribuido."""
 
 from itertools import product
 
@@ -18,20 +10,12 @@ from shared.constants import (
 )
 
 
-# =============================================================
-# VALORES DEL CONJUNTO DE REFERENCIA
-# Modificar aquí cuando los responsables confirmen los valores.
-# =============================================================
-
 REFERENCE_SEED = DEFAULT_SEED
 
-# LINEAR: 2 modelos x 4 alphas = 8 trabajos
 LINEAR_MODELS = ("ridge", "lasso")
 LINEAR_ALPHAS = (0.01, 0.1, 1.0, 10.0)
 LINEAR_NORMALIZE = True
 
-# MLP: 3 arquitecturas x 3 tasas x 2 épocas = 18 trabajos
-# PROVISIONAL: confirmar con Diego L.
 MLP_HIDDEN_LAYERS = (
     (32,),
     (64, 32),
@@ -40,9 +24,6 @@ MLP_HIDDEN_LAYERS = (
 MLP_LEARNING_RATES = (0.01, 0.001, 0.0001)
 MLP_EPOCHS = (20, 50)
 
-# CNN: 2 filtros x 2 tasas x 2 tamaños = 8 trabajos
-# Mismos valores que el grid de referencia de Isaac (docs/bitacora_cnn.md):
-# cada trabajo dura entre 99 y 467 s, por encima del mínimo de 60 s.
 CNN_FILTERS = (8, 16)
 CNN_LEARNING_RATES = (0.0003, 0.001)
 CNN_IMAGE_SIZES = (32, 64)
@@ -51,15 +32,7 @@ CNN_BATCH_SIZE = 64
 
 
 def reference_grids() -> list[dict]:
-    """
-    Devuelve los tres grids que se enviarán al coordinador.
-
-    Cada elemento contiene:
-        model_type: tipo de modelo.
-        base_config: configuración común.
-        param_grid: hiperparámetros que variarán.
-        seed: semilla reproducible.
-    """
+    """Devuelve los tres grids que se enviarán al coordinador."""
     return [
         {
             "model_type": MODEL_LINEAR,
@@ -99,14 +72,7 @@ def reference_grids() -> list[dict]:
 
 
 def reference_jobs() -> list[dict]:
-    """
-    Genera los 34 trabajos del conjunto de referencia.
-
-    Cada elemento contiene:
-        model_type: tipo de modelo.
-        config: configuración limpia del pipeline.
-        seed: semilla reproducible.
-    """
+    """Genera los 34 trabajos del conjunto de referencia."""
     jobs = []
 
     for model, alpha in product(LINEAR_MODELS, LINEAR_ALPHAS):

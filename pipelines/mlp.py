@@ -1,16 +1,4 @@
-"""Pipeline MLP (PyTorch, solo CPU). Asignado a: Diego L.
-
-Misma tarea que el lineal (predecir num_lidar_pts), pero con una red neuronal.
-
-Config: {"hidden_layers": [64, 32] (o un entero), "learning_rate": float, "epochs": int,
-         "batch_size": int (opcional, 64), "num_threads": int (opcional, 1)}
-Metricas: val_rmse, val_r2, test_rmse, test_r2
-
-- Cada epoca llama on_progress(epoca, total_epocas, loss) y guarda un checkpoint en
-  checkpoints/<job_id>/ckpt.pt (escritura atomica).
-- Con resume_checkpoint=<ruta al ckpt.pt> continua desde la ultima epoca guardada y
-  produce EXACTAMENTE las mismas metricas que un entrenamiento sin interrupciones.
-"""
+"""Pipeline MLP (PyTorch, solo CPU)."""
 import io
 import os
 import time
@@ -61,12 +49,10 @@ class MLPPipeline(BasePipeline):
         if epochs < 1 or batch_size < 1 or lr <= 0:
             raise ValueError("epochs, batch_size y learning_rate deben ser positivos")
 
-        # 1 hilo = resultados identicos entre corridas y entre maquinas del mismo tipo.
         torch.set_num_threads(int(cfg.get("num_threads", 1)))
         set_global_seed(self.seed)
         data = self.load_tabular_data()
 
-        # Estandarizar con estadisticas SOLO de entrenamiento (tambien el objetivo).
         X_train = torch.tensor(data.X_train, dtype=torch.float32)
         y_train = torch.tensor(data.y_train, dtype=torch.float32).unsqueeze(1)
         x_mean, x_std = X_train.mean(0), X_train.std(0, unbiased=False)
@@ -76,10 +62,10 @@ class MLPPipeline(BasePipeline):
         Xn = (X_train - x_mean) / x_std
         yn = (y_train - y_mean) / y_std
 
-        model = _build_network(Xn.shape[1], hidden)   # pesos iniciales fijados por la semilla
+        model = _build_network(Xn.shape[1], hidden)
         optimizer = torch.optim.Adam(model.parameters(), lr=lr)
         loss_fn = nn.MSELoss()
-        shuffle_gen = torch.Generator().manual_seed(self.seed)  # orden de los lotes
+        shuffle_gen = torch.Generator().manual_seed(self.seed)
 
         start_epoch, elapsed_before = 0, 0.0
         if resume_checkpoint and os.path.exists(resume_checkpoint):

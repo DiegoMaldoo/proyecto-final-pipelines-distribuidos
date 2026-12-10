@@ -1,24 +1,4 @@
-"""Pipeline CNN (PyTorch, solo CPU). Asignado a: Isaac.
-
-Clasifica recortes de imagen (nuScenes mini) en CNN_CLASSES = vehiculo / peaton / otros.
-
-Config: {"filters": int (16), "learning_rate": float (1e-3), "epochs": int (10),
-         "image_size": int (64), "batch_size": int (opcional, 64),
-         "num_threads": int (opcional, 1), "class_weights": bool (opcional, True)}
-class_weights=False entrena con la perdida sin ponderar (experimento de desbalance).
-Rutas sobrescribibles por config (para pruebas): "crops_npy", "crops_csv", "split_json",
-         "results_dir", "checkpoints_dir".
-Metricas: val_accuracy, val_balanced_accuracy, val_confusion_matrix,
-          test_accuracy, test_balanced_accuracy, test_confusion_matrix
-
-- Particion POR ESCENA (particion_escenas.json), nunca aleatoria.
-- Media/desviacion de normalizacion y pesos de clase se calculan SOLO con entrenamiento.
-- Los recortes se mantienen en uint8; se pasan a float32 y se normalizan POR LOTE.
-- Cada epoca guarda checkpoints/<job_id>/ckpt.pt (atomico) y luego llama a
-  on_progress(epoca, total_epocas, loss).
-- Con resume_checkpoint=<ruta al ckpt.pt> continua desde la ultima epoca guardada y
-  produce EXACTAMENTE las mismas metricas que un entrenamiento sin interrupciones.
-"""
+"""Pipeline CNN (PyTorch, solo CPU)."""
 import io
 import json
 import os
@@ -36,12 +16,11 @@ from shared.utils import atomic_write_bytes, set_global_seed
 CKPT_NAME = "ckpt.pt"
 LABEL_COLUMN = "label"
 INDEX_COLUMN = "crop_index"
-MIN_IMAGE_SIZE = 8          # con 3 MaxPool de 2x2 hace falta al menos 8x8
+MIN_IMAGE_SIZE = 8
 EVAL_BATCH = 256
 DEFAULTS = {"filters": 16, "learning_rate": 1e-3, "epochs": 10, "image_size": 64, "batch_size": 64}
 
 
-# ------------------------------------------------------------------ config
 def _entero_positivo(cfg, nombre):
     valor = cfg.get(nombre, DEFAULTS[nombre])
     if isinstance(valor, bool) or not isinstance(valor, (int, float)) or valor != int(valor):
@@ -77,7 +56,6 @@ def _validar_config(cfg):
     return limpia
 
 
-# ------------------------------------------------------------------- datos
 def _cargar_datos(cfg):
     """Lee recortes + metadatos y devuelve {'train'|'val'|'test': (imagenes uint8, etiquetas)}."""
     import pandas as pd
@@ -97,7 +75,6 @@ def _cargar_datos(cfg):
     with open(split_path, "r", encoding="utf-8") as f:
         split = json.load(f)
 
-    # mmap: no sube los ~230 MB a RAM; solo se copian las filas que se usan.
     crops = np.load(npy_path, mmap_mode="r")
     if crops.ndim != 4 or crops.dtype != np.uint8:
         raise ValueError(f"recortes.npy debe ser (N, alto, ancho, canales) uint8; "
@@ -122,7 +99,7 @@ def _cargar_datos(cfg):
             raise ValueError(f"La particion '{nombre}' no tiene recortes en {csv_path}: "
                              f"ninguna de sus escenas aparece en el CSV")
         filas = indices[mascara]
-        orden = np.argsort(filas, kind="stable")          # lectura en orden = mas rapida con mmap
+        orden = np.argsort(filas, kind="stable")
         imgs = np.empty((len(filas),) + crops.shape[1:], dtype=np.uint8)
         imgs[orden] = crops[filas[orden]]
         datos[nombre] = (imgs, etiquetas[mascara])
@@ -135,7 +112,7 @@ def _estadisticas_train(imagenes, etiquetas):
     suma = np.zeros(n_canales, dtype=np.float64)
     suma_cuad = np.zeros(n_canales, dtype=np.float64)
     por_canal = imagenes.shape[0] * imagenes.shape[1] * imagenes.shape[2]
-    for i in range(0, imagenes.shape[0], 512):                # por trozos: no float32 de todo
+    for i in range(0, imagenes.shape[0], 512):
         trozo = imagenes[i:i + 512].astype(np.float64) / 255.0
         suma += trozo.sum(axis=(0, 1, 2))
         suma_cuad += (trozo ** 2).sum(axis=(0, 1, 2))
@@ -147,20 +124,19 @@ def _estadisticas_train(imagenes, etiquetas):
     vacias = [CNN_CLASSES[i] for i, c in enumerate(cuentas) if c == 0]
     if vacias:
         raise ValueError(f"La particion 'train' no tiene recortes de la(s) clase(s): {vacias}")
-    pesos = len(etiquetas) / (len(CNN_CLASSES) * cuentas)      # clases raras pesan mas
+    pesos = len(etiquetas) / (len(CNN_CLASSES) * cuentas)
     return (torch.tensor(media, dtype=torch.float32), torch.tensor(std, dtype=torch.float32),
             torch.tensor(pesos, dtype=torch.float32))
 
 
 def _preparar_lote(imagenes, idx, image_size, media, std):
-    """uint8 (N,H,W,C) -> float32 (n,C,s,s) normalizado. Solo convierte las filas del lote."""
+    """uint8 (N,H,W,C) -> float32 (n,C,s,s) normalizado."""
     x = torch.from_numpy(imagenes[idx]).permute(0, 3, 1, 2).float().div_(255.0)
     if x.shape[-1] != image_size or x.shape[-2] != image_size:
         x = F.interpolate(x, size=(image_size, image_size), mode="bilinear", align_corners=False)
     return (x - media.view(1, -1, 1, 1)) / std.view(1, -1, 1, 1)
 
 
-# ------------------------------------------------------------------- modelo
 def _construir_red(filters, n_canales=3):
     """3 bloques Conv-ReLU-MaxPool (f, 2f, 4f filtros) + promedio global + capa lineal."""
     capas, previo = [], n_canales
@@ -198,11 +174,10 @@ def _evaluar(modelo, imagenes, etiquetas, image_size, media, std, prefijo):
 
 class CNNPipeline(BasePipeline):
     def run(self, on_progress=None, resume_checkpoint=None):
-        cfg = _validar_config(self.config)          # antes de leer datos: falla rapido
+        cfg = _validar_config(self.config)
         epochs, batch_size = cfg["epochs"], cfg["batch_size"]
         image_size = cfg["image_size"]
 
-        # 1 hilo = resultados identicos entre corridas y entre maquinas del mismo tipo.
         torch.set_num_threads(cfg["num_threads"])
         set_global_seed(self.seed)
         datos = _cargar_datos(self.config)
@@ -210,12 +185,11 @@ class CNNPipeline(BasePipeline):
         media, std, pesos = _estadisticas_train(X_train, y_train)
         y_train_t = torch.from_numpy(y_train)
 
-        modelo = _construir_red(cfg["filters"], X_train.shape[-1])  # pesos iniciales: semilla
+        modelo = _construir_red(cfg["filters"], X_train.shape[-1])
         optimizador = torch.optim.Adam(modelo.parameters(), lr=cfg["learning_rate"])
         perdida_fn = nn.CrossEntropyLoss(weight=pesos if cfg["class_weights"] else None)
-        gen_lotes = torch.Generator().manual_seed(self.seed)        # orden de los lotes
+        gen_lotes = torch.Generator().manual_seed(self.seed)
 
-        # Lo que debe coincidir para poder reanudar (epochs NO: se puede alargar el entrenamiento).
         firma = {"filters": cfg["filters"], "image_size": image_size,
                  "learning_rate": cfg["learning_rate"], "batch_size": batch_size,
                  "n_canales": int(X_train.shape[-1]), "clases": list(CNN_CLASSES),

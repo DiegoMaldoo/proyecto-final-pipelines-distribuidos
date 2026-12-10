@@ -1,13 +1,4 @@
-"""Interfaz comun de los 3 pipelines. (Asignado a: Diego L)
-
-Todos los pipelines reciben la config, cargan datos, entrenan, evaluan y devuelven
-metricas + modelo guardado.
-
-Ademas de la clase base, este archivo trae lo que Linear y MLP comparten:
-  - rutas de resultados / checkpoints por job_id
-  - carga de objetos.csv con la particion POR ESCENA (nunca aleatoria)
-  - calculo de metricas de regresion (rmse y r2)
-"""
+"""Interfaz comun de los 3 pipelines."""
 import importlib
 import json
 import os
@@ -21,9 +12,8 @@ from shared.constants import (CHECKPOINTS_DIR, MODEL_CNN, MODEL_LINEAR, MODEL_ML
                               OBJECTS_CSV, RESULTS_DIR, SPLIT_JSON, TARGET_COLUMN)
 from shared.utils import atomic_write_json
 
-ProgressCallback = Callable[[int, int, float], None]  # (epoca, total_epocas, loss)
+ProgressCallback = Callable[[int, int, float], None]
 
-# Columna que dice a que escena pertenece cada objeto (la usa la particion).
 SCENE_COLUMN = "scene_token"
 DEFAULT_FEATURE_COLUMNS = ("width", "length", "height", "distance", "category", "visibility_level")
 
@@ -46,7 +36,6 @@ class BasePipeline(ABC):
         self.seed = seed
         self.job_id = job_id
 
-    # ---------------------------------------------------------------- rutas
     @property
     def results_dir(self) -> str:
         """results/<job_id>/ (se puede cambiar con config['results_dir'])."""
@@ -57,10 +46,9 @@ class BasePipeline(ABC):
         """checkpoints/<job_id>/ (se puede cambiar con config['checkpoints_dir'])."""
         return os.path.join(self.config.get("checkpoints_dir", CHECKPOINTS_DIR), self.job_id)
 
-    # ---------------------------------------------------------------- datos
     def load_tabular_data(self) -> TabularData:
         """Lee objetos.csv y lo parte en train/val/test segun particion_escenas.json."""
-        import pandas as pd  # import local: solo lo necesitan los pipelines tabulares
+        import pandas as pd
 
         csv_path = self.config.get("objects_csv", OBJECTS_CSV)
         split_path = self.config.get("split_json", SPLIT_JSON)
@@ -84,8 +72,6 @@ class BasePipeline(ABC):
         if missing:
             raise ValueError(f"Columnas de entrada que no existen en el CSV: {missing}")
 
-        # Las columnas de texto (p. ej. categoria) pasan a columnas 0/1. Se hace sobre
-        # TODO el CSV para que train, val y test tengan exactamente las mismas columnas.
         X_all = pd.get_dummies(df[features], dtype=float)
         feature_names = list(X_all.columns)
         y_all = df[target].astype(float).to_numpy()
@@ -98,7 +84,6 @@ class BasePipeline(ABC):
             if not masks[name].any():
                 raise ValueError(f"La particion '{name}' no tiene filas en {csv_path}")
 
-        # Huecos (NaN) se rellenan con la mediana de ENTRENAMIENTO (nada de val/test).
         medians = X_all[masks["train"]].median().fillna(0.0)
         X_all = X_all.fillna(medians)
 
@@ -110,7 +95,6 @@ class BasePipeline(ABC):
             feature_names=feature_names,
         )
 
-    # -------------------------------------------------------------- metricas
     @staticmethod
     def regression_metrics(y_true: np.ndarray, y_pred: np.ndarray, prefix: str) -> Dict[str, float]:
         """{'<prefix>_rmse': ..., '<prefix>_r2': ...}"""
@@ -122,7 +106,6 @@ class BasePipeline(ABC):
         """results/<job_id>/metrics.json (escritura atomica)."""
         atomic_write_json(os.path.join(self.results_dir, "metrics.json"), metrics)
 
-    # ------------------------------------------------------------------ API
     @abstractmethod
     def run(self, on_progress: Optional[ProgressCallback] = None,
             resume_checkpoint: Optional[str] = None) -> Dict[str, Any]:
@@ -130,8 +113,6 @@ class BasePipeline(ABC):
         raise NotImplementedError
 
 
-# tipo de modelo -> (modulo, clase). Se importa al pedirlo, asi que el CNN de Isaac
-# queda registrado solo en cuanto exista pipelines/cnn.py::CNNPipeline.
 _REGISTRY = {
     MODEL_LINEAR: ("pipelines.linear", "LinearPipeline"),
     MODEL_MLP: ("pipelines.mlp", "MLPPipeline"),

@@ -85,8 +85,7 @@ def test_cnn_configurations():
 
 
 def test_grids_generan_exactamente_los_trabajos_de_referencia():
-    """El grid enviado al coordinador debe producir los mismos job_id
-    que el baseline secuencial, o la comparación por job_id fallaría."""
+    """El grid enviado al coordinador debe producir los mismos job_id que el baseline secuencial, o la comparación."""
     from coordinator.grid import generate_grid
     from shared.constants import DATASET_VERSION
     from shared.utils import compute_job_id

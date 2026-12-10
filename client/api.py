@@ -1,14 +1,5 @@
 
-"""
-Cliente gRPC para comunicarse con el coordinador.
-
-Responsabilidades:
-- Enviar trabajos individuales.
-- Enviar grid searches.
-- Consultar estados, resultados y trabajos registrados.
-- Esperar la finalización de un grid search.
-- Reutilizar el retry con backoff y jitter del módulo worker.
-"""
+"""Cliente gRPC para comunicarse con el coordinador."""
 
 import json
 import time
@@ -41,12 +32,7 @@ def _model_type_to_enum(model_type: str) -> int:
 
 
 def _rpc(addr: str, method_name: str, request, timeout: float = DEFAULT_RPC_TIMEOUT_S):
-    """
-    Ejecuta una llamada RPC con reintentos para errores transitorios.
-
-    Cada llamada administra su propio canal para evitar mantener
-    conexiones abiertas accidentalmente.
-    """
+    """Ejecuta una llamada RPC con reintentos para errores transitorios."""
     if not addr:
         raise ValueError("La dirección del coordinador no puede estar vacía.")
 
@@ -69,12 +55,7 @@ def submit_job(
     config: dict,
     seed: int = DEFAULT_SEED,
 ) -> tuple[str, bool]:
-    """
-    Envía un trabajo individual al coordinador.
-
-    Returns:
-        (job_id, already_existed)
-    """
+    """Envía un trabajo individual al coordinador."""
     if not isinstance(config, dict):
         raise ValueError("config debe ser un diccionario.")
 
@@ -99,12 +80,7 @@ def submit_grid(
     param_grid: dict,
     seed: int = DEFAULT_SEED,
 ) -> str:
-    """
-    Envía un grid search al coordinador.
-
-    Returns:
-        grid_id
-    """
+    """Envía un grid search al coordinador."""
     if not isinstance(base_config, dict):
         raise ValueError("base_config debe ser un diccionario.")
 
@@ -156,16 +132,7 @@ def wait_for_grid(
     grid_id: str,
     poll_s: float = 2,
 ):
-    """
-    Consulta periódicamente un grid hasta que termine.
-
-    Returns:
-        Mensaje protobuf GridResult.
-
-    Nota:
-        No establece un límite total de espera. Los errores RPC
-        no transitorios se propagan al llamador.
-    """
+    """Consulta periódicamente un grid hasta que termine."""
     if poll_s <= 0:
         raise ValueError("poll_s debe ser mayor que cero.")
 
