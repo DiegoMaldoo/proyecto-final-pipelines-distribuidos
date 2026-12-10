@@ -62,10 +62,6 @@ data_prep/
 ├── bootstrap.py
 ├── create_manifest.py
 ├── validate_package.py
-├── analyze_split_candidates.py
-├── generate_splits.py
-├── check_outputs.py
-├── visualizar_recorte.py
 ├── approvals/
 │   └── approved_partition.json
 └── REPORTE.md
@@ -82,13 +78,8 @@ data_prep/
 | `bootstrap.py` | Orquesta el proceso completo de mantenimiento y publicación del paquete. |
 | `create_manifest.py` | Genera el manifiesto con estadísticas, tamaños y hashes de los archivos. |
 | `validate_package.py` | Comprueba la identidad del dataset y la integridad de los archivos registrados en el manifiesto. |
-| `analyze_split_candidates.py` | Analiza alternativas de particionamiento. |
-| `generate_splits.py` | Herramienta auxiliar para generar particiones. |
-| `check_outputs.py` | Comprueba los archivos de salida. |
-| `visualizar_recorte.py` | Herramienta auxiliar para inspeccionar recortes. |
 | `approvals/approved_partition.json` | Conserva la partición oficial aprobada. |
 
-Los scripts auxiliares no sustituyen al flujo principal de mantenimiento.
 
 ## 4. Archivos de salida
 
