@@ -68,6 +68,7 @@ def main():
             break
         time.sleep(5)
 
+    # los job_ids vienen en el orden del producto cartesiano (claves ordenadas)
     from coordinator.grid import generate_grid
     filas = []
     for (grid, r), resultado in zip(enviados, res):

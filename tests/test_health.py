@@ -1,7 +1,7 @@
 from coordinator.health import WorkerRegistry
 from shared.constants import HEARTBEAT_INTERVAL_S, HEARTBEAT_MISSED_LIMIT
 
-LIMITE = HEARTBEAT_INTERVAL_S * HEARTBEAT_MISSED_LIMIT
+LIMITE = HEARTBEAT_INTERVAL_S * HEARTBEAT_MISSED_LIMIT   # 6 s sin avisar => caido
 CAP = {"LINEAR": 4, "MLP": 2, "CNN": 1}
 
 
@@ -27,7 +27,7 @@ def test_heartbeat_de_worker_desconocido_devuelve_false():
 
 def test_dentro_del_limite_no_esta_caido():
     r = nuevo()
-    assert r.find_dead(now=LIMITE) == []
+    assert r.find_dead(now=LIMITE) == []          # justo en el limite sigue vivo
     assert r.is_alive("w1", now=LIMITE) is True
 
 
@@ -46,14 +46,14 @@ def test_caido_se_reporta_una_sola_vez():
 def test_heartbeat_renueva_el_plazo():
     r = nuevo()
     assert latido(r, now=5.0) is True
-    assert r.find_dead(now=10.0) == []
-    assert r.find_dead(now=11.5) == ["w1"]
+    assert r.find_dead(now=10.0) == []             # 10 - 5 = 5 s < 6 s
+    assert r.find_dead(now=11.5) == ["w1"]         # 11.5 - 5 = 6.5 s > 6 s
 
 
 def test_heartbeat_de_worker_caido_devuelve_false():
     r = nuevo()
     r.find_dead(now=LIMITE + 1)
-    assert latido(r, now=LIMITE + 2) is False
+    assert latido(r, now=LIMITE + 2) is False      # debe volver a registrarse
 
 
 def test_registrar_de_nuevo_revive_al_worker():

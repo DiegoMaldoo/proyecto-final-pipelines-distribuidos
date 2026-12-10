@@ -50,6 +50,7 @@ def terminar_todos(s, modelo, valores):
     return ids
 
 
+# ---------------------------------------------------------------- SubmitJob
 def test_submit_job_devuelve_id_y_estado_pendiente():
     r = enviar(CoordinatorServicer())
     assert len(r.job_id) == 64
@@ -98,6 +99,7 @@ def test_submit_job_guarda_el_estado_en_disco(tmp_path):
     assert os.path.exists(path)
 
 
+# ---------------------------------------------------------- SubmitGridSearch
 def test_submit_grid_crea_un_trabajo_por_combinacion():
     r = enviar_grid(CoordinatorServicer())
     assert len(r.grid_id) == 64
@@ -111,6 +113,7 @@ def test_submit_grid_con_hiperparametro_vacio_es_invalid_argument():
     assert e.value.code == grpc.StatusCode.INVALID_ARGUMENT
 
 
+# ------------------------------------------------------------- GetJobStatus
 def test_get_job_status_conocido_y_desconocido():
     s = CoordinatorServicer()
     job_id = enviar(s).job_id
@@ -123,6 +126,7 @@ def test_get_job_status_conocido_y_desconocido():
     assert e.value.code == grpc.StatusCode.NOT_FOUND
 
 
+# --------------------------------------------------------------- GetResult
 def test_get_result_de_trabajo_terminado():
     s = CoordinatorServicer()
     job_id = enviar(s).job_id
@@ -149,6 +153,7 @@ def test_get_result_desconocido_es_not_found():
     assert e.value.code == grpc.StatusCode.NOT_FOUND
 
 
+# ------------------------------------------------------------ GetGridResult
 def test_get_grid_result_antes_y_despues_de_terminar():
     s = CoordinatorServicer()
     grid_id = enviar_grid(s).grid_id
@@ -172,6 +177,7 @@ def test_get_grid_result_desconocido_es_not_found():
     assert e.value.code == grpc.StatusCode.NOT_FOUND
 
 
+# ----------------------------------------------------------------- ListJobs
 def test_list_jobs_devuelve_todos_los_trabajos():
     s = CoordinatorServicer()
     enviar(s, config={"alpha": 1.0})

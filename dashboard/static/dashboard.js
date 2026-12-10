@@ -1,3 +1,4 @@
+// Estados del sistema en español 
 const statusLabels = {
     ALIVE: "Activo",
     DEAD: "Caído",
@@ -8,6 +9,7 @@ const statusLabels = {
     REASSIGNED: "Reasignado"
 };
 
+// Crear elementos HTML de forma segura
 function element(tag, text = "", className = "") {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -38,6 +40,7 @@ function showEmpty(container, message) {
     container.appendChild(element("p", message, "empty"));
 }
 
+// Estado de conexión
 function updateConnection(connected) {
     const node = document.getElementById("connection-status");
 
@@ -50,6 +53,7 @@ function updateConnection(connected) {
         : "connection disconnected";
 }
 
+// Actualizar tarjetas de resumen
 function updateStats(workers, jobs) {
     setText("workers-active",
         workers.filter(w => w.status === "ALIVE").length);
@@ -72,6 +76,7 @@ function updateStats(workers, jobs) {
         jobs.filter(j => j.status === "FAILED").length);
 }
 
+// Mostrar los workers
 function renderWorkers(workers) {
     const container = document.getElementById("workers-list");
     container.replaceChildren();
@@ -100,6 +105,7 @@ function renderWorkers(workers) {
     });
 }
 
+// Crear barra de progreso
 function createProgress(job) {
     const container = element("div");
 
@@ -141,6 +147,7 @@ function createProgress(job) {
     return container;
 }
 
+// Mostrar trabajos de entrenamiento
 function renderJobs(jobs) {
     const table = document.getElementById("jobs-table");
     table.replaceChildren();
@@ -189,6 +196,7 @@ function renderJobs(jobs) {
     });
 }
 
+// Mostrar trabajos que han sido reasignados
 function renderReassigned(jobs) {
     const container = document.getElementById("reassigned-jobs");
     container.replaceChildren();
@@ -224,6 +232,7 @@ function renderReassigned(jobs) {
     });
 }
 
+// Mostrar métricas finales
 function renderMetrics(jobs) {
     const container = document.getElementById("metrics-list");
     container.replaceChildren();
@@ -263,6 +272,7 @@ function renderMetrics(jobs) {
     });
 }
 
+// Mostrar historial de eventos
 function renderEvents(events) {
     const container = document.getElementById("events-list");
     container.replaceChildren();
@@ -318,6 +328,7 @@ function renderEvents(events) {
     });
 }
 
+// Actualizar todo el dashboard
 function updateDashboard(state) {
     const workers = Object.values(state.workers || {});
     const jobs = Object.values(state.jobs || {});
@@ -332,6 +343,7 @@ function updateDashboard(state) {
     renderEvents(events);
 }
 
+// Conexión en tiempo real mediante SSE
 const eventSource = new EventSource("/stream");
 
 eventSource.onmessage = function (event) {

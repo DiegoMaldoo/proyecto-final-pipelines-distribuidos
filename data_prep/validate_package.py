@@ -21,6 +21,8 @@ from data_prep.config import (
 from shared.constants import DATASET_VERSION, DEFAULT_SEED
 
 
+# CONFIGURACIÓN
+
 EXPECTED_FILES = {
     "objects": OBJECTS_FILE,
     "crops": CROPS_FILE,
@@ -33,6 +35,8 @@ EXPECTED_SCHEMA_VERSION = "1.0.0"
 BLOCK_SIZE = 1024 * 1024
 
 
+# HASHES
+
 def calculate_sha256(path: Path) -> str:
     """Calcula SHA-256 leyendo el archivo por bloques."""
 
@@ -44,6 +48,8 @@ def calculate_sha256(path: Path) -> str:
 
     return digest.hexdigest()
 
+
+# MANIFIESTO
 
 def load_manifest(manifest_path: Path) -> dict[str, Any]:
     """Carga el manifiesto y comprueba su estructura básica."""
@@ -107,6 +113,7 @@ def validate_dataset_identity(
             f"recibido: {dataset_id!r}."
         )
 
+    # bool es una subclase de int; se excluye explícitamente.
     if isinstance(seed, bool) or not isinstance(seed, int):
         errors.append(
             f"La semilla del manifiesto no es un entero válido: {seed!r}."
@@ -119,6 +126,8 @@ def validate_dataset_identity(
 
     return len(errors) == 0, errors
 
+
+# ARCHIVOS
 
 def validate_file(
     data_root: Path,
@@ -166,6 +175,7 @@ def validate_file(
     root = data_root.resolve()
     path = (root / filename).resolve()
 
+    # Evita que una ruta manipulada salga del directorio data/.
     if not path.is_relative_to(root):
         return False, "La ruta del archivo sale del directorio del paquete."
 
@@ -187,6 +197,8 @@ def validate_file(
 
     return True, f"{filename}: tamaño y SHA-256 correctos."
 
+
+# VALIDACIÓN DEL PAQUETE
 
 def validate_package(data_root: Path) -> bool:
     """Valida identidad e integridad sin modificar los archivos."""
@@ -216,6 +228,7 @@ def validate_package(data_root: Path) -> bool:
         f"{manifest['manifest_schema_version']}"
     )
 
+    # Identidad del dataset
 
     print()
     print("IDENTIDAD DEL DATASET")
@@ -239,6 +252,7 @@ def validate_package(data_root: Path) -> bool:
         for error in identity_errors:
             print(f"[ERROR] {error}")
 
+    # Archivos
 
     print()
     print("COMPROBACIÓN DE ARCHIVOS")
@@ -260,6 +274,7 @@ def validate_package(data_root: Path) -> bool:
         if not valid:
             all_valid = False
 
+    # Resultado
 
     print()
     print("=" * 60)
@@ -296,6 +311,8 @@ def validate_package(data_root: Path) -> bool:
 
     return all_valid
 
+
+# CLI
 
 def main() -> int:
     parser = argparse.ArgumentParser(

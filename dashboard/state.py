@@ -1,6 +1,7 @@
 from proto import training_service_pb2 as pb
 
 
+# Crear el estado inicial del dashboard
 def create_state():
     return {
         "workers": {},
@@ -9,6 +10,7 @@ def create_state():
     }
 
 
+# Actualizar el estado a partir de un evento
 def apply_event(state: dict, event: pb.ClusterEvent) -> dict:
 
     event_type = event.type
@@ -19,6 +21,7 @@ def apply_event(state: dict, event: pb.ClusterEvent) -> dict:
     jobs = state.setdefault("jobs", {})
     events = state.setdefault("events", [])
 
+    # ESTADO DE LOS WORKERS
 
     if event_type in (
         pb.WORKER_REGISTERED,
@@ -39,6 +42,7 @@ def apply_event(state: dict, event: pb.ClusterEvent) -> dict:
 
         worker["last_update"] = event.timestamp_ms
 
+    # ESTADO DE LOS TRABAJOS
 
     job_states = {
         pb.JOB_SUBMITTED: "PENDING",
@@ -81,6 +85,7 @@ def apply_event(state: dict, event: pb.ClusterEvent) -> dict:
             job["epoch"] = event.epoch
             job["loss"] = event.loss
 
+    # HISTORIAL DE EVENTOS
 
     events.append({
         "timestamp": event.timestamp_ms,
@@ -90,6 +95,7 @@ def apply_event(state: dict, event: pb.ClusterEvent) -> dict:
         "message": event.message
     })
 
+    # Conservar los últimos 100 eventos
     if len(events) > 100:
         del events[:-100]
 

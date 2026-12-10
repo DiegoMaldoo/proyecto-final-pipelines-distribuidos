@@ -12,10 +12,12 @@ from shared.constants import (
 
 REFERENCE_SEED = DEFAULT_SEED
 
+# LINEAR: 2 modelos x 4 alphas = 8 trabajos
 LINEAR_MODELS = ("ridge", "lasso")
 LINEAR_ALPHAS = (0.01, 0.1, 1.0, 10.0)
 LINEAR_NORMALIZE = True
 
+# MLP: 3 arquitecturas x 3 tasas x 2 épocas = 18 trabajos
 MLP_HIDDEN_LAYERS = (
     (32,),
     (64, 32),

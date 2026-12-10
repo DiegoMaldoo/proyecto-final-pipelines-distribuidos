@@ -175,6 +175,7 @@ def test_list_command(monkeypatch, capsys):
     assert output[0]["job_id"] == "job-1"
     assert output[1]["job_id"] == "job-2"
 
+# Subcomando benchmark
 
 import grpc
 import pytest
@@ -277,6 +278,8 @@ def test_reset_hook_falla_si_el_coordinador_no_vuelve(monkeypatch):
     with pytest.raises(RuntimeError, match="no respondió"):
         cli._make_reset_hook("echo reset", "h:1", timeout_s=4, poll_s=2)()
 
+
+# Subcomando baseline
 
 def test_build_parser_baseline_requiere_output():
     with pytest.raises(SystemExit):

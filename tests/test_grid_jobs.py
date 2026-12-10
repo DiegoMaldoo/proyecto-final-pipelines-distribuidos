@@ -51,7 +51,7 @@ def test_mejor_trabajo_minimiza_val_rmse_en_modelos_de_regresion():
     r = q.get_grid_result(grid_id)
     assert r["finished"] is True
     assert r["metric_name"] == "val_rmse"
-    assert r["best_job_id"] == ids[1]
+    assert r["best_job_id"] == ids[1]          # el de val_rmse = 2.0
 
 
 def test_mejor_trabajo_maximiza_balanced_accuracy_en_cnn():
@@ -59,13 +59,13 @@ def test_mejor_trabajo_maximiza_balanced_accuracy_en_cnn():
     grid_id, _ = hacer_grid(q, model="CNN", base={}, grid={"filters": [8, 16]})
     ids = [terminar(q, "w1", "CNN", v, "val_balanced_accuracy") for v in (0.60, 0.85)]
     r = q.get_grid_result(grid_id)
-    assert r["best_job_id"] == ids[1]
+    assert r["best_job_id"] == ids[1]          # el de 0.85
 
 
 def test_grid_con_todos_los_trabajos_fallidos_no_tiene_mejor():
     q = JobQueue()
     grid_id, _ = hacer_grid(q, grid={"alpha": [1.0]})
-    for _ in range(3):
+    for _ in range(3):                          # JOB_MAX_ATTEMPTS = 3
         job = q.pull("w1", ["LINEAR"])
         q.report_result(job.job_id, "w1", False, error_message="falla")
     r = q.get_grid_result(grid_id)

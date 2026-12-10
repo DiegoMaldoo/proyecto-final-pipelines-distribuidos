@@ -25,6 +25,8 @@ from data_prep.config import (
 )
 
 
+# VALIDACIONES BÁSICAS
+
 def _validate_scene_tokens(scene_tokens: list[str]) -> list[str]:
     """Valida y normaliza una colección de identificadores de escena."""
 
@@ -64,6 +66,8 @@ def _deterministic_order(
         ).hexdigest(),
     )
 
+
+# CONTEO DE CLASES POR ESCENA
 
 def scene_counts_from_metadata(
     metadata_path: str,
@@ -105,6 +109,7 @@ def scene_counts_from_metadata(
         metadata["label"],
     )
 
+    # Garantizar que todas las clases aparezcan como columnas.
     counts = counts.reindex(
         columns=CLASSES,
         fill_value=0,
@@ -120,6 +125,8 @@ def scene_counts_from_metadata(
 
     return result
 
+
+# VALIDACIÓN DE PARTICIONES
 
 def validate_partition(
     partition: dict[str, list[str]],
@@ -173,6 +180,8 @@ def validate_partition(
 
     return True
 
+
+# EVALUACIÓN DEL BALANCE
 
 def _evaluate_partition(
     partition: dict[str, list[str]],
@@ -260,6 +269,8 @@ def _evaluate_partition(
     }
 
 
+# BÚSQUEDA EXPERIMENTAL DE PARTICIONES
+
 def search_best_partition(
     scene_class_counts: dict[str, dict[str, int]],
     seed: int = DEFAULT_SEED,
@@ -277,6 +288,7 @@ def search_best_partition(
             f"pero se recibieron {len(scene_tokens)}."
         )
 
+    # Validar que cada escena tenga todas las clases.
     for scene, counts in scene_class_counts.items():
 
         missing_classes = set(CLASSES) - set(counts)
@@ -389,6 +401,7 @@ def search_best_partition(
             "el mínimo de ejemplos por clase."
         )
 
+    # Elegir la estrategia con menor score.
     selected = min(
         candidates,
         key=lambda candidate: candidate["evaluation"]["score"],
@@ -409,6 +422,8 @@ def search_best_partition(
         "internal_search_summary": search_summary,
     }
 
+
+# GENERACIÓN DE GROUP K-FOLD
 
 def generate_official_folds(
     approved_partition: dict[str, list[str]],
@@ -492,6 +507,8 @@ def generate_official_folds(
 
     return result
 
+
+# VALIDACIÓN DE FOLDS
 
 def validate_folds(
     folds_document: dict[str, Any],

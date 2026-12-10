@@ -15,6 +15,8 @@ from worker import executor
 from worker.executor import BulkheadPool, execute_job
 
 
+# BulkheadPool
+
 def test_bulkhead_respects_capacity_and_releases():
     pool = BulkheadPool({"LINEAR": 2, "MLP": 1, "CNN": 1})
 
@@ -29,6 +31,7 @@ def test_bulkhead_respects_capacity_and_releases():
     assert pool.active_count("LINEAR") == 1
     assert "LINEAR" in pool.available_models()
 
+    # Release extra no vuelve negativo el contador
     pool.release("LINEAR")
     pool.release("LINEAR")
     assert pool.active_count("LINEAR") == 0
@@ -69,6 +72,8 @@ def test_bulkhead_thread_safety():
     assert max_seen <= 2
     assert pool.active_count("MLP") == 0
 
+
+# Helpers importables para spawn de execute_job
 
 def _write_fake_pipeline_module(tmp_path: Path, module_name: str, code: str) -> str:
     pkg_dir = tmp_path / "fake_pipelines_pkg"
@@ -214,9 +219,12 @@ pipelines_base._REGISTRY["LINEAR"] = ("sitecustomize", "SlowPipeline")
     assert pid_file.is_file()
     child_pid = int(pid_file.read_text(encoding="utf-8").strip())
     assert child_pid != os.getpid()
+    # Confirmamos que el proceso hijo fue terminado realmente
     assert _is_pid_alive(child_pid) is False
     assert not done_file.exists()
 
+
+# Elección del checkpoint al reintentar (también en LAN)
 
 def _con_checkpoint_local(tmp_path, job_id):
     carpeta = tmp_path / "checkpoints" / job_id

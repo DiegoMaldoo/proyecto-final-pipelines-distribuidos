@@ -30,6 +30,7 @@ class ContextoStream(ContextoFalso):
         return True
 
 
+# WatchEvents
 def test_watch_events_reproduce_el_historial_y_se_da_de_baja():
     s = CoordinatorServicer()
     s.bus.publish(pb.JOB_SUBMITTED, job_id="a")
@@ -64,6 +65,7 @@ def test_watch_events_cerrar_el_generador_libera_la_suscripcion():
     assert s.bus.subscriber_count == 0
 
 
+# check_health
 def test_check_health_no_hace_nada_si_todo_esta_vivo():
     s = nuevo()
     enviar(s)
@@ -153,6 +155,7 @@ def test_check_health_guarda_el_estado(tmp_path):
     assert store.load().get(job_id).state == pb.REASSIGNED
 
 
+# monitor
 def test_monitor_detecta_un_worker_caido_por_su_cuenta():
     s = CoordinatorServicer()
     sub = s.bus.subscribe(replay=False)
@@ -190,6 +193,7 @@ def test_monitor_sobrevive_a_un_error():
     assert hilo.daemon is True
 
 
+# serve
 def test_servidor_real_responde_por_la_red():
     servidor, puerto = crear_servidor(CoordinatorServicer(), puerto=0)
     servidor.start()

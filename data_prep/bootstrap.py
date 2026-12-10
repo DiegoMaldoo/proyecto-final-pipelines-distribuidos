@@ -56,6 +56,8 @@ STAGING_ROOT = DATA_ROOT / ".staging"
 BACKUP_ROOT = DATA_ROOT / ".backup"
 
 
+# UTILIDADES
+
 def print_header(title: str) -> None:
     print("\n" + "=" * 70)
     print(title)
@@ -219,6 +221,8 @@ def validate_complete_package(dataset_root: Path) -> None:
     validate_manifest(dataset_root)
 
 
+# MODO AUDIT
+
 def audit_existing_package(dataset_root: Path) -> None:
     """Audita un paquete existente sin modificarlo."""
 
@@ -238,6 +242,8 @@ def audit_existing_package(dataset_root: Path) -> None:
     print(f"Paquete validado: {dataset_root}")
     print("No se modificó ningún archivo.")
 
+
+# MODO MAINTENANCE
 
 def run_candidate_analysis(metadata_path: Path) -> None:
     """Evalúa particiones candidatas."""
@@ -443,6 +449,8 @@ def run_maintenance(
         if STAGING_ROOT.exists():
             shutil.rmtree(STAGING_ROOT)
 
+
+# CLI
 
 def main() -> None:
     parser = argparse.ArgumentParser(

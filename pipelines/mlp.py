@@ -49,10 +49,12 @@ class MLPPipeline(BasePipeline):
         if epochs < 1 or batch_size < 1 or lr <= 0:
             raise ValueError("epochs, batch_size y learning_rate deben ser positivos")
 
+        # 1 hilo = resultados identicos entre corridas y entre maquinas del mismo tipo.
         torch.set_num_threads(int(cfg.get("num_threads", 1)))
         set_global_seed(self.seed)
         data = self.load_tabular_data()
 
+        # Estandarizar con estadisticas SOLO de entrenamiento (tambien el objetivo).
         X_train = torch.tensor(data.X_train, dtype=torch.float32)
         y_train = torch.tensor(data.y_train, dtype=torch.float32).unsqueeze(1)
         x_mean, x_std = X_train.mean(0), X_train.std(0, unbiased=False)
@@ -62,10 +64,10 @@ class MLPPipeline(BasePipeline):
         Xn = (X_train - x_mean) / x_std
         yn = (y_train - y_mean) / y_std
 
-        model = _build_network(Xn.shape[1], hidden)
+        model = _build_network(Xn.shape[1], hidden)   # pesos iniciales fijados por la semilla
         optimizer = torch.optim.Adam(model.parameters(), lr=lr)
         loss_fn = nn.MSELoss()
-        shuffle_gen = torch.Generator().manual_seed(self.seed)
+        shuffle_gen = torch.Generator().manual_seed(self.seed)  # orden de los lotes
 
         start_epoch, elapsed_before = 0, 0.0
         if resume_checkpoint and os.path.exists(resume_checkpoint):

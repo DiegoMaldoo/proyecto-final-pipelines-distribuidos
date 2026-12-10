@@ -55,12 +55,14 @@ def generate_manifest(dataset_root: Path | str | None = None) -> dict:
         "cross_validation_folds": root / FOLDS_FILE,
     }
 
+    # Comprobar que todos los archivos existan.
     for name, path in files.items():
         if not path.is_file():
             raise FileNotFoundError(
                 f"No se encontró el archivo {name}: {path}"
             )
 
+    # Cargar datos para obtener estadísticas.
     objects = pd.read_csv(files["objects"])
     metadata = pd.read_csv(files["crop_metadata"])
     crops = np.load(files["crops"], mmap_mode="r")
@@ -80,11 +82,13 @@ def generate_manifest(dataset_root: Path | str | None = None) -> dict:
             f"Dimensiones inesperadas de recortes: {crops.shape}"
         )
 
+    # Distribución de clases.
     class_distribution = {
         label: int(metadata["label"].eq(label).sum())
         for label in CLASSES
     }
 
+    # Resumen de la partición oficial.
     partition_summary = {}
 
     for subset in ("train", "val", "test"):
@@ -106,6 +110,7 @@ def generate_manifest(dataset_root: Path | str | None = None) -> dict:
             },
         }
 
+    # Información de los archivos originales.
     file_manifest = {
         name: describe_file(path)
         for name, path in files.items()

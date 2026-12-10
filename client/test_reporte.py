@@ -113,7 +113,7 @@ def test_error_relativo_max_recorre_dicts_y_listas():
 def test_comparar_metricas_detecta_diferencias():
     bench = _bench(2, 100.0, 50.0, dist_cnn={"val_balanced_accuracy": 0.77})
     filas = reporte.comparar_metricas(bench)
-    assert filas["LINEAR"]["coinciden"] == 2
+    assert filas["LINEAR"]["coinciden"] == 2  # 2 repeticiones
     assert filas["CNN"]["trabajos"] == 2
     assert filas["CNN"]["coinciden"] == 0
     assert filas["CNN"]["error_max"] == pytest.approx(0.1)
@@ -127,6 +127,7 @@ def test_generar_reporte_incluye_tablas_y_valores():
     assert "## 4. Resultados: tiempo y reducción" in texto
     assert "4.00×" in texto and "2.00×" in texto
     assert "75.00" in texto and "50.00" in texto
+    # Los escenarios salen ordenados por numero de nodos.
     assert texto.index("| 2 | 2 |") < texto.index("| 4 | 2 |")
     assert "coinciden con las del baseline" in texto
 

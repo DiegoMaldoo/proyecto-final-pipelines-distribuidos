@@ -25,6 +25,7 @@ def rutas(tmp_path):
     etiquetas = [CNN_CLASSES[i % 3] for i in range(n)]
     imagenes = rng.integers(0, 80, size=(n, lado, lado, 3), dtype=np.uint8)
     for i in range(n):
+        # cada clase tiene un canal de color dominante: hay algo que aprender
         imagenes[i, :, :, i % 3] += 120
     escenas = [f"escena_{i // 10}" for i in range(n)]
     df = pd.DataFrame({
@@ -50,6 +51,7 @@ def crear(config, rutas, seed=42):
     return get_pipeline("CNN")({**config, **rutas}, seed, job_id)
 
 
+# ------------------------------------------------------------------ contrato
 def test_resultado_trae_metrics_model_path_y_train_seconds(rutas):
     salida = crear(CONFIG_BASE, rutas).run()
     assert set(salida) == {"metrics", "model_path", "train_seconds"}
@@ -65,7 +67,7 @@ def test_metricas_completas_y_matrices_3x3(rutas):
     for clave in ("val_confusion_matrix", "test_confusion_matrix"):
         m = metricas[clave]
         assert len(m) == 3 and all(len(fila) == 3 for fila in m)
-        assert sum(sum(fila) for fila in m) == 10
+        assert sum(sum(fila) for fila in m) == 10   # 10 recortes por escena
     assert os.path.exists(os.path.join(p.results_dir, "metrics.json"))
 
 
@@ -78,9 +80,10 @@ def test_metricas_son_serializables_a_json(rutas):
 
 def test_aprende_algo_con_datos_que_tienen_senal(rutas):
     metricas = crear({**CONFIG_BASE, "epochs": 15}, rutas).run()["metrics"]
-    assert metricas["val_balanced_accuracy"] > 0.5
+    assert metricas["val_balanced_accuracy"] > 0.5   # azar serian 0.33
 
 
+# ----------------------------------------------------------- reproducibilidad
 def test_misma_semilla_mismas_metricas(rutas):
     a = crear(CONFIG_BASE, rutas, seed=7).run()["metrics"]
     b = crear(CONFIG_BASE, rutas, seed=7).run()["metrics"]
@@ -96,6 +99,7 @@ def test_semilla_distinta_cambia_el_entrenamiento(rutas):
     assert perdidas[1] != perdidas[2]
 
 
+# ------------------------------------------------------- progreso y checkpoint
 def test_on_progress_una_vez_por_epoca(rutas):
     llamadas = []
     crear({**CONFIG_BASE, "epochs": 4}, rutas).run(
@@ -109,7 +113,7 @@ def test_se_crea_ckpt_en_cada_epoca(rutas):
     ckpt = os.path.join(p.checkpoint_dir, "ckpt.pt")
     existian = []
     p.run(on_progress=lambda e, t, l: existian.append(os.path.exists(ckpt)))
-    assert existian == [True, True, True]
+    assert existian == [True, True, True]   # ya existe cuando se avisa el progreso
 
 
 def test_reanudar_desde_epoca_2_de_4_da_las_mismas_metricas(rutas):
@@ -123,7 +127,7 @@ def test_reanudar_desde_epoca_2_de_4_da_las_mismas_metricas(rutas):
     p.config = {**p.config, "epochs": 4}
     vistas = []
     reanudado = p.run(on_progress=lambda e, t, l: vistas.append(e), resume_checkpoint=ckpt)["metrics"]
-    assert vistas == [3, 4]
+    assert vistas == [3, 4]          # no repitio las epocas 1 y 2
     assert reanudado == completo
 
 
@@ -141,6 +145,7 @@ def test_image_size_distinto_redimensiona_por_lote(rutas):
     assert set(metricas) == CLAVES_METRICAS
 
 
+# ------------------------------------------------------------ config invalida
 @pytest.mark.parametrize("cambio, texto", [
     ({"epochs": 0}, "epochs"),
     ({"epochs": 2.5}, "epochs"),
@@ -157,6 +162,7 @@ def test_config_invalida_lanza_value_error(rutas, cambio, texto):
         crear({**CONFIG_BASE, **cambio}, rutas).run()
 
 
+# ------------------------------------------------------------ datos invalidos
 def test_falta_una_particion(rutas):
     with open(rutas["split_json"], encoding="utf-8") as f:
         split = json.load(f)
@@ -185,10 +191,12 @@ def test_etiqueta_desconocida(rutas):
         crear(CONFIG_BASE, rutas).run()
 
 
+# ------------------------------------------------------------------- fabrica
 def test_get_pipeline_cnn_devuelve_cnn_pipeline():
     assert get_pipeline("CNN").__name__ == "CNNPipeline"
 
 
+# ------------------------------------------------------------- class_weights
 def test_class_weights_por_defecto_es_true(rutas):
     por_defecto = crear(CONFIG_BASE, rutas).run()["metrics"]
     explicito = crear({**CONFIG_BASE, "class_weights": True}, rutas).run()["metrics"]
