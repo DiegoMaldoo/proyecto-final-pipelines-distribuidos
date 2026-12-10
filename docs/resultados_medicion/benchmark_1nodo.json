@@ -1,0 +1,2447 @@
+{
+  "nodes": 1,
+  "repeats": 2,
+  "average_baseline_seconds": 1641.2037848305,
+  "average_distributed_seconds": 1677.3658217500051,
+  "average_reduction_percent": -2.214325088895093,
+  "std_reduction_percent": 1.8056832676601462,
+  "std_baseline_seconds": 19.887236162412545,
+  "std_distributed_seconds": 9.307337908644701,
+  "all_metrics_within_tolerance": true,
+  "repetitions": [
+    {
+      "repetition": 1,
+      "nodes": 1,
+      "baseline_seconds": 1655.2661843800001,
+      "distributed_seconds": 1670.7845400000078,
+      "reduction_percent": -0.9375142056575199,
+      "baseline_run_id": "6be357cb9f4c4624b1d440a8c1911967",
+      "grid_ids": [
+        "ec7951ecca6cb24cae39bef51be7d68fefb8f2e7413cf43cb453698f3373d1a3",
+        "726af8990a5018fce80b13e020357c2dd0a754f34e3b806742432d209fadf98c",
+        "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee"
+      ],
+      "worker_ids": [
+        "m5-2"
+      ],
+      "worker_count": 1,
+      "comparison": {
+        "total_jobs": 34,
+        "matching_jobs": 34,
+        "mismatching_jobs": 0,
+        "within_tolerance": true,
+        "tolerance": 0.001,
+        "comparisons": [
+          {
+            "job_id": "a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0570222166991,
+              "val_r2": 0.07145522949516592,
+              "test_rmse": 362.6173563524854,
+              "test_r2": 0.1110072417339969
+            },
+            "distributed_metrics": {
+              "test_r2": 0.1110072417339969,
+              "test_rmse": 362.6173563524854,
+              "val_r2": 0.07145522949516592,
+              "val_rmse": 672.0570222166991
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0564950362977,
+              "val_r2": 0.07145668624778245,
+              "test_rmse": 362.6127630411917,
+              "test_r2": 0.11102976351648985
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11102976351648985,
+              "test_rmse": 362.6127630411917,
+              "val_r2": 0.07145668624778245,
+              "val_rmse": 672.0564950362977
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0513290017195,
+              "val_r2": 0.07147096144180287,
+              "test_rmse": 362.567172724503,
+              "test_r2": 0.11125328508535737
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11125328508535737,
+              "test_rmse": 362.567172724503,
+              "val_r2": 0.07147096144180287,
+              "val_rmse": 672.0513290017195
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0094456546552,
+              "val_r2": 0.07158669275713991,
+              "test_rmse": 362.1434920779461,
+              "test_r2": 0.11332917503881068
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11332917503881068,
+              "test_rmse": 362.1434920779461,
+              "val_r2": 0.07158669275713991,
+              "val_rmse": 672.0094456546552
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.029069308664,
+              "val_r2": 0.07153246992546725,
+              "test_rmse": 362.5217992319532,
+              "test_r2": 0.11147571569799952
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11147571569799952,
+              "test_rmse": 362.5217992319532,
+              "val_r2": 0.07153246992546725,
+              "val_rmse": 672.029069308664
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 671.8515686719778,
+              "val_r2": 0.0720228707749726,
+              "test_rmse": 361.7310405097376,
+              "test_r2": 0.11534771478436101
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11534771478436101,
+              "test_rmse": 361.7310405097376,
+              "val_r2": 0.0720228707749726,
+              "val_rmse": 671.8515686719778
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 673.2345029056169,
+              "val_r2": 0.068198656618906,
+              "test_rmse": 359.8311954363785,
+              "test_r2": 0.12461586429659577
+            },
+            "distributed_metrics": {
+              "test_r2": 0.12461586429659577,
+              "test_rmse": 359.8311954363785,
+              "val_r2": 0.068198656618906,
+              "val_rmse": 673.2345029056169
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 681.9087515568186,
+              "val_r2": 0.044032494944322154,
+              "test_rmse": 365.99485781506837,
+              "test_r2": 0.09436955121840707
+            },
+            "distributed_metrics": {
+              "test_r2": 0.09436955121840707,
+              "test_rmse": 365.99485781506837,
+              "val_r2": 0.044032494944322154,
+              "val_rmse": 681.9087515568186
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 519.9861385438483,
+              "val_r2": 0.4441288492981307,
+              "test_rmse": 213.72433704062087,
+              "test_r2": 0.6911774492941605
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6911774492941605,
+              "test_rmse": 213.72433704062087,
+              "val_r2": 0.4441288492981307,
+              "val_rmse": 519.9861385438483
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 373.55315657396073,
+              "val_r2": 0.7131232032184199,
+              "test_rmse": 238.8005000081245,
+              "test_r2": 0.6144581632227074
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6144581632227074,
+              "test_rmse": 238.8005000081245,
+              "val_r2": 0.7131232032184199,
+              "val_rmse": 373.55315657396073
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 598.221352644926,
+              "val_r2": 0.26427684808668483,
+              "test_rmse": 286.3919269088837,
+              "test_r2": 0.4454731345594114
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4454731345594114,
+              "test_rmse": 286.3919269088837,
+              "val_r2": 0.26427684808668483,
+              "val_rmse": 598.221352644926
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 539.3968055093069,
+              "val_r2": 0.4018538083753679,
+              "test_rmse": 285.40567141650763,
+              "test_r2": 0.4492858361021721
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4492858361021721,
+              "test_rmse": 285.40567141650763,
+              "val_r2": 0.4018538083753679,
+              "val_rmse": 539.3968055093069
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 659.9295800782913,
+              "val_r2": 0.10466452552528416,
+              "test_rmse": 339.1527499016279,
+              "test_r2": 0.22233646715347066
+            },
+            "distributed_metrics": {
+              "test_r2": 0.22233646715347066,
+              "test_rmse": 339.1527499016279,
+              "val_r2": 0.10466452552528416,
+              "val_rmse": 659.9295800782913
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 636.8357360975925,
+              "val_r2": 0.16623155718490434,
+              "test_rmse": 314.1148847349353,
+              "test_r2": 0.33291975214231706
+            },
+            "distributed_metrics": {
+              "test_r2": 0.33291975214231706,
+              "test_rmse": 314.1148847349353,
+              "val_r2": 0.16623155718490434,
+              "val_rmse": 636.8357360975925
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 521.4546941527525,
+              "val_r2": 0.4409846099410447,
+              "test_rmse": 194.4069516964526,
+              "test_r2": 0.7444801583613254
+            },
+            "distributed_metrics": {
+              "test_r2": 0.7444801583613254,
+              "test_rmse": 194.4069516964526,
+              "val_r2": 0.4409846099410447,
+              "val_rmse": 521.4546941527525
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 397.35078778244605,
+              "val_r2": 0.6754072924550322,
+              "test_rmse": 350.8084766114474,
+              "test_r2": 0.16796574641318807
+            },
+            "distributed_metrics": {
+              "test_r2": 0.16796574641318807,
+              "test_rmse": 350.8084766114474,
+              "val_r2": 0.6754072924550322,
+              "val_rmse": 397.35078778244605
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 461.5952575953631,
+              "val_r2": 0.5619604962557676,
+              "test_rmse": 193.27481765492072,
+              "test_r2": 0.7474475459543856
+            },
+            "distributed_metrics": {
+              "test_r2": 0.7474475459543856,
+              "test_rmse": 193.27481765492072,
+              "val_r2": 0.5619604962557676,
+              "val_rmse": 461.5952575953631
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 338.28972932391497,
+              "val_r2": 0.7647290929323131,
+              "test_rmse": 250.89623265402145,
+              "test_r2": 0.5744120442009841
+            },
+            "distributed_metrics": {
+              "test_r2": 0.5744120442009841,
+              "test_rmse": 250.89623265402145,
+              "val_r2": 0.7647290929323131,
+              "val_rmse": 338.28972932391497
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 622.7301630405402,
+              "val_r2": 0.20275756692968383,
+              "test_rmse": 285.8160724820957,
+              "test_r2": 0.4477008908728426
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4477008908728426,
+              "test_rmse": 285.8160724820957,
+              "val_r2": 0.20275756692968383,
+              "val_rmse": 622.7301630405402
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 567.7541396153526,
+              "val_r2": 0.3373087739194227,
+              "test_rmse": 237.66879109499152,
+              "test_r2": 0.6181037773622527
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6181037773622527,
+              "test_rmse": 237.66879109499152,
+              "val_r2": 0.3373087739194227,
+              "val_rmse": 567.7541396153526
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 546.1261710474403,
+              "val_r2": 0.3868360973992616,
+              "test_rmse": 210.82826129272766,
+              "test_r2": 0.6994901562056091
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6994901562056091,
+              "test_rmse": 210.82826129272766,
+              "val_r2": 0.3868360973992616,
+              "val_rmse": 546.1261710474403
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 373.30510879356376,
+              "val_r2": 0.7135040621446016,
+              "test_rmse": 1361.5787912159728,
+              "test_r2": -11.533910937394058
+            },
+            "distributed_metrics": {
+              "test_r2": -11.533910937394058,
+              "test_rmse": 1361.5787912159728,
+              "val_r2": 0.7135040621446016,
+              "val_rmse": 373.30510879356376
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 463.30444452530753,
+              "val_r2": 0.5587105602868637,
+              "test_rmse": 156.7130871549979,
+              "test_r2": 0.8339604374301992
+            },
+            "distributed_metrics": {
+              "test_r2": 0.8339604374301992,
+              "test_rmse": 156.7130871549979,
+              "val_r2": 0.5587105602868637,
+              "val_rmse": 463.30444452530753
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 350.5487597897025,
+              "val_r2": 0.7473685168829622,
+              "test_rmse": 217.77934153469846,
+              "test_r2": 0.6793476632276904
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6793476632276904,
+              "test_rmse": 217.77934153469846,
+              "val_r2": 0.7473685168829622,
+              "val_rmse": 350.5487597897025
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 605.5792061533479,
+              "val_r2": 0.24606742111357072,
+              "test_rmse": 272.0081207133878,
+              "test_r2": 0.4997756962893517
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4997756962893517,
+              "test_rmse": 272.0081207133878,
+              "val_r2": 0.24606742111357072,
+              "val_rmse": 605.5792061533479
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 541.6220399632631,
+              "val_r2": 0.39690842866728193,
+              "test_rmse": 230.17557632683912,
+              "test_r2": 0.6418049936803942
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6418049936803942,
+              "test_rmse": 230.17557632683912,
+              "val_r2": 0.39690842866728193,
+              "val_rmse": 541.6220399632631
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8777777777777778,
+              "val_balanced_accuracy": 0.6911188429619664,
+              "val_confusion_matrix": [
+                [
+                  2151,
+                  39,
+                  95
+                ],
+                [
+                  2,
+                  958,
+                  16
+                ],
+                [
+                  160,
+                  128,
+                  51
+                ]
+              ],
+              "test_accuracy": 0.6996675286294791,
+              "test_balanced_accuracy": 0.6817509913622488,
+              "test_confusion_matrix": [
+                [
+                  1078,
+                  71,
+                  250
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  365,
+                  121,
+                  193
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.6996675286294791,
+              "test_balanced_accuracy": 0.6817509913622488,
+              "test_confusion_matrix": [
+                [
+                  1078,
+                  71,
+                  250
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  365,
+                  121,
+                  193
+                ]
+              ],
+              "val_accuracy": 0.8777777777777778,
+              "val_balanced_accuracy": 0.6911188429619664,
+              "val_confusion_matrix": [
+                [
+                  2151,
+                  39,
+                  95
+                ],
+                [
+                  2,
+                  958,
+                  16
+                ],
+                [
+                  160,
+                  128,
+                  51
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8705555555555555,
+              "val_balanced_accuracy": 0.6850642271293665,
+              "val_confusion_matrix": [
+                [
+                  2130,
+                  39,
+                  116
+                ],
+                [
+                  3,
+                  955,
+                  18
+                ],
+                [
+                  145,
+                  145,
+                  49
+                ]
+              ],
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7466729544402629,
+              "test_confusion_matrix": [
+                [
+                  1169,
+                  73,
+                  157
+                ],
+                [
+                  0,
+                  624,
+                  5
+                ],
+                [
+                  279,
+                  120,
+                  280
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7466729544402629,
+              "test_confusion_matrix": [
+                [
+                  1169,
+                  73,
+                  157
+                ],
+                [
+                  0,
+                  624,
+                  5
+                ],
+                [
+                  279,
+                  120,
+                  280
+                ]
+              ],
+              "val_accuracy": 0.8705555555555555,
+              "val_balanced_accuracy": 0.6850642271293665,
+              "val_confusion_matrix": [
+                [
+                  2130,
+                  39,
+                  116
+                ],
+                [
+                  3,
+                  955,
+                  18
+                ],
+                [
+                  145,
+                  145,
+                  49
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8672222222222222,
+              "val_balanced_accuracy": 0.7185395012378616,
+              "val_confusion_matrix": [
+                [
+                  2079,
+                  37,
+                  169
+                ],
+                [
+                  4,
+                  951,
+                  21
+                ],
+                [
+                  139,
+                  108,
+                  92
+                ]
+              ],
+              "test_accuracy": 0.7403029183598079,
+              "test_balanced_accuracy": 0.7511432678885304,
+              "test_confusion_matrix": [
+                [
+                  1016,
+                  68,
+                  315
+                ],
+                [
+                  2,
+                  616,
+                  11
+                ],
+                [
+                  183,
+                  124,
+                  372
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7403029183598079,
+              "test_balanced_accuracy": 0.7511432678885304,
+              "test_confusion_matrix": [
+                [
+                  1016,
+                  68,
+                  315
+                ],
+                [
+                  2,
+                  616,
+                  11
+                ],
+                [
+                  183,
+                  124,
+                  372
+                ]
+              ],
+              "val_accuracy": 0.8672222222222222,
+              "val_balanced_accuracy": 0.7185395012378616,
+              "val_confusion_matrix": [
+                [
+                  2079,
+                  37,
+                  169
+                ],
+                [
+                  4,
+                  951,
+                  21
+                ],
+                [
+                  139,
+                  108,
+                  92
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8622222222222222,
+              "val_balanced_accuracy": 0.7209381121607071,
+              "val_confusion_matrix": [
+                [
+                  2055,
+                  43,
+                  187
+                ],
+                [
+                  3,
+                  951,
+                  22
+                ],
+                [
+                  103,
+                  138,
+                  98
+                ]
+              ],
+              "test_accuracy": 0.7447358699667529,
+              "test_balanced_accuracy": 0.7497278722467294,
+              "test_confusion_matrix": [
+                [
+                  1046,
+                  70,
+                  283
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  218,
+                  114,
+                  347
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7447358699667529,
+              "test_balanced_accuracy": 0.7497278722467294,
+              "test_confusion_matrix": [
+                [
+                  1046,
+                  70,
+                  283
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  218,
+                  114,
+                  347
+                ]
+              ],
+              "val_accuracy": 0.8622222222222222,
+              "val_balanced_accuracy": 0.7209381121607071,
+              "val_confusion_matrix": [
+                [
+                  2055,
+                  43,
+                  187
+                ],
+                [
+                  3,
+                  951,
+                  22
+                ],
+                [
+                  103,
+                  138,
+                  98
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8816666666666667,
+              "val_balanced_accuracy": 0.725929553969504,
+              "val_confusion_matrix": [
+                [
+                  2132,
+                  43,
+                  110
+                ],
+                [
+                  2,
+                  950,
+                  24
+                ],
+                [
+                  109,
+                  138,
+                  92
+                ]
+              ],
+              "test_accuracy": 0.7196158108607315,
+              "test_balanced_accuracy": 0.7164029812521262,
+              "test_confusion_matrix": [
+                [
+                  1045,
+                  70,
+                  284
+                ],
+                [
+                  0,
+                  618,
+                  11
+                ],
+                [
+                  274,
+                  120,
+                  285
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7196158108607315,
+              "test_balanced_accuracy": 0.7164029812521262,
+              "test_confusion_matrix": [
+                [
+                  1045,
+                  70,
+                  284
+                ],
+                [
+                  0,
+                  618,
+                  11
+                ],
+                [
+                  274,
+                  120,
+                  285
+                ]
+              ],
+              "val_accuracy": 0.8816666666666667,
+              "val_balanced_accuracy": 0.725929553969504,
+              "val_confusion_matrix": [
+                [
+                  2132,
+                  43,
+                  110
+                ],
+                [
+                  2,
+                  950,
+                  24
+                ],
+                [
+                  109,
+                  138,
+                  92
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8819444444444444,
+              "val_balanced_accuracy": 0.7184839849403065,
+              "val_confusion_matrix": [
+                [
+                  2139,
+                  38,
+                  108
+                ],
+                [
+                  3,
+                  954,
+                  19
+                ],
+                [
+                  116,
+                  141,
+                  82
+                ]
+              ],
+              "test_accuracy": 0.7742888806797192,
+              "test_balanced_accuracy": 0.761967486558516,
+              "test_confusion_matrix": [
+                [
+                  1153,
+                  70,
+                  176
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  239,
+                  120,
+                  320
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7742888806797192,
+              "test_balanced_accuracy": 0.761967486558516,
+              "test_confusion_matrix": [
+                [
+                  1153,
+                  70,
+                  176
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  239,
+                  120,
+                  320
+                ]
+              ],
+              "val_accuracy": 0.8819444444444444,
+              "val_balanced_accuracy": 0.7184839849403065,
+              "val_confusion_matrix": [
+                [
+                  2139,
+                  38,
+                  108
+                ],
+                [
+                  3,
+                  954,
+                  19
+                ],
+                [
+                  116,
+                  141,
+                  82
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8766666666666667,
+              "val_balanced_accuracy": 0.7514390102976946,
+              "val_confusion_matrix": [
+                [
+                  2085,
+                  34,
+                  166
+                ],
+                [
+                  8,
+                  944,
+                  24
+                ],
+                [
+                  135,
+                  77,
+                  127
+                ]
+              ],
+              "test_accuracy": 0.7495382342076099,
+              "test_balanced_accuracy": 0.7447199267194576,
+              "test_confusion_matrix": [
+                [
+                  1090,
+                  27,
+                  282
+                ],
+                [
+                  3,
+                  616,
+                  10
+                ],
+                [
+                  232,
+                  124,
+                  323
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7495382342076099,
+              "test_balanced_accuracy": 0.7447199267194576,
+              "test_confusion_matrix": [
+                [
+                  1090,
+                  27,
+                  282
+                ],
+                [
+                  3,
+                  616,
+                  10
+                ],
+                [
+                  232,
+                  124,
+                  323
+                ]
+              ],
+              "val_accuracy": 0.8766666666666667,
+              "val_balanced_accuracy": 0.7514390102976946,
+              "val_confusion_matrix": [
+                [
+                  2085,
+                  34,
+                  166
+                ],
+                [
+                  8,
+                  944,
+                  24
+                ],
+                [
+                  135,
+                  77,
+                  127
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8844444444444445,
+              "val_balanced_accuracy": 0.7480730225440038,
+              "val_confusion_matrix": [
+                [
+                  2115,
+                  36,
+                  134
+                ],
+                [
+                  8,
+                  953,
+                  15
+                ],
+                [
+                  124,
+                  99,
+                  116
+                ]
+              ],
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7415603657314036,
+              "test_confusion_matrix": [
+                [
+                  1188,
+                  24,
+                  187
+                ],
+                [
+                  4,
+                  616,
+                  9
+                ],
+                [
+                  293,
+                  117,
+                  269
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7415603657314036,
+              "test_confusion_matrix": [
+                [
+                  1188,
+                  24,
+                  187
+                ],
+                [
+                  4,
+                  616,
+                  9
+                ],
+                [
+                  293,
+                  117,
+                  269
+                ]
+              ],
+              "val_accuracy": 0.8844444444444445,
+              "val_balanced_accuracy": 0.7480730225440038,
+              "val_confusion_matrix": [
+                [
+                  2115,
+                  36,
+                  134
+                ],
+                [
+                  8,
+                  953,
+                  15
+                ],
+                [
+                  124,
+                  99,
+                  116
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          }
+        ],
+        "differences": []
+      }
+    },
+    {
+      "repetition": 2,
+      "nodes": 1,
+      "baseline_seconds": 1627.1413852809997,
+      "distributed_seconds": 1683.9471035000024,
+      "reduction_percent": -3.4911359721326662,
+      "baseline_run_id": "e8d5ed384ef24f77819190256efe2c95",
+      "grid_ids": [
+        "ec7951ecca6cb24cae39bef51be7d68fefb8f2e7413cf43cb453698f3373d1a3",
+        "726af8990a5018fce80b13e020357c2dd0a754f34e3b806742432d209fadf98c",
+        "6597c61f535422356befa9e8b7e819ad8ec36c7a81665c508da4b0318c8358ee"
+      ],
+      "worker_ids": [
+        "m5-2"
+      ],
+      "worker_count": 1,
+      "comparison": {
+        "total_jobs": 34,
+        "matching_jobs": 34,
+        "mismatching_jobs": 0,
+        "within_tolerance": true,
+        "tolerance": 0.001,
+        "comparisons": [
+          {
+            "job_id": "a9387d2bcf118fd7006c79b067724f0f2f97b2e98cf6b283da3f9cea791b5073",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0570222166991,
+              "val_r2": 0.07145522949516592,
+              "test_rmse": 362.6173563524854,
+              "test_r2": 0.1110072417339969
+            },
+            "distributed_metrics": {
+              "test_r2": 0.1110072417339969,
+              "test_rmse": 362.6173563524854,
+              "val_r2": 0.07145522949516592,
+              "val_rmse": 672.0570222166991
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "18a8c526d58a018e06b06fca07bfe335485482789cdd8f91832c4e9145339a68",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0564950362977,
+              "val_r2": 0.07145668624778245,
+              "test_rmse": 362.6127630411917,
+              "test_r2": 0.11102976351648985
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11102976351648985,
+              "test_rmse": 362.6127630411917,
+              "val_r2": 0.07145668624778245,
+              "val_rmse": 672.0564950362977
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0d55eda8a2b5bf2cc4897144b2198ab58fbf41af8c4106ed8dfe31e93e67b8f4",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0513290017195,
+              "val_r2": 0.07147096144180287,
+              "test_rmse": 362.567172724503,
+              "test_r2": 0.11125328508535737
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11125328508535737,
+              "test_rmse": 362.567172724503,
+              "val_r2": 0.07147096144180287,
+              "val_rmse": 672.0513290017195
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "2dc1a5f6ee9fbdfc8549aea5f60e19bff82b06766133ad4b825a59e5a0d0b39b",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.0094456546552,
+              "val_r2": 0.07158669275713991,
+              "test_rmse": 362.1434920779461,
+              "test_r2": 0.11332917503881068
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11332917503881068,
+              "test_rmse": 362.1434920779461,
+              "val_r2": 0.07158669275713991,
+              "val_rmse": 672.0094456546552
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "b5df4adf4e491da9d83bee57ad395dd34c25b999a1731634bb3fb3f7032b7b03",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 672.029069308664,
+              "val_r2": 0.07153246992546725,
+              "test_rmse": 362.5217992319532,
+              "test_r2": 0.11147571569799952
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11147571569799952,
+              "test_rmse": 362.5217992319532,
+              "val_r2": 0.07153246992546725,
+              "val_rmse": 672.029069308664
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "4af00dc2ac53a7a48d8dff0f886949b24d833a966016366035a65214d965d02d",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 671.8515686719778,
+              "val_r2": 0.0720228707749726,
+              "test_rmse": 361.7310405097376,
+              "test_r2": 0.11534771478436101
+            },
+            "distributed_metrics": {
+              "test_r2": 0.11534771478436101,
+              "test_rmse": 361.7310405097376,
+              "val_r2": 0.0720228707749726,
+              "val_rmse": 671.8515686719778
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "47f56995c550d3ccfd920cd0c7e7fdeac45bc67da5527d81caa20a6595d5b0ee",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 673.2345029056169,
+              "val_r2": 0.068198656618906,
+              "test_rmse": 359.8311954363785,
+              "test_r2": 0.12461586429659577
+            },
+            "distributed_metrics": {
+              "test_r2": 0.12461586429659577,
+              "test_rmse": 359.8311954363785,
+              "val_r2": 0.068198656618906,
+              "val_rmse": 673.2345029056169
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0d3d795c4f2d5ac96ca43ec343c0cc65a9fa5ad21dda812cb41f6a945c972282",
+            "model_type": "LINEAR",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 681.9087515568186,
+              "val_r2": 0.044032494944322154,
+              "test_rmse": 365.99485781506837,
+              "test_r2": 0.09436955121840707
+            },
+            "distributed_metrics": {
+              "test_r2": 0.09436955121840707,
+              "test_rmse": 365.99485781506837,
+              "val_r2": 0.044032494944322154,
+              "val_rmse": 681.9087515568186
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "3703c9521c59a84d688e179f60039d30e34074a30fcf44dec16107ed87468630",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 519.9861385438483,
+              "val_r2": 0.4441288492981307,
+              "test_rmse": 213.72433704062087,
+              "test_r2": 0.6911774492941605
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6911774492941605,
+              "test_rmse": 213.72433704062087,
+              "val_r2": 0.4441288492981307,
+              "val_rmse": 519.9861385438483
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "1844a54460e3b325d78a2c9d60cb560009526372c5b8b7077a3e3ddb38f61fc0",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 373.55315657396073,
+              "val_r2": 0.7131232032184199,
+              "test_rmse": 238.8005000081245,
+              "test_r2": 0.6144581632227074
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6144581632227074,
+              "test_rmse": 238.8005000081245,
+              "val_r2": 0.7131232032184199,
+              "val_rmse": 373.55315657396073
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "a836735f989d2b35bfcff3582594502b361260e3b42419d1d51b447866640253",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 598.221352644926,
+              "val_r2": 0.26427684808668483,
+              "test_rmse": 286.3919269088837,
+              "test_r2": 0.4454731345594114
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4454731345594114,
+              "test_rmse": 286.3919269088837,
+              "val_r2": 0.26427684808668483,
+              "val_rmse": 598.221352644926
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "13939b2c1e776bd9a1cc10f5ec6f924bc3ba302900b73734482b2558010cbe18",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 539.3968055093069,
+              "val_r2": 0.4018538083753679,
+              "test_rmse": 285.40567141650763,
+              "test_r2": 0.4492858361021721
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4492858361021721,
+              "test_rmse": 285.40567141650763,
+              "val_r2": 0.4018538083753679,
+              "val_rmse": 539.3968055093069
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "8f408b9d8bc8c64c3535acd118fd77161d1dfcdb65f8cdae8c2d9023621315fa",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 659.9295800782913,
+              "val_r2": 0.10466452552528416,
+              "test_rmse": 339.1527499016279,
+              "test_r2": 0.22233646715347066
+            },
+            "distributed_metrics": {
+              "test_r2": 0.22233646715347066,
+              "test_rmse": 339.1527499016279,
+              "val_r2": 0.10466452552528416,
+              "val_rmse": 659.9295800782913
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "88263e4b5c232783198f12d0595fdb26a207b9e17b018da09c18a74686293e86",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 636.8357360975925,
+              "val_r2": 0.16623155718490434,
+              "test_rmse": 314.1148847349353,
+              "test_r2": 0.33291975214231706
+            },
+            "distributed_metrics": {
+              "test_r2": 0.33291975214231706,
+              "test_rmse": 314.1148847349353,
+              "val_r2": 0.16623155718490434,
+              "val_rmse": 636.8357360975925
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "7716881781091ba7e7c98547feb2440bf907b015e72df314f70f4a499214c440",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 521.4546941527525,
+              "val_r2": 0.4409846099410447,
+              "test_rmse": 194.4069516964526,
+              "test_r2": 0.7444801583613254
+            },
+            "distributed_metrics": {
+              "test_r2": 0.7444801583613254,
+              "test_rmse": 194.4069516964526,
+              "val_r2": 0.4409846099410447,
+              "val_rmse": 521.4546941527525
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "fc50096d49d3e73f848e18d3f8dd8138f3ddd08efe8155e1c87581722e217309",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 397.35078778244605,
+              "val_r2": 0.6754072924550322,
+              "test_rmse": 350.8084766114474,
+              "test_r2": 0.16796574641318807
+            },
+            "distributed_metrics": {
+              "test_r2": 0.16796574641318807,
+              "test_rmse": 350.8084766114474,
+              "val_r2": 0.6754072924550322,
+              "val_rmse": 397.35078778244605
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ce9bf5a01d4a73ac62cc729be2e0d8d1cd4853c01cc8d6e84c10f1a3003b2796",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 461.5952575953631,
+              "val_r2": 0.5619604962557676,
+              "test_rmse": 193.27481765492072,
+              "test_r2": 0.7474475459543856
+            },
+            "distributed_metrics": {
+              "test_r2": 0.7474475459543856,
+              "test_rmse": 193.27481765492072,
+              "val_r2": 0.5619604962557676,
+              "val_rmse": 461.5952575953631
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "f540789d684c40b3ee56890309ac7c7da7ec07c5e06709eb2abf53343aeab078",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 338.28972932391497,
+              "val_r2": 0.7647290929323131,
+              "test_rmse": 250.89623265402145,
+              "test_r2": 0.5744120442009841
+            },
+            "distributed_metrics": {
+              "test_r2": 0.5744120442009841,
+              "test_rmse": 250.89623265402145,
+              "val_r2": 0.7647290929323131,
+              "val_rmse": 338.28972932391497
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "23e6ee72d3bfca70eca3d272ea6cbc12dd6953117056f703a3e42a50389929bf",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 622.7301630405402,
+              "val_r2": 0.20275756692968383,
+              "test_rmse": 285.8160724820957,
+              "test_r2": 0.4477008908728426
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4477008908728426,
+              "test_rmse": 285.8160724820957,
+              "val_r2": 0.20275756692968383,
+              "val_rmse": 622.7301630405402
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "02af9b5b2b825192651307a7e5afa894e2a34b70eed68ff4a502de67c9c7fa21",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 567.7541396153526,
+              "val_r2": 0.3373087739194227,
+              "test_rmse": 237.66879109499152,
+              "test_r2": 0.6181037773622527
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6181037773622527,
+              "test_rmse": 237.66879109499152,
+              "val_r2": 0.3373087739194227,
+              "val_rmse": 567.7541396153526
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "6bca5f2df69da9d4fb7d178363afdce37bf475cc0acb68e3bb3f9f561d99edfd",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 546.1261710474403,
+              "val_r2": 0.3868360973992616,
+              "test_rmse": 210.82826129272766,
+              "test_r2": 0.6994901562056091
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6994901562056091,
+              "test_rmse": 210.82826129272766,
+              "val_r2": 0.3868360973992616,
+              "val_rmse": 546.1261710474403
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "a8f9a54caf7981719c54f62fc707e9affc49b76acd5c527dfbbdd3529e99f3c9",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 373.30510879356376,
+              "val_r2": 0.7135040621446016,
+              "test_rmse": 1361.5787912159728,
+              "test_r2": -11.533910937394058
+            },
+            "distributed_metrics": {
+              "test_r2": -11.533910937394058,
+              "test_rmse": 1361.5787912159728,
+              "val_r2": 0.7135040621446016,
+              "val_rmse": 373.30510879356376
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "9bb985a98b6571c5a9c2be61efd8bf41eda71ab4b9e51d0d16ba04cbc7f6b08f",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 463.30444452530753,
+              "val_r2": 0.5587105602868637,
+              "test_rmse": 156.7130871549979,
+              "test_r2": 0.8339604374301992
+            },
+            "distributed_metrics": {
+              "test_r2": 0.8339604374301992,
+              "test_rmse": 156.7130871549979,
+              "val_r2": 0.5587105602868637,
+              "val_rmse": 463.30444452530753
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "548418ad21da3d2818c6f00d0e23228cb2e098c23f38cf767b88298755a35aab",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 350.5487597897025,
+              "val_r2": 0.7473685168829622,
+              "test_rmse": 217.77934153469846,
+              "test_r2": 0.6793476632276904
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6793476632276904,
+              "test_rmse": 217.77934153469846,
+              "val_r2": 0.7473685168829622,
+              "val_rmse": 350.5487597897025
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "729be5ed515368268b12bb982e9045f089a2ed3e22ee72daf100b223a85fdb20",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 605.5792061533479,
+              "val_r2": 0.24606742111357072,
+              "test_rmse": 272.0081207133878,
+              "test_r2": 0.4997756962893517
+            },
+            "distributed_metrics": {
+              "test_r2": 0.4997756962893517,
+              "test_rmse": 272.0081207133878,
+              "val_r2": 0.24606742111357072,
+              "val_rmse": 605.5792061533479
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "f746299f2231e50b583fae427ad7cf35e34d770c0de90f31fc6fcb8d741745cc",
+            "model_type": "MLP",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_rmse": 541.6220399632631,
+              "val_r2": 0.39690842866728193,
+              "test_rmse": 230.17557632683912,
+              "test_r2": 0.6418049936803942
+            },
+            "distributed_metrics": {
+              "test_r2": 0.6418049936803942,
+              "test_rmse": 230.17557632683912,
+              "val_r2": 0.39690842866728193,
+              "val_rmse": 541.6220399632631
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "0f99690da45e01df92fadf43ec6b27349bee7d22afe7fe22ca02344078181a41",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8777777777777778,
+              "val_balanced_accuracy": 0.6911188429619664,
+              "val_confusion_matrix": [
+                [
+                  2151,
+                  39,
+                  95
+                ],
+                [
+                  2,
+                  958,
+                  16
+                ],
+                [
+                  160,
+                  128,
+                  51
+                ]
+              ],
+              "test_accuracy": 0.6996675286294791,
+              "test_balanced_accuracy": 0.6817509913622488,
+              "test_confusion_matrix": [
+                [
+                  1078,
+                  71,
+                  250
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  365,
+                  121,
+                  193
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.6996675286294791,
+              "test_balanced_accuracy": 0.6817509913622488,
+              "test_confusion_matrix": [
+                [
+                  1078,
+                  71,
+                  250
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  365,
+                  121,
+                  193
+                ]
+              ],
+              "val_accuracy": 0.8777777777777778,
+              "val_balanced_accuracy": 0.6911188429619664,
+              "val_confusion_matrix": [
+                [
+                  2151,
+                  39,
+                  95
+                ],
+                [
+                  2,
+                  958,
+                  16
+                ],
+                [
+                  160,
+                  128,
+                  51
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "bf9867c935234b0764aaf41d2d14b295308cdf832036db839734e2c1cd561c88",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8705555555555555,
+              "val_balanced_accuracy": 0.6850642271293665,
+              "val_confusion_matrix": [
+                [
+                  2130,
+                  39,
+                  116
+                ],
+                [
+                  3,
+                  955,
+                  18
+                ],
+                [
+                  145,
+                  145,
+                  49
+                ]
+              ],
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7466729544402629,
+              "test_confusion_matrix": [
+                [
+                  1169,
+                  73,
+                  157
+                ],
+                [
+                  0,
+                  624,
+                  5
+                ],
+                [
+                  279,
+                  120,
+                  280
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7466729544402629,
+              "test_confusion_matrix": [
+                [
+                  1169,
+                  73,
+                  157
+                ],
+                [
+                  0,
+                  624,
+                  5
+                ],
+                [
+                  279,
+                  120,
+                  280
+                ]
+              ],
+              "val_accuracy": 0.8705555555555555,
+              "val_balanced_accuracy": 0.6850642271293665,
+              "val_confusion_matrix": [
+                [
+                  2130,
+                  39,
+                  116
+                ],
+                [
+                  3,
+                  955,
+                  18
+                ],
+                [
+                  145,
+                  145,
+                  49
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "6943fd69127e1a35890f2afdec6688b9147774db88d200cdff74c1e40649ea66",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8672222222222222,
+              "val_balanced_accuracy": 0.7185395012378616,
+              "val_confusion_matrix": [
+                [
+                  2079,
+                  37,
+                  169
+                ],
+                [
+                  4,
+                  951,
+                  21
+                ],
+                [
+                  139,
+                  108,
+                  92
+                ]
+              ],
+              "test_accuracy": 0.7403029183598079,
+              "test_balanced_accuracy": 0.7511432678885304,
+              "test_confusion_matrix": [
+                [
+                  1016,
+                  68,
+                  315
+                ],
+                [
+                  2,
+                  616,
+                  11
+                ],
+                [
+                  183,
+                  124,
+                  372
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7403029183598079,
+              "test_balanced_accuracy": 0.7511432678885304,
+              "test_confusion_matrix": [
+                [
+                  1016,
+                  68,
+                  315
+                ],
+                [
+                  2,
+                  616,
+                  11
+                ],
+                [
+                  183,
+                  124,
+                  372
+                ]
+              ],
+              "val_accuracy": 0.8672222222222222,
+              "val_balanced_accuracy": 0.7185395012378616,
+              "val_confusion_matrix": [
+                [
+                  2079,
+                  37,
+                  169
+                ],
+                [
+                  4,
+                  951,
+                  21
+                ],
+                [
+                  139,
+                  108,
+                  92
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ab55fb03ddd885c8e7baa00ae94d64dc68bfdaadd438c1f5cfe63bc364975f1c",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8622222222222222,
+              "val_balanced_accuracy": 0.7209381121607071,
+              "val_confusion_matrix": [
+                [
+                  2055,
+                  43,
+                  187
+                ],
+                [
+                  3,
+                  951,
+                  22
+                ],
+                [
+                  103,
+                  138,
+                  98
+                ]
+              ],
+              "test_accuracy": 0.7447358699667529,
+              "test_balanced_accuracy": 0.7497278722467294,
+              "test_confusion_matrix": [
+                [
+                  1046,
+                  70,
+                  283
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  218,
+                  114,
+                  347
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7447358699667529,
+              "test_balanced_accuracy": 0.7497278722467294,
+              "test_confusion_matrix": [
+                [
+                  1046,
+                  70,
+                  283
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  218,
+                  114,
+                  347
+                ]
+              ],
+              "val_accuracy": 0.8622222222222222,
+              "val_balanced_accuracy": 0.7209381121607071,
+              "val_confusion_matrix": [
+                [
+                  2055,
+                  43,
+                  187
+                ],
+                [
+                  3,
+                  951,
+                  22
+                ],
+                [
+                  103,
+                  138,
+                  98
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "e7b4c184aa2189fabb8208e7454d54d462ad8f7766637c709879587624fe76e1",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8816666666666667,
+              "val_balanced_accuracy": 0.725929553969504,
+              "val_confusion_matrix": [
+                [
+                  2132,
+                  43,
+                  110
+                ],
+                [
+                  2,
+                  950,
+                  24
+                ],
+                [
+                  109,
+                  138,
+                  92
+                ]
+              ],
+              "test_accuracy": 0.7196158108607315,
+              "test_balanced_accuracy": 0.7164029812521262,
+              "test_confusion_matrix": [
+                [
+                  1045,
+                  70,
+                  284
+                ],
+                [
+                  0,
+                  618,
+                  11
+                ],
+                [
+                  274,
+                  120,
+                  285
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7196158108607315,
+              "test_balanced_accuracy": 0.7164029812521262,
+              "test_confusion_matrix": [
+                [
+                  1045,
+                  70,
+                  284
+                ],
+                [
+                  0,
+                  618,
+                  11
+                ],
+                [
+                  274,
+                  120,
+                  285
+                ]
+              ],
+              "val_accuracy": 0.8816666666666667,
+              "val_balanced_accuracy": 0.725929553969504,
+              "val_confusion_matrix": [
+                [
+                  2132,
+                  43,
+                  110
+                ],
+                [
+                  2,
+                  950,
+                  24
+                ],
+                [
+                  109,
+                  138,
+                  92
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "7ecfc3514bfb2dee955d9b7c277374250c5fe37a9dfe0c1e1314f3b1758e8d54",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8819444444444444,
+              "val_balanced_accuracy": 0.7184839849403065,
+              "val_confusion_matrix": [
+                [
+                  2139,
+                  38,
+                  108
+                ],
+                [
+                  3,
+                  954,
+                  19
+                ],
+                [
+                  116,
+                  141,
+                  82
+                ]
+              ],
+              "test_accuracy": 0.7742888806797192,
+              "test_balanced_accuracy": 0.761967486558516,
+              "test_confusion_matrix": [
+                [
+                  1153,
+                  70,
+                  176
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  239,
+                  120,
+                  320
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7742888806797192,
+              "test_balanced_accuracy": 0.761967486558516,
+              "test_confusion_matrix": [
+                [
+                  1153,
+                  70,
+                  176
+                ],
+                [
+                  0,
+                  623,
+                  6
+                ],
+                [
+                  239,
+                  120,
+                  320
+                ]
+              ],
+              "val_accuracy": 0.8819444444444444,
+              "val_balanced_accuracy": 0.7184839849403065,
+              "val_confusion_matrix": [
+                [
+                  2139,
+                  38,
+                  108
+                ],
+                [
+                  3,
+                  954,
+                  19
+                ],
+                [
+                  116,
+                  141,
+                  82
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "97cbc680d836f39aee97d8c2be5f218368c610171e7fbd24df2f8d26f1b984ab",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8766666666666667,
+              "val_balanced_accuracy": 0.7514390102976946,
+              "val_confusion_matrix": [
+                [
+                  2085,
+                  34,
+                  166
+                ],
+                [
+                  8,
+                  944,
+                  24
+                ],
+                [
+                  135,
+                  77,
+                  127
+                ]
+              ],
+              "test_accuracy": 0.7495382342076099,
+              "test_balanced_accuracy": 0.7447199267194576,
+              "test_confusion_matrix": [
+                [
+                  1090,
+                  27,
+                  282
+                ],
+                [
+                  3,
+                  616,
+                  10
+                ],
+                [
+                  232,
+                  124,
+                  323
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7495382342076099,
+              "test_balanced_accuracy": 0.7447199267194576,
+              "test_confusion_matrix": [
+                [
+                  1090,
+                  27,
+                  282
+                ],
+                [
+                  3,
+                  616,
+                  10
+                ],
+                [
+                  232,
+                  124,
+                  323
+                ]
+              ],
+              "val_accuracy": 0.8766666666666667,
+              "val_balanced_accuracy": 0.7514390102976946,
+              "val_confusion_matrix": [
+                [
+                  2085,
+                  34,
+                  166
+                ],
+                [
+                  8,
+                  944,
+                  24
+                ],
+                [
+                  135,
+                  77,
+                  127
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          },
+          {
+            "job_id": "ebd21b749907bea48ba9a06aedfa479d320b0d0ed3d3a7a476b6e821a6518a0c",
+            "model_type": "CNN",
+            "worker_id": "m5-2",
+            "baseline_metrics": {
+              "val_accuracy": 0.8844444444444445,
+              "val_balanced_accuracy": 0.7480730225440038,
+              "val_confusion_matrix": [
+                [
+                  2115,
+                  36,
+                  134
+                ],
+                [
+                  8,
+                  953,
+                  15
+                ],
+                [
+                  124,
+                  99,
+                  116
+                ]
+              ],
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7415603657314036,
+              "test_confusion_matrix": [
+                [
+                  1188,
+                  24,
+                  187
+                ],
+                [
+                  4,
+                  616,
+                  9
+                ],
+                [
+                  293,
+                  117,
+                  269
+                ]
+              ]
+            },
+            "distributed_metrics": {
+              "test_accuracy": 0.7657923900997414,
+              "test_balanced_accuracy": 0.7415603657314036,
+              "test_confusion_matrix": [
+                [
+                  1188,
+                  24,
+                  187
+                ],
+                [
+                  4,
+                  616,
+                  9
+                ],
+                [
+                  293,
+                  117,
+                  269
+                ]
+              ],
+              "val_accuracy": 0.8844444444444445,
+              "val_balanced_accuracy": 0.7480730225440038,
+              "val_confusion_matrix": [
+                [
+                  2115,
+                  36,
+                  134
+                ],
+                [
+                  8,
+                  953,
+                  15
+                ],
+                [
+                  124,
+                  99,
+                  116
+                ]
+              ]
+            },
+            "metrics_match": true,
+            "differences": []
+          }
+        ],
+        "differences": []
+      }
+    }
+  ]
+}
